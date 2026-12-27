@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="NOVARA PLAY - Gaming and Entertainment">
+<title>NOVARA PLAY | NOVARA GLOBAL</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08090c;color:#fff;
+ font-family:Arial,Tahoma,sans-serif;
+}
+:root{--gold:#d8b45b;--muted:#a7a7ad;--panel:#13151b}
+a{color:inherit;text-decoration:none}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;border-bottom:1px solid #29251c;
+ background:#0b0c10;position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:2px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;color:#ddd}
+nav a:hover{color:var(--gold)}
+.hero{
+ padding:75px 7%;text-align:center;
+ background:radial-gradient(ellipse at top,#302514 0%,#111116 48%,#08090c 100%);
+}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px}
+h1{font-size:clamp(38px,7vw,68px);margin:18px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#c2c2c8;line-height:1.9;max-width:650px;margin:0 auto}
+.actions{margin-top:28px}
+.btn{
+ display:inline-block;background:var(--gold);color:#111;
+ padding:13px 25px;border-radius:7px;font-weight:bold;
+}
+.section{padding:45px 7%}
+.section-title{font-size:27px;margin-bottom:8px}
+.subtitle{color:var(--muted);line-height:1.8}
+.tools{
+ display:flex;gap:12px;flex-wrap:wrap;margin:25px 0;
+}
+input{
+ flex:1;min-width:200px;background:#15171d;color:white;
+ border:1px solid #34343b;border-radius:8px;
+ padding:14px;font-size:15px;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters button{
+ background:#171920;color:#ddd;border:1px solid #34343b;
+ border-radius:20px;padding:10px 17px;cursor:pointer;
+}
+.filters button.active,.filters button:hover{
+ background:var(--gold);color:#111;border-color:var(--gold)
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;margin-top:25px;
+}
+.card{
+ background:linear-gradient(145deg,#191b22,#101116);
+ border:1px solid #2a2b30;border-radius:13px;
+ padding:23px;transition:.25s;min-height:190px;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.game-icon{font-size:37px;margin-bottom:15px}
+.card h3{color:var(--gold);margin:8px 0}
+.card p{color:#aaa;line-height:1.7;font-size:14px}
+.tag{
+ display:inline-block;color:#e5c878;border:1px solid #66542b;
+ padding:5px 10px;border-radius:20px;font-size:11px;
+}
+.info{
+ margin-top:30px;padding:22px;border:1px solid #4d4025;
+ border-radius:12px;background:#15130f;line-height:1.9;
+ color:#d1c7ae;
+}
+footer{
+ border-top:1px solid #29251c;padding:28px 7%;
+ color:#888;text-align:center;line-height:2;
+}
+footer strong{color:var(--gold)}
+@media(max-width:650px){
+ header{padding:15px 5%;align-items:flex-start;gap:15px;flex-direction:column}
+ nav{gap:15px}
+ .hero{padding:55px 6%}
+ .section{padding:35px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a class="logo" href="index.html">NOVARA GLOBAL</a>
+ <nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="games.html" style="color:#d8b45b">الألعاب</a>
+  <a href="wallet.html">المحفظة</a>
+  <a href="support.html">الدعم</a>
+  <a href="business.html">الأعمال</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">THE NOVARA ENTERTAINMENT WORLD</div>
+ <h1>NOVARA <span>PLAY</span></h1>
+ <p>
+  اكتشف عالمًا جديدًا من الترفيه الرقمي.
+  تجربة ألعاب متنوعة، وتصميم عصري، ومنظومة ترفيهية
+  تتطور باستمرار.
+ </p>
+ <div class="actions">
+  <a class="btn" href="#games">اكتشف الألعاب</a>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <h2 class="section-title">مكتبة الألعاب</h2>
+ <p class="subtitle">اكتشف أقسام منظومة NOVARA PLAY.</p>
+
+ <div class="tools">
+  <input id="search" type="search" placeholder="ابحث عن لعبة أو قسم...">
+ </div>
+
+ <div class="filters">
+  <button class="active" data-filter="all">الكل</button>
+  <button data-filter="strategy">استراتيجية</button>
+  <button data-filter="puzzle">ذكاء وألغاز</button>
+  <button data-filter="action">مغامرات</button>
+  <button data-filter="sports">رياضة</button>
+ </div>
+
+ <div class="grid" id="gameGrid">
+
+  <article class="card" data-category="strategy">
+   <div class="game-icon">♟️</div>
+   <span class="tag">استراتيجية</span>
+   <h3>Strategy Arena</h3>
+   <p>عالم من التفكير والتخطيط والتحديات الذهنية.</p>
+  </article>
+
+  <article class="card" data-category="puzzle">
+   <div class="game-icon">🧩</div>
+   <span class="tag">ذكاء وألغاز</span>
+   <h3>Mind Challenge</h3>
+   <p>اختبر مهاراتك في حل الألغاز والتفكير المنطقي.</p>
+  </article>
+
+  <article class="card" data-category="action">
+   <div class="game-icon">🚀</div>
+   <span class="tag">مغامرات</span>
+   <h3>Adventure World</h3>
+   <p>استكشف عوالم مليئة بالمغامرات والتحديات.</p>
+  </article>
+
+  <article class="card" data-category="sports">
+   <div class="game-icon">⚽</div>
+   <span class="tag">رياضة</span>
+   <h3>Sports Arena</h3>
+   <p>اكتشف عالم الرياضة والأنشطة التفاعلية.</p>
+  </article>
+
+ </div>
+
+ <div class="info">
+  <strong>منظومة NOVARA PLAY</strong><br>
+  هذه الصفحة هي واجهة مكتبة الألعاب. تشغيل الألعاب الفعلية
+  يتطلب ربط مزودي الألعاب المعتمدين وخدمات التشغيل الخلفية.
+ </div>
+</section>
+
+<footer>
+ <strong>NOVARA GLOBAL</strong><br>
+ A New Digital Entertainment Experience<br>
+ © 2026 NOVARA GLOBAL. All Rights Reserved.
+</footer>
+
+<script>
+const buttons=document.querySelectorAll('.filters button');
+const cards=document.querySelectorAll('.card');
+const search=document.getElementById('search');
+let category='all';
+
+function updateGames(){
+ const term=search.value.trim().toLowerCase();
+ cards.forEach(card=>{
+  const matchesCategory=category==='all'||card.dataset.category===category;
+  const matchesText=card.innerText.toLowerCase().includes(term);
+  card.style.display=matchesCategory&&matchesText?'block':'none';
+ });
+}
+buttons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  category=button.dataset.filter;
+  updateGames();
+ });
+});
+search.addEventListener('input',updateGames);
+</script>
+
+</body>
+</html>
