@@ -4,30 +4,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVARA GLOBAL</title>
+<meta name="theme-color" content="#090909">
+<meta name="description" content="NOVARA GLOBAL - International Digital Gaming and Technology Platform">
+<title>NOVARA GLOBAL | Beyond Limits</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #44351e}
-.logo{color:#d6ad55;font-size:25px;font-weight:bold;letter-spacing:3px}
-select{padding:10px;background:#171717;color:white;border:1px solid #d6ad55;border-radius:7px}
-.hero{padding:100px 8%;min-height:480px;background:radial-gradient(ellipse at 80% 40%,#493516,#090909 65%)}
-h1{font-size:clamp(42px,8vw,75px);max-width:750px}
-.gold{color:#d6ad55}
-p{color:#ccc;line-height:1.8;max-width:650px;font-size:17px}
-button{padding:15px 28px;background:#d6ad55;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-section{padding:60px 8%}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.card{background:#171717;border:1px solid #493b24;border-radius:12px;padding:25px}
-.card h3{color:#d6ad55}
-footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
-[dir=rtl]{text-align:right}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+:root{--gold:#d6ad55;--panel:#151515;--border:#493b24}
+header{position:sticky;top:0;z-index:10;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#090909ee;border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.logo{color:var(--gold);font-size:23px;font-weight:bold;letter-spacing:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+select{padding:10px;background:#171717;color:white;border:1px solid var(--gold);border-radius:7px}
+.hero{padding:65px 7%;min-height:520px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:radial-gradient(ellipse at 80% 40%,#493516,#090909 65%)}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.12;margin:15px 0}
+.gold{color:var(--gold)}
+p{color:#ccc;line-height:1.8;font-size:16px}
+.hero-image{width:100%;border-radius:15px;border:1px solid var(--border);box-shadow:0 15px 50px #000}
+button,.btn{display:inline-block;padding:14px 25px;background:var(--gold);color:#090909;border:0;border-radius:7px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:65px 7%;scroll-margin-top:80px}
+.section-title{font-size:30px;color:var(--gold);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:25px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card h3{color:var(--gold)}
+.card p{font-size:15px}
+.about{background:#101010}
+footer{text-align:center;padding:35px;color:#aaa;border-top:1px solid #333}
+footer span{color:var(--gold)}
+@media(max-width:800px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;gap:14px}
+ .hero{grid-template-columns:1fr;padding:50px 7%}
+ .hero-image{max-width:550px}
+}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">NOVARA GLOBAL</div>
-<select id="language">
+<nav>
+<a href="#home" data-key="navHome">Home</a>
+<a href="#play" data-key="navPlay">Games</a>
+<a href="#wallet" data-key="navWallet">Wallet</a>
+<a href="#support" data-key="navSupport">Support</a>
+<a href="#business" data-key="navBusiness">Business</a>
+</nav>
+<select id="language" aria-label="Select language">
 <option value="en">English</option>
 <option value="ar">العربية</option>
 <option value="it">Italiano</option>
@@ -36,54 +61,65 @@ footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
 <option value="es">Español</option>
 </select>
 </header>
+
 <main>
-<div class="hero">
+<div class="hero" id="home">
+<div>
 <p class="gold" data-key="tag">A NEW DIGITAL EXPERIENCE</p>
 <h1 data-key="title">PLAY BEYOND <span class="gold">LIMITS.</span></h1>
 <p data-key="intro">Welcome to NOVARA GLOBAL, an international digital gaming and technology platform built for the future.</p>
-<button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})" data-key="button">EXPLORE NOVARA</button>
+<a class="btn" href="#experience" data-key="button">EXPLORE NOVARA</a>
 </div>
+<img class="hero-image" src="file_0000000096f49210950398732d69caed.png" alt="NOVARA GLOBAL digital world">
+</div>
+
 <section id="experience">
-<h2 data-key="heading">THE NOVARA EXPERIENCE</h2>
+<h2 class="section-title" data-key="heading">THE NOVARA EXPERIENCE</h2>
+<p data-key="subheading">Discover our connected digital ecosystem.</p>
 <div class="cards">
-<div class="card"><h3>NOVARA PLAY</h3><p data-key="play">Interactive entertainment and demo games.</p></div>
-<div class="card"><h3>NOVARA CORE</h3><p data-key="core">The technology behind our platform.</p></div>
-<div class="card"><h3>NOVARA BUSINESS</h3><p data-key="business">Tools for business operations.</p></div>
-<div class="card"><h3>NOVARA SUPPORT</h3><p data-key="support">Help and support for our community.</p></div>
+<div class="card" id="play"><h3>NOVARA PLAY</h3><p data-key="play">Interactive entertainment and demo games.</p></div>
+<div class="card" id="core"><h3>NOVARA CORE</h3><p data-key="core">The technology behind our platform.</p></div>
+<div class="card" id="wallet"><h3>NOVARA WALLET</h3><p data-key="wallet">A concept for managing account balances and transaction history.</p></div>
+<div class="card" id="support"><h3>NOVARA SUPPORT</h3><p data-key="support">Help and support for our community.</p></div>
+<div class="card" id="business"><h3>NOVARA BUSINESS</h3><p data-key="business">Tools for business operations and management.</p></div>
+<div class="card" id="analytics"><h3>NOVARA ANALYTICS</h3><p data-key="analytics">Insights and platform performance information.</p></div>
 </div>
 </section>
-<section>
-<h2 data-key="future">BUILT FOR THE FUTURE</h2>
+
+<section class="about">
+<h2 class="section-title" data-key="future">BUILT FOR THE FUTURE</h2>
 <p data-key="vision">Quality, responsible innovation, security and an international user experience.</p>
 </section>
 </main>
-<footer>© 2026 NOVARA GLOBAL. All rights reserved.</footer>
+
+<footer>© 2026 <span>NOVARA GLOBAL</span>. <span data-key="rights">All rights reserved.</span></footer>
+
 <script>
 const words={
-en:["A NEW DIGITAL EXPERIENCE","PLAY BEYOND LIMITS.","Welcome to NOVARA GLOBAL, an international digital gaming and technology platform built for the future.","EXPLORE NOVARA","THE NOVARA EXPERIENCE","Interactive entertainment and demo games.","The technology behind our platform.","Tools for business operations.","Help and support for our community.","BUILT FOR THE FUTURE","Quality, responsible innovation, security and an international user experience."],
-ar:["تجربة رقمية جديدة","العب خارج الحدود.","أهلاً بك في نوفارا جلوبال، منصة دولية للألعاب والتكنولوجيا الرقمية.","اكتشف نوفارا","تجربة نوفارا","الترفيه التفاعلي والألعاب التجريبية.","التكنولوجيا التي تشغل منصتنا.","أدوات إدارة الأعمال.","المساعدة والدعم لمجتمعنا.","نبني المستقبل","الجودة والابتكار المسؤول والأمان وتجربة عالمية مميزة."],
-it:["UNA NUOVA ESPERIENZA DIGITALE","GIOCA SENZA LIMITI.","Benvenuto in NOVARA GLOBAL, una piattaforma internazionale di tecnologia e intrattenimento.","SCOPRI NOVARA","L'ESPERIENZA NOVARA","Intrattenimento interattivo e giochi demo.","La tecnologia della nostra piattaforma.","Strumenti per le operazioni aziendali.","Aiuto e supporto per la community.","COSTRUITO PER IL FUTURO","Qualità, innovazione responsabile, sicurezza ed esperienza internazionale."],
-fr:["UNE NOUVELLE EXPÉRIENCE NUMÉRIQUE","JOUEZ SANS LIMITES.","Bienvenue chez NOVARA GLOBAL, une plateforme internationale de technologie et de divertissement.","DÉCOUVRIR NOVARA","L'EXPÉRIENCE NOVARA","Divertissement interactif et jeux de démonstration.","La technologie de notre plateforme.","Outils pour les opérations commerciales.","Aide et soutien pour notre communauté.","CONSTRUIT POUR L'AVENIR","Qualité, innovation responsable, sécurité et expérience internationale."],
-de:["EIN NEUES DIGITALES ERLEBNIS","SPIEL OHNE GRENZEN.","Willkommen bei NOVARA GLOBAL, einer internationalen Plattform für Technologie und Unterhaltung.","NOVARA ENTDECKEN","DAS NOVARA ERLEBNIS","Interaktive Unterhaltung und Demospiele.","Die Technologie unserer Plattform.","Werkzeuge für Geschäftsabläufe.","Hilfe und Unterstützung für unsere Community.","FÜR DIE ZUKUNFT ENTWICKELT","Qualität, verantwortungsvolle Innovation, Sicherheit und internationale Erfahrung."],
-es:["UNA NUEVA EXPERIENCIA DIGITAL","JUEGA SIN LÍMITES.","Bienvenido a NOVARA GLOBAL, una plataforma internacional de tecnología y entretenimiento.","DESCUBRIR NOVARA","LA EXPERIENCIA NOVARA","Entretenimiento interactivo y juegos de demostración.","La tecnología de nuestra plataforma.","Herramientas para operaciones comerciales.","Ayuda y soporte para nuestra comunidad.","DISEÑADO PARA EL FUTURO","Calidad, innovación responsable, seguridad y experiencia internacional."]
+en:{navHome:"Home",navPlay:"Games",navWallet:"Wallet",navSupport:"Support",navBusiness:"Business",tag:"A NEW DIGITAL EXPERIENCE",title:'PLAY BEYOND <span class="gold">LIMITS.</span>',intro:"Welcome to NOVARA GLOBAL, an international digital gaming and technology platform built for the future.",button:"EXPLORE NOVARA",heading:"THE NOVARA EXPERIENCE",subheading:"Discover our connected digital ecosystem.",play:"Interactive entertainment and demo games.",core:"The technology behind our platform.",wallet:"A concept for managing account balances and transaction history.",support:"Help and support for our community.",business:"Tools for business operations and management.",analytics:"Insights and platform performance information.",future:"BUILT FOR THE FUTURE",vision:"Quality, responsible innovation, security and an international user experience.",rights:"All rights reserved."},
+ar:{navHome:"الرئيسية",navPlay:"الألعاب",navWallet:"المحفظة",navSupport:"الدعم",navBusiness:"الأعمال",tag:"تجربة رقمية جديدة",title:'العب <span class="gold">بلا حدود.</span>',intro:"أهلاً بك في نوفارا جلوبال، منصة دولية للألعاب والتكنولوجيا الرقمية.",button:"اكتشف نوفارا",heading:"تجربة نوفارا",subheading:"اكتشف منظومتنا الرقمية المترابطة.",play:"الترفيه التفاعلي والألعاب التجريبية.",core:"التكنولوجيا التي تشغّل منصتنا.",wallet:"تصور لإدارة أرصدة الحساب وسجل المعاملات.",support:"المساعدة والدعم لمجتمعنا.",business:"أدوات تشغيل وإدارة الأعمال.",analytics:"معلومات الأداء والتحليلات.",future:"نبني المستقبل",vision:"الجودة والابتكار المسؤول والأمان وتجربة عالمية مميزة.",rights:"جميع الحقوق محفوظة."},
+it:{navHome:"Home",navPlay:"Giochi",navWallet:"Portafoglio",navSupport:"Supporto",navBusiness:"Business",tag:"UNA NUOVA ESPERIENZA DIGITALE",title:'GIOCA SENZA <span class="gold">LIMITI.</span>',intro:"Benvenuto in NOVARA GLOBAL, una piattaforma internazionale di tecnologia e intrattenimento.",button:"SCOPRI NOVARA",heading:"L'ESPERIENZA NOVARA",subheading:"Scopri il nostro ecosistema digitale.",play:"Intrattenimento interattivo e giochi demo.",core:"La tecnologia della nostra piattaforma.",wallet:"Un concetto per gestire saldi e transazioni.",support:"Aiuto e supporto per la community.",business:"Strumenti per le operazioni aziendali.",analytics:"Informazioni sulle prestazioni.",future:"COSTRUITO PER IL FUTURO",vision:"Qualità, innovazione responsabile, sicurezza ed esperienza internazionale.",rights:"Tutti i diritti riservati."},
+fr:{navHome:"Accueil",navPlay:"Jeux",navWallet:"Portefeuille",navSupport:"Assistance",navBusiness:"Entreprise",tag:"UNE NOUVELLE EXPÉRIENCE NUMÉRIQUE",title:'JOUEZ SANS <span class="gold">LIMITES.</span>',intro:"Bienvenue chez NOVARA GLOBAL, une plateforme internationale de technologie et de divertissement.",button:"DÉCOUVRIR NOVARA",heading:"L'EXPÉRIENCE NOVARA",subheading:"Découvrez notre écosystème numérique.",play:"Divertissement interactif et jeux de démonstration.",core:"La technologie de notre plateforme.",wallet:"Un concept de gestion des soldes et transactions.",support:"Aide et soutien pour notre communauté.",business:"Outils pour les opérations commerciales.",analytics:"Informations sur les performances.",future:"CONSTRUIT POUR L'AVENIR",vision:"Qualité, innovation responsable, sécurité et expérience internationale.",rights:"Tous droits réservés."},
+de:{navHome:"Startseite",navPlay:"Spiele",navWallet:"Wallet",navSupport:"Support",navBusiness:"Geschäft",tag:"EIN NEUES DIGITALES ERLEBNIS",title:'SPIEL OHNE <span class="gold">GRENZEN.</span>',intro:"Willkommen bei NOVARA GLOBAL, einer internationalen Plattform für Technologie und Unterhaltung.",button:"NOVARA ENTDECKEN",heading:"DAS NOVARA ERLEBNIS",subheading:"Entdecken Sie unser digitales Ökosystem.",play:"Interaktive Unterhaltung und Demospiele.",core:"Die Technologie unserer Plattform.",wallet:"Ein Konzept zur Verwaltung von Guthaben und Transaktionen.",support:"Hilfe und Unterstützung für unsere Community.",business:"Werkzeuge für Geschäftsabläufe.",analytics:"Informationen zur Leistung.",future:"FÜR DIE ZUKUNFT ENTWICKELT",vision:"Qualität, verantwortungsvolle Innovation, Sicherheit und internationale Erfahrung.",rights:"Alle Rechte vorbehalten."},
+es:{navHome:"Inicio",navPlay:"Juegos",navWallet:"Billetera",navSupport:"Soporte",navBusiness:"Negocios",tag:"UNA NUEVA EXPERIENCIA DIGITAL",title:'JUEGA SIN <span class="gold">LÍMITES.</span>',intro:"Bienvenido a NOVARA GLOBAL, una plataforma internacional de tecnología y entretenimiento.",button:"DESCUBRIR NOVARA",heading:"LA EXPERIENCIA NOVARA",subheading:"Descubre nuestro ecosistema digital.",play:"Entretenimiento interactivo y juegos de demostración.",core:"La tecnología de nuestra plataforma.",wallet:"Un concepto para gestionar saldos y transacciones.",support:"Ayuda y soporte para nuestra comunidad.",business:"Herramientas para operaciones comerciales.",analytics:"Información sobre el rendimiento.",future:"DISEÑADO PARA EL FUTURO",vision:"Calidad, innovación responsable, seguridad y experiencia internacional.",rights:"Todos los derechos reservados."}
 };
-const keys=["tag","title","intro","button","heading","play","core","business","support","future","vision"];
 function changeLanguage(lang){
 const t=words[lang]||words.en;
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-keys.forEach((key,i)=>{
-const el=document.querySelector('[data-key="'+key+'"]');
-if(el)el.textContent=t[i];
+document.querySelectorAll("[data-key]").forEach(el=>{
+const key=el.dataset.key;
+if(t[key]!==undefined)el.innerHTML=t[key];
 });
 try{localStorage.setItem("novara-language",lang)}catch(e){}
 }
 let initial=(navigator.language||"en").slice(0,2).toLowerCase();
 try{initial=localStorage.getItem("novara-language")||initial}catch(e){}
 if(!words[initial])initial="en";
-document.getElementById("language").value=initial;
+const selector=document.getElementById("language");
+selector.value=initial;
 changeLanguage(initial);
-document.getElementById("language").addEventListener("change",e=>changeLanguage(e.target.value));
+selector.addEventListener("change",e=>changeLanguage(e.target.value));
 </script>
 </body>
 </html>
