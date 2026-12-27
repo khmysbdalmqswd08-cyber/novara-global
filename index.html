@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARA GLOBAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #44351e}
+.logo{color:#d6ad55;font-size:25px;font-weight:bold;letter-spacing:3px}
+select{padding:10px;background:#171717;color:white;border:1px solid #d6ad55;border-radius:7px}
+.hero{padding:100px 8%;min-height:480px;background:radial-gradient(ellipse at 80% 40%,#493516,#090909 65%)}
+h1{font-size:clamp(42px,8vw,75px);max-width:750px}
+.gold{color:#d6ad55}
+p{color:#ccc;line-height:1.8;max-width:650px;font-size:17px}
+button{padding:15px 28px;background:#d6ad55;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+section{padding:60px 8%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{background:#171717;border:1px solid #493b24;border-radius:12px;padding:25px}
+.card h3{color:#d6ad55}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
+[dir=rtl]{text-align:right}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NOVARA GLOBAL</div>
+<select id="language">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="it">Italiano</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="es">Español</option>
+</select>
+</header>
+<main>
+<div class="hero">
+<p class="gold" data-key="tag">A NEW DIGITAL EXPERIENCE</p>
+<h1 data-key="title">PLAY BEYOND <span class="gold">LIMITS.</span></h1>
+<p data-key="intro">Welcome to NOVARA GLOBAL, an international digital gaming and technology platform built for the future.</p>
+<button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})" data-key="button">EXPLORE NOVARA</button>
+</div>
+<section id="experience">
+<h2 data-key="heading">THE NOVARA EXPERIENCE</h2>
+<div class="cards">
+<div class="card"><h3>NOVARA PLAY</h3><p data-key="play">Interactive entertainment and demo games.</p></div>
+<div class="card"><h3>NOVARA CORE</h3><p data-key="core">The technology behind our platform.</p></div>
+<div class="card"><h3>NOVARA BUSINESS</h3><p data-key="business">Tools for business operations.</p></div>
+<div class="card"><h3>NOVARA SUPPORT</h3><p data-key="support">Help and support for our community.</p></div>
+</div>
+</section>
+<section>
+<h2 data-key="future">BUILT FOR THE FUTURE</h2>
+<p data-key="vision">Quality, responsible innovation, security and an international user experience.</p>
+</section>
+</main>
+<footer>© 2026 NOVARA GLOBAL. All rights reserved.</footer>
+<script>
+const words={
+en:["A NEW DIGITAL EXPERIENCE","PLAY BEYOND LIMITS.","Welcome to NOVARA GLOBAL, an international digital gaming and technology platform built for the future.","EXPLORE NOVARA","THE NOVARA EXPERIENCE","Interactive entertainment and demo games.","The technology behind our platform.","Tools for business operations.","Help and support for our community.","BUILT FOR THE FUTURE","Quality, responsible innovation, security and an international user experience."],
+ar:["تجربة رقمية جديدة","العب خارج الحدود.","أهلاً بك في نوفارا جلوبال، منصة دولية للألعاب والتكنولوجيا الرقمية.","اكتشف نوفارا","تجربة نوفارا","الترفيه التفاعلي والألعاب التجريبية.","التكنولوجيا التي تشغل منصتنا.","أدوات إدارة الأعمال.","المساعدة والدعم لمجتمعنا.","نبني المستقبل","الجودة والابتكار المسؤول والأمان وتجربة عالمية مميزة."],
+it:["UNA NUOVA ESPERIENZA DIGITALE","GIOCA SENZA LIMITI.","Benvenuto in NOVARA GLOBAL, una piattaforma internazionale di tecnologia e intrattenimento.","SCOPRI NOVARA","L'ESPERIENZA NOVARA","Intrattenimento interattivo e giochi demo.","La tecnologia della nostra piattaforma.","Strumenti per le operazioni aziendali.","Aiuto e supporto per la community.","COSTRUITO PER IL FUTURO","Qualità, innovazione responsabile, sicurezza ed esperienza internazionale."],
+fr:["UNE NOUVELLE EXPÉRIENCE NUMÉRIQUE","JOUEZ SANS LIMITES.","Bienvenue chez NOVARA GLOBAL, une plateforme internationale de technologie et de divertissement.","DÉCOUVRIR NOVARA","L'EXPÉRIENCE NOVARA","Divertissement interactif et jeux de démonstration.","La technologie de notre plateforme.","Outils pour les opérations commerciales.","Aide et soutien pour notre communauté.","CONSTRUIT POUR L'AVENIR","Qualité, innovation responsable, sécurité et expérience internationale."],
+de:["EIN NEUES DIGITALES ERLEBNIS","SPIEL OHNE GRENZEN.","Willkommen bei NOVARA GLOBAL, einer internationalen Plattform für Technologie und Unterhaltung.","NOVARA ENTDECKEN","DAS NOVARA ERLEBNIS","Interaktive Unterhaltung und Demospiele.","Die Technologie unserer Plattform.","Werkzeuge für Geschäftsabläufe.","Hilfe und Unterstützung für unsere Community.","FÜR DIE ZUKUNFT ENTWICKELT","Qualität, verantwortungsvolle Innovation, Sicherheit und internationale Erfahrung."],
+es:["UNA NUEVA EXPERIENCIA DIGITAL","JUEGA SIN LÍMITES.","Bienvenido a NOVARA GLOBAL, una plataforma internacional de tecnología y entretenimiento.","DESCUBRIR NOVARA","LA EXPERIENCIA NOVARA","Entretenimiento interactivo y juegos de demostración.","La tecnología de nuestra plataforma.","Herramientas para operaciones comerciales.","Ayuda y soporte para nuestra comunidad.","DISEÑADO PARA EL FUTURO","Calidad, innovación responsable, seguridad y experiencia internacional."]
+};
+const keys=["tag","title","intro","button","heading","play","core","business","support","future","vision"];
+function changeLanguage(lang){
+const t=words[lang]||words.en;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+keys.forEach((key,i)=>{
+const el=document.querySelector('[data-key="'+key+'"]');
+if(el)el.textContent=t[i];
+});
+try{localStorage.setItem("novara-language",lang)}catch(e){}
+}
+let initial=(navigator.language||"en").slice(0,2).toLowerCase();
+try{initial=localStorage.getItem("novara-language")||initial}catch(e){}
+if(!words[initial])initial="en";
+document.getElementById("language").value=initial;
+changeLanguage(initial);
+document.getElementById("language").addEventListener("change",e=>changeLanguage(e.target.value));
+</script>
+</body>
+</html>
