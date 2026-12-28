@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NOVARA GLOBAL | Account</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090909;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: #151515;
+  border: 1px solid #b99745;
+  border-radius: 18px;
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6b45c;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #d6b45c;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #222;
+  color: white;
+  font-size: 15px;
+  direction: ltr;
+  text-align: left;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #c5a34d;
+  color: #090909;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e0c16e;
+}
+
+.switch {
+  background: transparent;
+  color: #d6b45c;
+  border: 1px solid #b99745;
+}
+
+#message {
+  margin-top: 18px;
+  line-height: 1.7;
+  color: #e0c16e;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  display: block;
+  margin-top: 22px;
+  color: #aaa;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">NOVARA GLOBAL</div>
+  <p class="subtitle">Your Digital World Starts Here</p>
+
+  <h2 id="heading">إنشاء حساب جديد</h2>
+
+  <input
+    type="text"
+    id="name"
+    placeholder="الاسم الكامل"
+  >
+
+  <input
+    type="email"
+    id="email"
+    placeholder="Email Address"
+  >
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Password"
+  >
+
+  <button id="mainButton" onclick="handleAuth()">
+    إنشاء حساب
+  </button>
+
+  <button class="switch" onclick="toggleMode()">
+    عندك حساب بالفعل؟ تسجيل الدخول
+  </button>
+
+  <div id="message"></div>
+
+  <a class="back" href="index.html">
+    العودة إلى NOVARA GLOBAL
+  </a>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://yiqmwaxxynxnynkxifiv.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_slRQG1duwKdVlQ5Y6RZ_qA_Mz_e2bId";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let isLogin = false;
+
+function toggleMode() {
+  isLogin = !isLogin;
+
+  document.getElementById("heading").textContent =
+    isLogin ? "تسجيل الدخول" : "إنشاء حساب جديد";
+
+  document.getElementById("mainButton").textContent =
+    isLogin ? "دخول إلى حسابي" : "إنشاء حساب";
+
+  document.querySelector(".switch").textContent =
+    isLogin
+    ? "ليس لديك حساب؟ إنشاء حساب جديد"
+    : "عندك حساب بالفعل؟ تسجيل الدخول";
+
+  document.getElementById("name").style.display =
+    isLogin ? "none" : "block";
+
+  document.getElementById("message").textContent = "";
+}
+
+async function handleAuth() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const message = document.getElementById("message");
+  const button = document.getElementById("mainButton");
+
+  message.textContent = "";
+
+  if (!email || !password) {
+    message.textContent = "من فضلك أدخل البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف.";
+    return;
+  }
+
+  if (!isLogin && !name) {
+    message.textContent = "من فضلك اكتب اسمك الكامل.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "جارٍ التنفيذ...";
+
+  try {
+    if (isLogin) {
+      const { data, error } =
+        await db.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      message.textContent = "تم تسجيل الدخول بنجاح.";
+
+      window.location.href = "index.html";
+
+    } else {
+      const { data, error } =
+        await db.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: name
+            },
+            emailRedirectTo:
+              "https://khmysbdalmqswd08-cyber.github.io/novara-global/auth.html"
+          }
+        });
+
+      if (error) throw error;
+
+      if (data.session) {
+        message.textContent = "تم إنشاء حسابك بنجاح.";
+      } else {
+        message.textContent =
+          "تم إنشاء الحساب. راجع بريدك الإلكتروني واضغط رابط التأكيد.";
+      }
+    }
+
+  } catch (error) {
+    message.textContent = "حدث خطأ: " + error.message;
+
+  } finally {
+    button.disabled = false;
+    button.textContent =
+      isLogin ? "دخول إلى حسابي" : "إنشاء حساب";
+  }
+}
+</script>
+
+</body>
+</html>
