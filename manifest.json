@@ -1,0 +1,11 @@
+{
+"name": "NOVARA GLOBAL",
+"short_name": "NOVARA",
+"start_url": "index.html",
+"display": "standalone",
+"background_color": "#070707",
+"theme_color": "#d4af37",
+"icons": [
+{"src": "file_0000000096f49210950398732d69caed.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+]
+}
