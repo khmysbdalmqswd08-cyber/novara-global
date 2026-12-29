@@ -2,33 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#d4af37">
-<title>NOVARA GLOBAL | A WORLD OF PLAY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVARA GLOBAL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#070707;--card:#141414;--line:#262626}
-body{background:var(--bg);color:#fff;padding-bottom:78px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#070707;color:#fff;padding-bottom:70px}
 a{text-decoration:none;color:inherit}
-.ticker{background:var(--gold);color:#000;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold;padding:7px 0}
-.ticker div{display:inline-block;animation:move 22s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
-.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:13px 18px}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-.logo span{display:block;font-size:9px;letter-spacing:6px;color:#fff}
-.btns{display:flex;gap:8px}
-.btn{padding:10px 17px;border-radius:24px;font-weight:bold;font-size:13px}
-.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
-.btn-line{border:1px solid var(--gold);color:var(--gold)}
-nav{max-width:1100px;margin:auto;display:flex;gap:7px;padding:0 18px 12px;overflow-x:auto}
-nav a{padding:8px 16px;border-radius:20px;background:#1a1a1a;font-size:13px;white-space:nowrap;border:1px solid #242424}
-nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:bold;border:none}
-.wrap{max-width:1100px;margin:auto;padding:0 18px}
-.hero{position:relative;margin-top:16px;border-radius:26px;overflow:hidden;border:1px solid #3a2f08;min-height:360px;display:flex;align-items:flex-end}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .over{position:relative;width:100%;padding:28px 22px;background:linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.3),transparent)}
-.hero small{color:var(--gold2);letter-spacing:4px;font-size:11px;font-weight:bold}
-.hero h1{font-size:36px;line-height:1.25;margin:10px 0}
-.hero h1 b{color:var(--gold2)}
+.ticker{background:#d4af37;color:#000;font-size:12px;font-weight:bold;padding:7px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #262626}
+.logo{color:#d4af37;font-weight:900;font-size:22px}
+.btn{background:#d4af37;color:#000;padding:9px 16px;border-radius:20px;font-weight:bold;border:0}
+.wrap{padding:16px;max-width:800px;margin:auto}
+.hero{border:1px solid #3a2f08;border-radius:20px;padding:22px;text-align:center;margin-top:14px}
+.hero h1{font-size:28px;margin:8px 0}
+.hero b{color:#f5d76e}
+.box{background:#141414;border:1px solid #262626;border-radius:16px;padding:16px;margin-top:16px}
+.box h2{color:#f5d76e;margin-bottom:10px}
+.odds{display:flex;gap:6px;margin-top:10px}
+.odds button{flex:1;background:#222;color:#f5d76e;border:1px solid #333;padding:10px;border-radius:10px;font-weight:bold}
+.dep{text-align:center}
+.num{font-size:26px;font-weight:900;color:#f5d76e;margin:10px 0;letter-spacing:2px}
+#timer{color:#ff3b30;font-weight:bold;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #262626;font-size:12px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#d4af37;color:#000;padding:10px 18px;border-radius:20px;display:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="ticker">NOVARA GLOBAL • إيداع وسحب فوري • دعم 24/7</div>
+<header><div class="logo">NOVARA</div><a class="btn" href="#deposit">إيداع</a></header>
+<div class="wrap">
+<div class="hero"><h1>A WORLD OF PLAY<br><b>BEYOND LIMITS</b></h1><p>رياضة وألعاب في مكان واحد</p></div>
+<div class="box"><h2>⚽ الأهلي و الزمالك</h2><p>مباشر الآن</p><div class="odds"><button onclick="pick(this)">1 1.45</button><button onclick="pick(this)">X 4.20</button><button onclick="pick(this)">2 6.00</button></div></div>
+<div class="box dep" id="deposit"><h2>💰 إيداع مباشر</h2><p>حوّل على الرقم ده على طول</p><div class="num" id="depNum">01211236064</div><button class="btn" onclick="copyNum()">نسخ الرقم</button><p id="timer">الرقم ده هيلغي بعد 10:00</p></div>
+</div>
+<div class="bottom"><a href="index.html">🏠 الرئيسية</a><a href="#deposit">💰 إيداع</a><a href="#deposit">🎧 الدعم</a></div>
+<div id="toast"></div>
+<script>
+function show(t){var e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function pick(el){show('تم الاختيار ✓')}
+function copyNum(){navigator.clipboard.writeText(document.getElementById('depNum').innerText);show('تم نسخ الرقم ✓')}
+var s=600;setInterval(()=>{s--;if(s<0)s=600;var m=Math.floor(s/60),x=s%60;if(x<10)x='0'+x;document.getElementById('timer').innerText='الرقم ده هيلغي بعد '+m+':'+x},1000)
+</script>
+</body>
+</html>
