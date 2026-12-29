@@ -2,46 +2,142 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVARA GLOBAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVARA GLOBAL | نوفارا جلوبال</title>
+<link rel="manifest" href="manifest.json">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#070707;color:#fff;padding-bottom:70px}
-a{text-decoration:none;color:inherit}
-.ticker{background:#d4af37;color:#000;font-size:12px;font-weight:bold;padding:7px;text-align:center}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #262626}
-.logo{color:#d4af37;font-weight:900;font-size:22px}
-.btn{background:#d4af37;color:#000;padding:9px 16px;border-radius:20px;font-weight:bold;border:0}
-.wrap{padding:16px;max-width:800px;margin:auto}
-.hero{border:1px solid #3a2f08;border-radius:20px;padding:22px;text-align:center;margin-top:14px}
-.hero h1{font-size:28px;margin:8px 0}
-.hero b{color:#f5d76e}
-.box{background:#141414;border:1px solid #262626;border-radius:16px;padding:16px;margin-top:16px}
-.box h2{color:#f5d76e;margin-bottom:10px}
-.odds{display:flex;gap:6px;margin-top:10px}
-.odds button{flex:1;background:#222;color:#f5d76e;border:1px solid #333;padding:10px;border-radius:10px;font-weight:bold}
-.dep{text-align:center}
-.num{font-size:26px;font-weight:900;color:#f5d76e;margin:10px 0;letter-spacing:2px}
-#timer{color:#ff3b30;font-weight:bold;margin-top:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #262626;font-size:12px}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#d4af37;color:#000;padding:10px 18px;border-radius:20px;display:none;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b1622;color:#fff}
+a{text-decoration:none;color:#fff}
+.top{background:#07111d;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#00c853}
+.logo small{display:block;font-size:9px;color:#8aa0b5;letter-spacing:3px}
+.btns{display:flex;gap:8px}
+.btn{padding:9px 16px;border-radius:6px;font-weight:bold;font-size:14px;border:none;cursor:pointer}
+.login{background:#1c344d;color:#fff}
+.reg{background:#00c853;color:#fff}
+.sub{background:#12283f;display:flex;gap:18px;padding:10px 14px;overflow-x:auto;font-size:14px;font-weight:bold;white-space:nowrap}
+.sub a.active{color:#00c853;border-bottom:2px solid #00c853;padding-bottom:4px}
+.hero{margin:12px;background:linear-gradient(135deg,#0a2a4a,#00c853);border-radius:14px;padding:22px}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{color:#d6ffe2;font-size:14px;line-height:1.6}
+.hero button{margin-top:14px;background:#fff;color:#07111d;border:none;padding:11px 22px;border-radius:8px;font-weight:900;cursor:pointer}
+.wrap{display:flex;gap:12px;padding:0 12px 12px}
+.side{width:210px;background:#12283f;border-radius:12px;padding:12px;flex-shrink:0}
+.side h3{font-size:14px;color:#8aa0b5;margin-bottom:10px}
+.side a{display:flex;justify-content:space-between;padding:9px 6px;font-size:14px;border-bottom:1px solid #1c344d}
+.side b{background:#00c853;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px}
+.main{flex:1;min-width:0}
+.card{background:#12283f;border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin-bottom:12px}
+.card h2 span{color:#00c853}
+.match{display:flex;justify-content:space-between;align-items:center;background:#0b1622;border-radius:10px;padding:11px;margin-bottom:9px}
+.teams{font-size:14px;font-weight:bold;line-height:1.5}
+.teams small{color:#00c853}
+.odds{display:flex;gap:6px}
+.odd{background:#1c344d;border:none;color:#fff;padding:8px 10px;border-radius:7px;cursor:pointer;text-align:center;min-width:52px}
+.odd small{display:block;color:#8aa0b5;font-size:10px}
+.odd b{color:#ffd54f}
+.odd:active{background:#00c853}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.game{border-radius:12px;padding:22px 10px;text-align:center;font-weight:900;font-size:15px;min-height:95px;display:flex;align-items:center;justify-content:center}
+.g1{background:linear-gradient(135deg,#7b1fa2,#e91e63)}
+.g2{background:linear-gradient(135deg,#ff9800,#f44336)}
+.g3{background:linear-gradient(135deg,#009688,#00c853)}
+.g4{background:linear-gradient(135deg,#1565c0,#00b0ff)}
+.g5{background:linear-gradient(135deg,#5d4037,#ff9800)}
+.g6{background:linear-gradient(135deg,#111,#444);border:1px solid #ffd54f;color:#ffd54f}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.promo{border-radius:12px;padding:16px;background:linear-gradient(135deg,#263238,#37474f)}
+.promo b{color:#ffd54f;font-size:18px}
+.promo p{font-size:13px;color:#cfd8dc;margin-top:6px;line-height:1.5}
+footer{background:#07111d;padding:20px 14px;text-align:center;color:#8aa0b5;font-size:13px;line-height:1.8}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00c853;color:#fff;padding:12px 20px;border-radius:30px;font-weight:bold;display:none;z-index:20}
+@media(max-width:700px){.wrap{flex-direction:column}.side{width:100%;display:flex;overflow-x:auto;gap:14px}.side h3{display:none}.side a{border:none;white-space:nowrap}.games{grid-template-columns:repeat(2,1fr)}.promos{grid-template-columns:1fr}.logo{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="ticker">NOVARA GLOBAL • إيداع وسحب فوري • دعم 24/7</div>
-<header><div class="logo">NOVARA</div><a class="btn" href="#deposit">إيداع</a></header>
-<div class="wrap">
-<div class="hero"><h1>A WORLD OF PLAY<br><b>BEYOND LIMITS</b></h1><p>رياضة وألعاب في مكان واحد</p></div>
-<div class="box"><h2>⚽ الأهلي و الزمالك</h2><p>مباشر الآن</p><div class="odds"><button onclick="pick(this)">1 1.45</button><button onclick="pick(this)">X 4.20</button><button onclick="pick(this)">2 6.00</button></div></div>
-<div class="box dep" id="deposit"><h2>💰 إيداع مباشر</h2><p>حوّل على الرقم ده على طول</p><div class="num" id="depNum">01211236064</div><button class="btn" onclick="copyNum()">نسخ الرقم</button><p id="timer">الرقم ده هيلغي بعد 10:00</p></div>
+<header class="top">
+<a href="index.html" class="logo">NOVARA<span>GLOBAL</span><small>SPORTS • CASINO • LIVE</small></a>
+<div class="btns">
+<a class="btn login" href="auth.html">تسجيل الدخول</a>
+<a class="btn reg" href="auth.html">التسجيل</a>
 </div>
-<div class="bottom"><a href="index.html">🏠 الرئيسية</a><a href="#deposit">💰 إيداع</a><a href="#deposit">🎧 الدعم</a></div>
-<div id="toast"></div>
+</header>
+
+<nav class="sub">
+<a href="index.html" class="active">🏠 الرئيسية</a>
+<a href="sports.html">⚽ الرياضة</a>
+<a href="sports.html">🔴 مباشر</a>
+<a href="games.html">🎰 الكازينو</a>
+<a href="games.html">🎮 الألعاب</a>
+<a href="games.html">✈️ Aviator</a>
+<a href="index.html">🎁 العروض</a>
+</nav>
+
+<section class="hero">
+<h1>مكافأة ترحيبية 200%</h1>
+<p>أهلاً بيك في NOVARA GLOBAL<br>رياضة مباشرة، كازينو، وألعاب سريعة في مكان واحد</p>
+<button onclick="location.href='auth.html'">سجل دلوقتي وابدأ</button>
+</section>
+
+<div class="wrap">
+<aside class="side">
+<h3>الرياضات</h3>
+<a href="sports.html">⚽ كرة القدم <b>128</b></a>
+<a href="sports.html">🎾 التنس <b>42</b></a>
+<a href="sports.html">🏀 كرة السلة <b>35</b></a>
+<a href="sports.html">🥊 الملاكمة <b>12</b></a>
+<a href="games.html">🎰 الكازينو <b>500+</b></a>
+<a href="games.html">✈️ Aviator <b>مباشر</b></a>
+</aside>
+
+<main class="main">
+<section class="card">
+<h2>🔴 مباريات مباشرة <span>LIVE</span></h2>
+<div class="match"><div class="teams">الأهلي × الزمالك<br><small>67' • 2 - 1</small></div><div class="odds"><button class="odd" onclick="pick(this)"><small>1</small><b>1.85</b></button><button class="odd" onclick="pick(this)"><small>X</small><b>3.20</b></button><button class="odd" onclick="pick(this)"><small>2</small><b>4.10</b></button></div></div>
+<div class="match"><div class="teams">ريال مدريد × برشلونة<br><small>34' • 1 - 0</small></div><div class="odds"><button class="odd" onclick="pick(this)"><small>1</small><b>2.10</b></button><button class="odd" onclick="pick(this)"><small>X</small><b>3.00</b></button><button class="odd" onclick="pick(this)"><small>2</small><b>3.40</b></button></div></div>
+<div class="match"><div class="teams">مانشستر سيتي × ليفربول<br><small>اليوم 22:00</small></div><div class="odds"><button class="odd" onclick="pick(this)"><small>1</small><b>2.40</b></button><button class="odd" onclick="pick(this)"><small>X</small><b>3.30</b></button><button class="odd" onclick="pick(this)"><small>2</small><b>2.90</b></button></div></div>
+</section>
+
+<section class="card">
+<h2>🎰 ألعاب مشهورة</h2>
+<div class="games">
+<a class="game g1" href="games.html">✈️ Aviator</a>
+<a class="game g2" href="games.html">🎡 Roulette</a>
+<a class="game g3" href="games.html">⚽ Football X</a>
+<a class="game g4" href="games.html">🎰 Slots</a>
+<a class="game g5" href="games.html">🃏 Blackjack</a>
+<a class="game g6" href="games.html">💎 Crash X</a>
+</div>
+</section>
+
+<section class="card">
+<h2>🎁 العروض</h2>
+<div class="promos">
+<div class="promo"><b>200% بونص</b><p>على أول إيداع ليك في NOVARA GLOBAL</p></div>
+<div class="promo"><b>Cashback يومي</b><p>ارجع جزء من خسائرك كل يوم</p></div>
+</div>
+</section>
+</main>
+</div>
+
+<footer>
+<b style="color:#fff">NOVARA GLOBAL</b><br>
+رياضة • كازينو مباشر • ألعاب<br>
+© 2026 NOVARA GLOBAL - جميع الحقوق محفوظة
+</footer>
+
+<div class="toast" id="toast">تم اختيار الأودز ✓</div>
 <script>
-function show(t){var e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
-function pick(el){show('تم الاختيار ✓')}
-function copyNum(){navigator.clipboard.writeText(document.getElementById('depNum').innerText);show('تم نسخ الرقم ✓')}
-var s=600;setInterval(()=>{s--;if(s<0)s=600;var m=Math.floor(s/60),x=s%60;if(x<10)x='0'+x;document.getElementById('timer').innerText='الرقم ده هيلغي بعد '+m+':'+x},1000)
+function pick(el){
+document.querySelectorAll('.odd').forEach(x=>x.style.background='#1c344d');
+el.style.background='#00c853';
+var t=document.getElementById('toast');
+t.style.display='block';
+setTimeout(()=>t.style.display='none',1600);
+}
 </script>
 </body>
 </html>
