@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVARA ADMIN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;padding:18px}
+h1{color:#d4af37;font-size:24px}
+h1 span{display:block;font-size:10px;letter-spacing:4px;color:#fff}
+.box{background:#151515;border:1px solid #262626;border-radius:16px;padding:16px;margin-top:14px}
+.box h2{font-size:16px;margin-bottom:10px;color:#f5d76e}
+.bal{font-size:26px;font-weight:bold;color:#f5d76e}
+.req{background:#1c1c1c;border:1px solid #2e2e2e;border-radius:13px;padding:13px;margin-top:10px}
+.req p{color:#bbb;font-size:13px;line-height:1.8;margin:5px 0}
+.req b{color:#fff}
+.btns{display:flex;gap:8px;margin-top:10px}
+button{flex:1;padding:11px;border-radius:11px;border:none;font-weight:bold;cursor:pointer}
+.ok{background:#d4af37;color:#000}
+.no{background:#2a2a2a;color:#fff;border:1px solid #444}
+.add{background:#222;color:#f5d76e;border:1px solid #d4af37;width:100%;margin-top:9px}
+a{color:#d4af37}
+</style>
+</head>
+<body>
+<h1>NOVARA ADMIN<span>CONTROL PANEL</span></h1>
+<div class="box"><h2>رصيد اللاعبين دلوقتي</h2><div class="bal" id="bal">1000 💰</div>
+<button class="add" onclick="addBal(1000)">+ زود 1000 تجريبي</button>
+<button class="add" onclick="resetBal()">رجع الرصيد 1000</button>
+</div>
+
+<div class="box"><h2>طلبات الإيداع والسحب ⏳</h2><div id="list"></div></div>
+<p style="margin-top:16px;text-align:center"><a href="index.html">← رجوع للموقع</a></p>
+
+<script>
+let balance=parseInt(localStorage.getItem('novara_balance')||'1000');
+function showBal(){document.getElementById('bal').textContent=balance+' 💰'}
+showBal();
+function saveBal(){localStorage.setItem('novara_balance',balance);showBal()}
+function addBal(n){balance+=n;saveBal();alert('تم إضافة '+n+' جنيه')}
+function resetBal(){balance=1000;saveBal();alert('رجع 1000')}
+
+let reqs=JSON.parse(localStorage.getItem('novara_requests')||'[]');
+if(reqs.length==0){
+reqs=[{type:'إيداع فودافون كاش',amount:500,phone:'0100 000 0000',time:'دلوقتي'}];
+localStorage.setItem('novara_requests',JSON.stringify(reqs));
+}
+function render(){
+let list=document.getElementById('list');
+if(reqs.length==0){list.innerHTML='<p style="color:#888">مفيش طلبات دلوقتي</p>';return}
+list.innerHTML='';
+reqs.forEach((r,i)=>{
+let div=document.createElement('div');div.className='req';
+div.innerHTML='<b>'+r.type+'</b><p>المبلغ: '+r.amount+' جنيه<br>الرقم: '+(r.phone||'-')+'<br>الوقت: '+(r.time||'-')+'</p><div class="btns"><button class="ok" onclick="approve('+i+')">موافق ✅</button><button class="no" onclick="reject('+i+')">رفض ❌</button></div>';
+list.appendChild(div);
+});
+}
+function approve(i){
+let r=reqs[i];
+if(r.type.includes('سحب')){balance-=r.amount}else{balance+=r.amount}
+saveBal();
+reqs.splice(i,1);
+localStorage.setItem('novara_requests',JSON.stringify(reqs));
+render();
+alert('تمت الموافقة، الرصيد بقى '+balance);
+}
+function reject(i){
+reqs.splice(i,1);
+localStorage.setItem('novara_requests',JSON.stringify(reqs));
+render();
+alert('اترفض الطلب');
+}
+render();
+</script>
+</body>
+</html>
