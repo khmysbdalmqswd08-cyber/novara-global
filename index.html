@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#d4af37"><title>NOVARA GLOBAL | A WORLD OF PLAY</title>
+<meta name="theme-color" content="#d4af37">
+<title>NOVARA GLOBAL | A WORLD OF PLAY</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 :root{--gold:#d4af37;--gold2:#f5d76e;--bg:#070707;--card:#141414;--line:#262626}
@@ -31,82 +32,3 @@ nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#
 .hero small{color:var(--gold2);letter-spacing:4px;font-size:11px;font-weight:bold}
 .hero h1{font-size:36px;line-height:1.25;margin:10px 0}
 .hero h1 b{color:var(--gold2)}
-.hero p{color:#ddd;font-size:14px;line-height:1.7}
-.stats{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-.stat{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:9px 14px}
-.stat b{color:var(--gold2);font-size:17px;display:block}
-.stat span{color:#bbb;font-size:11px}
-.cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.sec{margin-top:30px}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.sec-head h2{font-size:20px}
-.sec-head h2 i{color:var(--gold)}
-.sec-head a{color:var(--gold);font-size:13px}
-.grid{display:grid;gap:12px}
-.matches{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.match{background:linear-gradient(160deg,#181818,#101010);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px}
-.match img{width:68px;height:68px;border-radius:14px;object-fit:cover}
-.match .info{flex:1}
-.live{color:#ff3b30;font-size:11px;font-weight:bold}
-.time{color:#888;font-size:11px}
-.match h3{font-size:15px;margin:5px 0 2px}
-.match small{color:#777;font-size:11px}
-.odds{display:flex;gap:6px;margin-top:9px}
-.odds button{flex:1;background:#222;border:1px solid #333;text-align:center;padding:7px 2px;border-radius:10px;font-size:11px;color:#aaa;cursor:pointer}
-.odds button b{color:var(--gold2);display:block;font-size:14px}
-.odds button.on{background:var(--gold);color:#000;border-color:var(--gold)}
-.odds button.on b{color:#000}
-.games{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.game img{width:100%;height:115px;object-fit:cover;display:block}
-.game .txt{padding:12px;text-align:center}
-.game h3{font-size:15px;margin-bottom:3px}
-.game small{color:var(--gold2);font-size:11px;letter-spacing:1px}
-.banner{position:relative;border-radius:22px;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;border:1px solid var(--line)}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner .over{position:relative;padding:20px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);width:100%}
-footer{margin-top:36px;background:#0d0d0d;border-top:1px solid var(--line);text-align:center;padding:26px 18px;color:#777;font-size:12px;line-height:1.9}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
-.bottom a{text-align:center;font-size:10px;color:#888}
-.bottom a span{display:block;font-size:20px}
-.bottom a.active{color:var(--gold2)}
-#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99;font-size:14px}
-</style>
-</head>
-<body>
-<div class="ticker"><div>🏆 أحمد كسب 4500 في كراش &nbsp;•&nbsp; سارة كسبت 1200 في الطيارة &nbsp;•&nbsp; محمد كسب 9800 من الرياضة &nbsp;•&nbsp; NOVARA GLOBAL - BEYOND LIMITS</div></div>
-<header>
-<div class="head">
-<div class="logo">NOVARA<span>GLOBAL</span></div>
-<div class="btns"><a class="btn btn-line" href="auth.html">دخول</a><a class="btn btn-gold" href="https://wa.me/201211236064">إيداع</a></div>
-</div>
-<nav>
-<a class="active" href="index.html">الرئيسية</a>
-<a href="sports.html">⚽ الرياضة</a>
-<a href="games.html">🎮 الألعاب</a>
-<a href="auth.html">💰 المحفظة</a>
-<a href="auth.html">الدعم</a>
-</nav>
-</header>
-
-<div class="wrap">
-<div class="hero">
-<img class="bg" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1600&auto=format&fit=crop" alt="ملعب NOVARA">
-<div class="over">
-<small>THE NOVARA ENTERTAINMENT WORLD</small>
-<h1>A WORLD OF PLAY.<br><b>BEYOND LIMITS.</b></h1>
-<p>رياضة وألعاب في مكان واحد، بتجربة فاخرة زي أكبر المنصات في العالم.</p>
-<div class="stats">
-<div class="stat"><b id="online">12,480</b><span>لاعب دلوقتي</span></div>
-<div class="stat"><b>850+</b><span>لعبة</span></div>
-<div class="stat"><b>24/7</b><span>دعم مباشر</span></div>
-</div>
-<div class="cta"><a class="btn btn-gold" href="games.html">العب دلوقتي 🚀</a><a class="btn btn-line" href="sports.html">الرياضة ⚽</a></div>
-</div>
-</div>
-
-<div class="sec">
-<div class="sec-head"><h2>مباريات <i>مباشرة</i> 🔥</h2><a href="sports.html">الكل ←</a></div>
-<div class="grid matches">
-<div class="match"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=400&auto=format&fit=crop" alt=""><div class="info"><span class="live">● LIVE 67'</span> <span class="time">الدوري المصري</span><h3>الأهلي 2 - 1 الزمالك</h3><small>دوس على الأودز جربها</small><div class="odds"><button onclick="pick(this)">1<b>1.45</b></button><button onclick="pick(this)">X<b>4.20</b></button><button onclick="pick(this)">2<b>6.00</b></button></div></div></div>
-<div class="match"><img src="https://images.unsplash.com/photo-1579952363873-27
