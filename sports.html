@@ -1,346 +1,158 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>NOVARA SPORTS | Beyond The Game</title>
-
+<title>NOVARA | الرياضة</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:#080808;
-color:#fff;
-font-family:Arial,sans-serif
-}
-header{
-padding:18px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
-border-bottom:1px solid #3c3019;
-background:#0b0b0b
-}
-.logo{
-font-size:23px;
-font-weight:900;
-letter-spacing:3px;
-color:#e4c16b
-}
-.logo span{color:#fff}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{
-color:#ddd;
-text-decoration:none;
-font-size:13px;
-transition:.3s
-}
-nav a:hover{color:#e4c16b}
-.hero{
-min-height:440px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:70px 20px;
-background:
-linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.48),rgba(0,0,0,.88)),
-url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85') center/cover;
-border-bottom:1px solid #493817
-}
-.hero-content{max-width:850px}
-.eyebrow{
-color:#e4c16b;
-letter-spacing:5px;
-font-size:12px;
-font-weight:bold
-}
-.hero h1{
-font-size:clamp(42px,8vw,82px);
-line-height:1.05;
-margin:20px 0;
-font-weight:900
-}
-.hero h1 span{color:#e4c16b}
-.hero p{
-color:#ddd;
-font-size:16px;
-line-height:1.8;
-max-width:650px;
-margin:auto
-}
-.hero-button{
-display:inline-block;
-margin-top:28px;
-padding:14px 30px;
-background:#d8b45a;
-color:#080808;
-text-decoration:none;
-font-weight:bold;
-border-radius:4px;
-letter-spacing:1px
-}
-section{padding:55px 6%}
-.section-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-margin-bottom:25px
-}
-h2{
-color:#e4c16b;
-font-size:27px;
-margin:0
-}
-.section-heading p{color:#888;font-size:13px}
-.sports-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:20px
-}
-.sport-card{
-position:relative;
-height:310px;
-overflow:hidden;
-border:1px solid #40331c;
-border-radius:12px;
-background:#151515;
-transition:.35s
-}
-.sport-card:hover{
-transform:translateY(-7px);
-border-color:#d8b45a
-}
-.sport-card img{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:.5s
-}
-.sport-card:hover img{transform:scale(1.08)}
-.sport-card:after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(transparent 25%,rgba(0,0,0,.95))
-}
-.sport-info{
-position:absolute;
-z-index:2;
-bottom:22px;
-left:22px;
-right:22px
-}
-.sport-info h3{
-font-size:25px;
-margin:0 0 8px;
-color:#fff
-}
-.sport-info p{
-font-size:13px;
-color:#ccc;
-line-height:1.5;
-margin:0
-}
-.sport-label{
-color:#e4c16b;
-font-size:10px;
-letter-spacing:2px;
-margin-bottom:8px;
-display:block
-}
-.feature{
-background:linear-gradient(120deg,#17130b,#0c0c0c);
-border:1px solid #493817;
-border-radius:12px;
-padding:30px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:25px;
-align-items:center
-}
-.feature h3{
-font-size:28px;
-color:#e4c16b;
-margin-top:0
-}
-.feature p{
-color:#aaa;
-line-height:1.8;
-font-size:14px
-}
-.feature img{
-width:100%;
-height:240px;
-object-fit:cover;
-border-radius:9px
-}
-.data-status{
-border:1px solid #493817;
-background:#111;
-padding:25px;
-border-radius:10px
-}
-.data-status h3{color:#e4c16b}
-.data-status p{color:#aaa;line-height:1.7;font-size:14px}
-.status{
-color:#d8b45a;
-font-size:12px;
-letter-spacing:1px
-}
-.notice{
-margin-top:20px;
-padding:18px;
-border-left:3px solid #d8b45a;
-background:#121212;
-color:#999;
-line-height:1.7;
-font-size:13px
-}
-footer{
-border-top:1px solid #332710;
-padding:35px 6%;
-text-align:center;
-color:#777;
-font-size:13px;
-line-height:2
-}
-footer strong{color:#d8b45a}
-@media(max-width:650px){
-header{justify-content:center}
-nav{justify-content:center;gap:13px}
-.hero{min-height:380px}
-.feature{grid-template-columns:1fr}
-section{padding:40px 5%}
-.sport-card{height:270px}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#0b0b0b;--card:#161616;--line:#262626}
+body{background:var(--bg);color:#fff;padding-bottom:150px}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:#0d0d0d;border-bottom:2px solid var(--gold)}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-size:23px;font-weight:900;color:var(--gold)}
+.logo span{display:block;font-size:8px;letter-spacing:5px;color:#fff}
+.bal{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:20px;padding:8px 14px;font-size:13px}
+.bal b{color:var(--gold2)}
+.tabs{display:flex;gap:7px;padding:12px 16px;max-width:1100px;margin:auto;overflow-x:auto}
+.tabs a,.tabs button{padding:8px 16px;border-radius:20px;background:#1a1a1a;border:1px solid #2a2a2a;font-size:13px;color:#fff;white-space:nowrap;cursor:pointer}
+.tabs .on{background:var(--gold);color:#000;font-weight:bold;border:none}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.search{background:#161616;border:1px solid var(--line);border-radius:14px;padding:12px;color:#888;font-size:13px;margin-bottom:14px}
+.league-title{color:var(--gold2);font-weight:bold;font-size:14px;margin:18px 0 8px}
+.match{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;display:flex;gap:10px;align-items:center}
+.time{font-size:11px;color:#999;text-align:center;min-width:52px}
+.time b{color:#ff5252;display:block;font-size:11px}
+.teams{flex:1}
+.teams h3{font-size:14px;line-height:1.5}
+.teams small{color:#777;font-size:11px}
+.odds{display:flex;gap:6px}
+.odd{background:#222;border:1px solid #333;border-radius:11px;padding:8px 10px;text-align:center;cursor:pointer;min-width:56px}
+.odd small{color:#888;font-size:10px;display:block}
+.odd b{color:var(--gold2);font-size:15px}
+.odd.sel{background:var(--gold);border-color:var(--gold)}
+.odd.sel b,.odd.sel small{color:#000}
+.slip{background:#141414;border:1px solid var(--gold);border-radius:18px;padding:16px;margin-top:20px}
+.slip h3{color:var(--gold2);margin-bottom:10px}
+.slip-item{display:flex;justify-content:space-between;background:#1e1e1e;border-radius:11px;padding:10px;margin-bottom:7px;font-size:13px}
+.slip-item button{background:none;border:none;color:#ff5252;font-size:16px;cursor:pointer}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row input{flex:1;min-width:130px;background:#1e1e1e;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;font-size:15px}
+.tot{flex:1;background:#1e1e1e;border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.tot b{color:var(--gold2);display:block;font-size:16px}
+.confirm{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:none;border-radius:14px;padding:14px;font-weight:bold;font-size:16px;cursor:pointer}
+#msg{text-align:center;margin-top:10px;color:#69f0ae;font-weight:bold}
+#bar{position:fixed;bottom:72px;left:12px;right:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;font-weight:bold;z-index:25;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0c0c0c;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
+.bottom a{text-align:center;font-size:10px;color:#888}
+.bottom a span{display:block;font-size:20px}
+.bottom a.active{color:var(--gold2)}
+.empty{color:#777;text-align:center;padding:16px;font-size:13px}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">NOVARA <span>SPORTS</span></div>
-<nav>
-<a href="index.html">HOME</a>
-<a href="games.html">GAMES</a>
-<a href="sports.html">SPORTS</a>
-<a href="index.html#support">SUPPORT</a>
-<a href="index.html#business">BUSINESS</a>
-</nav>
+<div class="head">
+<div class="logo">NOVARA<span>GLOBAL</span></div>
+<div class="bal">الرصيد: <b id="balance">1000</b> 💰</div>
+</div>
 </header>
 
-<main>
-
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">THE WORLD OF SPORTS</div>
-<h1>BEYOND THE <span>GAME.</span></h1>
-<p>
-Experience the passion, competition and excitement of global sports.
-Discover major sports, legendary competitions and the world of champions.
-</p>
-<a href="#categories" class="hero-button">EXPLORE SPORTS</a>
-</div>
+<div class="tabs">
+<button class="on">🔴 مباشر</button>
+<button>اليوم</button>
+<button>بكرة</button>
+<a href="index.html">الرئيسية</a>
+<a href="games.html">🎮 الألعاب</a>
 </div>
 
-<section id="categories">
-<div class="section-heading">
-<div>
-<h2>EXPLORE SPORTS</h2>
-<p>Discover your favorite sports around the world.</p>
-</div>
-</div>
+<div class="wrap">
+<div class="search">🔍 ابحث عن فريق أو دوري...</div>
 
-<div class="sports-grid">
+<div class="league-title">🇪🇬 الدوري المصري</div>
+<div class="match"><div class="time"><b>LIVE 67'</b>2 - 1</div><div class="teams"><h3>الأهلي × الزمالك</h3><small>الشوط الثاني</small></div><div class="odds"><div class="odd" data-m="الأهلي × الزمالك" data-p="1" data-o="1.45"><small>1</small><b>1.45</b></div><div class="odd" data-m="الأهلي × الزمالك" data-p="X" data-o="4.20"><small>X</small><b>4.20</b></div><div class="odd" data-m="الأهلي × الزمالك" data-p="2" data-o="6.00"><small>2</small><b>6.00</b></div></div></div>
 
-<div class="sport-card">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85" alt="Football stadium">
-<div class="sport-info">
-<span class="sport-label">GLOBAL COMPETITIONS</span>
-<h3>Football</h3>
-<p>The world's most popular game.</p>
-</div>
-</div>
+<div class="league-title">🇪🇸 الدوري الإسباني</div>
+<div class="match"><div class="time"><b>LIVE 34'</b>1 - 0</div><div class="teams"><h3>ريال مدريد × برشلونة</h3><small>الشوط الأول</small></div><div class="odds"><div class="odd" data-m="ريال مدريد × برشلونة" data-p="1" data-o="1.80"><small>1</small><b>1.80</b></div><div class="odd" data-m="ريال مدريد × برشلونة" data-p="X" data-o="3.10"><small>X</small><b>3.10</b></div><div class="odd" data-m="ريال مدريد × برشلونة" data-p="2" data-o="4.40"><small>2</small><b>4.40</b></div></div></div>
+<div class="match"><div class="time">اليوم<b style="color:#888">22:00</b></div><div class="teams"><h3>أتلتيكو × إشبيلية</h3><small>قبل الماتش</small></div><div class="odds"><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="1" data-o="2.00"><small>1</small><b>2.00</b></div><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="X" data-o="3.00"><small>X</small><b>3.00</b></div><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="2" data-o="3.80"><small>2</small><b>3.80</b></div></div></div>
 
-<div class="sport-card">
-<img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85" alt="Basketball">
-<div class="sport-info">
-<span class="sport-label">PROFESSIONAL LEAGUES</span>
-<h3>Basketball</h3>
-<p>Speed, skill and incredible moments.</p>
+<div class="league-title">🏴󐁧󐁢󐁥󐁮󐁧󐁿 الدوري الإنجليزي</div>
+<div class="match"><div class="time">بكرة<b style="color:#888">21:00</b></div><div class="teams"><h3>مانشستر سيتي × ليفربول</h3><small>قبل الماتش</small></div><div class="odds"><div class="odd" data-m="سيتي × ليفربول" data-p="1" data-o="1.95"><small>1</small><b>1.95</b></div><div class="odd" data-m="سيتي × ليفربول" data-p="X" data-o="3.50"><small>X</small><b>3.50</b></div><div class="odd" data-m="سيتي × ليفربول" data-p="2" data-o="3.60"><small>2</small><b>3.60</b></div></div></div>
+
+<div class="slip" id="slip">
+<h3>🧾 بطاقة الرهان</h3>
+<div id="list"><div class="empty">دوس على أي سعر فوق وهييجي هنا</div></div>
+<div class="row">
+<input id="stake" type="number" value="100" placeholder="المبلغ">
+<div class="tot">الأودز الكلي<b id="totalOdd">1.00</b></div>
+<div class="tot">المكسب المحتمل<b id="win">0</b></div>
+</div>
+<button class="confirm" onclick="confirmBet()">تأكيد الرهان ✅</button>
+<div id="msg"></div>
 </div>
 </div>
 
-<div class="sport-card">
-<img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=900&q=85" alt="Tennis court">
-<div class="sport-info">
-<span class="sport-label">INTERNATIONAL EVENTS</span>
-<h3>Tennis</h3>
-<p>Precision, power and competition.</p>
-</div>
+<div id="bar" onclick="document.getElementById('slip').scrollIntoView({behavior:'smooth'})"><span id="barText">بطاقة الرهان (0)</span><span>افتح ↑</span></div>
+
+<div class="bottom">
+<a href="index.html"><span>🏠</span>الرئيسية</a>
+<a class="active" href="sports.html"><span>⚽</span>الرياضة</a>
+<a href="games.html"><span>🎮</span>الألعاب</a>
+<a href="auth.html"><span>💰</span>المحفظة</a>
+<a href="auth.html"><span>👤</span>حسابي</a>
 </div>
 
-<div class="sport-card">
-<img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85" alt="Athletics">
-<div class="sport-info">
-<span class="sport-label">MORE DISCIPLINES</span>
-<h3>Athletics</h3>
-<p>Discover sports from every corner of the world.</p>
-</div>
-</div>
-
-</div>
-</section>
-
-<section>
-<div class="feature">
-<div>
-<span class="sport-label">NOVARA SPORTS EXPERIENCE</span>
-<h3>WHERE PASSION MEETS EXCELLENCE</h3>
-<p>
-NOVARA SPORTS brings sports enthusiasts closer to the competitions they love.
-Explore sports categories and discover a world of sporting excellence.
-</p>
-</div>
-<img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1000&q=85" alt="Football match">
-</div>
-</section>
-
-<section id="live">
-<div class="section-heading">
-<h2>SPORTS DATA CENTER</h2>
-<span class="status">● CONNECTION PENDING</span>
-</div>
-
-<div class="data-status">
-<h3>Live Sports Information</h3>
-<p>
-Live fixtures, scores, team statistics and competition information will appear here after connecting an authorized sports data provider.
-</p>
-<div class="status">DATA PROVIDER CONNECTION PENDING</div>
-</div>
-
-<div class="notice">
-<strong>Platform Information</strong><br>
-NOVARA SPORTS is currently a website interface. Live scores and automatic updates are not connected yet. They require an authorized sports data service and backend integration.
-</div>
-</section>
-
-</main>
-
-<footer>
-<strong>NOVARA GLOBAL</strong><br>
-BEYOND LIMITS. BEYOND EXPECTATIONS.<br>
-© 2026 NOVARA GLOBAL. All Rights Reserved.
-</footer>
-
+<script>
+let bets=[],balance=1000;
+document.querySelectorAll('.odd').forEach(el=>{
+el.onclick=()=>{
+let m=el.dataset.m,p=el.dataset.p,o=parseFloat(el.dataset.o);
+let i=bets.findIndex(b=>b.m===m);
+if(el.classList.contains('sel')){
+el.classList.remove('sel');bets=bets.filter(b=>b.m!==m);
+}else{
+document.querySelectorAll('.odd').forEach(x=>{if(x.dataset.m===m)x.classList.remove('sel')});
+el.classList.add('sel');
+if(i>-1)bets[i]={m,p,o};else bets.push({m,p,o});
+}
+render();
+};
+});
+function render(){
+let list=document.getElementById('list'),total=1;
+if(bets.length===0){list.innerHTML='<div class="empty">دوس على أي سعر فوق وهييجي هنا</div>'}
+else{
+list.innerHTML='';
+bets.forEach((b,idx)=>{
+total*=b.o;
+let d=document.createElement('div');d.className='slip-item';
+d.innerHTML='<span>'+b.m+'<br><small style="color:#999">اختيار '+b.p+'</small></span><span><b style="color:#f5d76e">'+b.o.toFixed(2)+'</b> <button onclick="removeBet('+idx+')">✕</button></span>';
+list.appendChild(d);
+});
+}
+if(bets.length===0)total=1;
+let stake=parseFloat(document.getElementById('stake').value)||0;
+document.getElementById('totalOdd').textContent=total.toFixed(2);
+document.getElementById('win').textContent=Math.round(stake*total);
+let bar=document.getElementById('bar');
+bar.style.display=bets.length?'flex':'none';
+document.getElementById('barText').textContent='🧾 بطاقة الرهان ('+bets.length+') - أودز '+total.toFixed(2);
+}
+function removeBet(i){
+let m=bets[i].m;
+document.querySelectorAll('.odd').forEach(x=>{if(x.dataset.m===m)x.classList.remove('sel')});
+bets.splice(i,1);render();
+}
+document.getElementById('stake').addEventListener('input',render);
+function confirmBet(){
+let stake=parseFloat(document.getElementById('stake').value)||0;
+if(bets.length===0){document.getElementById('msg').textContent='اختار ماتش الأول';return}
+if(stake>balance){document.getElementById('msg').textContent='رصيدك مش كفاية';return}
+balance-=stake;document.getElementById('balance').textContent=balance;
+document.getElementById('msg').textContent='تم! اتخصم '+stake+' ورهانك اتسجل ✅';
+}
+render();
+</script>
 </body>
 </html>
