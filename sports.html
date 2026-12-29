@@ -3,97 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVARA | الرياضة</title>
+<title>NOVARA GLOBAL | الرياضة</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#0b0b0b;--card:#161616;--line:#262626}
-body{background:var(--bg);color:#fff;padding-bottom:150px}
+:root{--gold:#d4af37;--gold2:#f5d76e;--line:#262626}
+body{background:#070707;color:#fff;padding-bottom:78px}
 a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:20;background:#0d0d0d;border-bottom:2px solid var(--gold)}
-.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-.logo{font-size:23px;font-weight:900;color:var(--gold)}
-.logo span{display:block;font-size:8px;letter-spacing:5px;color:#fff}
-.bal{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:20px;padding:8px 14px;font-size:13px}
-.bal b{color:var(--gold2)}
-.tabs{display:flex;gap:7px;padding:12px 16px;max-width:1100px;margin:auto;overflow-x:auto}
-.tabs a,.tabs button{padding:8px 16px;border-radius:20px;background:#1a1a1a;border:1px solid #2a2a2a;font-size:13px;color:#fff;white-space:nowrap;cursor:pointer}
-.tabs .on{background:var(--gold);color:#000;font-weight:bold;border:none}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
-.search{background:#161616;border:1px solid var(--line);border-radius:14px;padding:12px;color:#888;font-size:13px;margin-bottom:14px}
-.league-title{color:var(--gold2);font-weight:bold;font-size:14px;margin:18px 0 8px}
-.match{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;display:flex;gap:10px;align-items:center}
-.time{font-size:11px;color:#999;text-align:center;min-width:52px}
-.time b{color:#ff5252;display:block;font-size:11px}
-.teams{flex:1}
-.teams h3{font-size:14px;line-height:1.5}
-.teams small{color:#777;font-size:11px}
-.odds{display:flex;gap:6px}
-.odd{background:#222;border:1px solid #333;border-radius:11px;padding:8px 10px;text-align:center;cursor:pointer;min-width:56px}
-.odd small{color:#888;font-size:10px;display:block}
-.odd b{color:var(--gold2);font-size:15px}
-.odd.sel{background:var(--gold);border-color:var(--gold)}
-.odd.sel b,.odd.sel small{color:#000}
-.slip{background:#141414;border:1px solid var(--gold);border-radius:18px;padding:16px;margin-top:20px}
-.slip h3{color:var(--gold2);margin-bottom:10px}
-.slip-item{display:flex;justify-content:space-between;background:#1e1e1e;border-radius:11px;padding:10px;margin-bottom:7px;font-size:13px}
-.slip-item button{background:none;border:none;color:#ff5252;font-size:16px;cursor:pointer}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.row input{flex:1;min-width:130px;background:#1e1e1e;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;font-size:15px}
-.tot{flex:1;background:#1e1e1e;border-radius:12px;padding:10px;text-align:center;font-size:13px}
-.tot b{color:var(--gold2);display:block;font-size:16px}
-.confirm{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:none;border-radius:14px;padding:14px;font-weight:bold;font-size:16px;cursor:pointer}
-#msg{text-align:center;margin-top:10px;color:#69f0ae;font-weight:bold}
-#bar{position:fixed;bottom:72px;left:12px;right:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;font-weight:bold;z-index:25;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0c0c0c;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
+.ticker{background:var(--gold);color:#000;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold;padding:7px 0}
+.ticker div{display:inline-block;animation:move 22s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:13px 18px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo span{display:block;font-size:9px;letter-spacing:6px;color:#fff}
+.btns{display:flex;gap:8px}
+.btn{padding:10px 17px;border-radius:24px;font-weight:bold;font-size:13px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
+.btn-line{border:1px solid var(--gold);color:var(--gold)}
+nav{max-width:1100px;margin:auto;display:flex;gap:7px;padding:0 18px 12px;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:20px;background:#1a1a1a;font-size:13px;white-space:nowrap;border:1px solid #242424}
+nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:bold;border:none}
+.stadium{position:relative;min-height:100vh}
+.stadium:before{content:"";position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;z-index:-2}
+.stadium:after{content:"";position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(7,7,7,.96) 55%);z-index:-1}
+.wrap{max-width:1100px;margin:auto;padding:22px 18px}
+.hero{text-align:center;padding:34px 10px 10px}
+.hero small{color:var(--gold2);letter-spacing:4px;font-size:11px;font-weight:bold}
+.hero h1{font-size:34px;margin:10px 0}
+.hero h1 b{color:var(--gold2)}
+.hero p{color:#ddd}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.filters button{background:rgba(0,0,0,.65);color:#fff;border:1px solid #444;padding:9px 18px;border-radius:20px;cursor:pointer;font-weight:bold}
+.filters button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.match{background:rgba(15,15,15,.88);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;backdrop-filter:blur(6px)}
+.match img{width:100%;height:130px;object-fit:cover;border-radius:13px;margin-bottom:12px}
+.live{color:#ff3b30;font-size:11px;font-weight:bold}
+.time{color:#aaa;font-size:11px}
+.match h3{font-size:17px;margin:6px 0 3px}
+.match small{color:#999;font-size:12px}
+.odds{display:flex;gap:6px;margin-top:11px}
+.odds button{flex:1;background:#222;border:1px solid #3a3a3a;color:#ccc;padding:9px 2px;border-radius:11px;cursor:pointer}
+.odds button b{color:var(--gold2);display:block;font-size:15px}
+.odds button.on{background:var(--gold);color:#000}
+.odds button.on b{color:#000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
 .bottom a{text-align:center;font-size:10px;color:#888}
 .bottom a span{display:block;font-size:20px}
 .bottom a.active{color:var(--gold2)}
-.empty{color:#777;text-align:center;padding:16px;font-size:13px}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
 </style>
 </head>
 <body>
+<div class="ticker"><div>🔥 ماتشات مباشرة دلوقتي &nbsp;•&nbsp; أودز بتتحدث كل ثانية &nbsp;•&nbsp; NOVARA GLOBAL - BEYOND LIMITS</div></div>
 <header>
-<div class="head">
-<div class="logo">NOVARA<span>GLOBAL</span></div>
-<div class="bal">الرصيد: <b id="balance">1000</b> 💰</div>
-</div>
+<div class="head"><div class="logo">NOVARA<span>GLOBAL</span></div><div class="btns"><a class="btn btn-line" href="auth.html">دخول</a><a class="btn btn-gold" href="auth.html">إيداع</a></div></div>
+<nav><a href="index.html">الرئيسية</a><a class="active" href="sports.html">⚽ الرياضة</a><a href="games.html">🎮 الألعاب</a><a href="auth.html">💰 المحفظة</a></nav>
 </header>
 
-<div class="tabs">
-<button class="on">🔴 مباشر</button>
-<button>اليوم</button>
-<button>بكرة</button>
-<a href="index.html">الرئيسية</a>
-<a href="games.html">🎮 الألعاب</a>
-</div>
-
+<div class="stadium">
 <div class="wrap">
-<div class="search">🔍 ابحث عن فريق أو دوري...</div>
-
-<div class="league-title">🇪🇬 الدوري المصري</div>
-<div class="match"><div class="time"><b>LIVE 67'</b>2 - 1</div><div class="teams"><h3>الأهلي × الزمالك</h3><small>الشوط الثاني</small></div><div class="odds"><div class="odd" data-m="الأهلي × الزمالك" data-p="1" data-o="1.45"><small>1</small><b>1.45</b></div><div class="odd" data-m="الأهلي × الزمالك" data-p="X" data-o="4.20"><small>X</small><b>4.20</b></div><div class="odd" data-m="الأهلي × الزمالك" data-p="2" data-o="6.00"><small>2</small><b>6.00</b></div></div></div>
-
-<div class="league-title">🇪🇸 الدوري الإسباني</div>
-<div class="match"><div class="time"><b>LIVE 34'</b>1 - 0</div><div class="teams"><h3>ريال مدريد × برشلونة</h3><small>الشوط الأول</small></div><div class="odds"><div class="odd" data-m="ريال مدريد × برشلونة" data-p="1" data-o="1.80"><small>1</small><b>1.80</b></div><div class="odd" data-m="ريال مدريد × برشلونة" data-p="X" data-o="3.10"><small>X</small><b>3.10</b></div><div class="odd" data-m="ريال مدريد × برشلونة" data-p="2" data-o="4.40"><small>2</small><b>4.40</b></div></div></div>
-<div class="match"><div class="time">اليوم<b style="color:#888">22:00</b></div><div class="teams"><h3>أتلتيكو × إشبيلية</h3><small>قبل الماتش</small></div><div class="odds"><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="1" data-o="2.00"><small>1</small><b>2.00</b></div><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="X" data-o="3.00"><small>X</small><b>3.00</b></div><div class="odd" data-m="أتلتيكو × إشبيلية" data-p="2" data-o="3.80"><small>2</small><b>3.80</b></div></div></div>
-
-<div class="league-title">🏴󐁧󐁢󐁥󐁮󐁧󐁿 الدوري الإنجليزي</div>
-<div class="match"><div class="time">بكرة<b style="color:#888">21:00</b></div><div class="teams"><h3>مانشستر سيتي × ليفربول</h3><small>قبل الماتش</small></div><div class="odds"><div class="odd" data-m="سيتي × ليفربول" data-p="1" data-o="1.95"><small>1</small><b>1.95</b></div><div class="odd" data-m="سيتي × ليفربول" data-p="X" data-o="3.50"><small>X</small><b>3.50</b></div><div class="odd" data-m="سيتي × ليفربول" data-p="2" data-o="3.60"><small>2</small><b>3.60</b></div></div></div>
-
-<div class="slip" id="slip">
-<h3>🧾 بطاقة الرهان</h3>
-<div id="list"><div class="empty">دوس على أي سعر فوق وهييجي هنا</div></div>
-<div class="row">
-<input id="stake" type="number" value="100" placeholder="المبلغ">
-<div class="tot">الأودز الكلي<b id="totalOdd">1.00</b></div>
-<div class="tot">المكسب المحتمل<b id="win">0</b></div>
+<div class="hero">
+<small>LIVE SPORTS ARENA</small>
+<h1>الرياضة <b>مباشرة</b> ⚽</h1>
+<p>صورة الملعب مالية الصفحة كلها، والماتشات شغالة فوقها زي bet365 بالظبط</p>
 </div>
-<button class="confirm" onclick="confirmBet()">تأكيد الرهان ✅</button>
-<div id="msg"></div>
-</div>
+<div class="filters">
+<button class="on" onclick="f(this)">الكل</button>
+<button onclick="f(this)">مباشر 🔴</button>
+<button onclick="f(this)">اليوم</button>
+<button onclick="f(this)">بكرة</button>
 </div>
 
-<div id="bar" onclick="document.getElementById('slip').scrollIntoView({behavior:'smooth'})"><span id="barText">بطاقة الرهان (0)</span><span>افتح ↑</span></div>
+<div class="grid">
+<div class="match"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=800&auto=format&fit=crop" alt=""><span class="live">● LIVE 67'</span> <span class="time">الدوري المصري</span><h3>الأهلي 2 - 1 الزمالك</h3><small>استاد القاهرة • الشوط الثاني</small><div class="odds"><button onclick="pick(this)">1<b>1.45</b></button><button onclick="pick(this)">X<b>4.20</b></button><button onclick="pick(this)">2<b>6.00</b></button></div></div>
+<div class="match"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=800&auto=format&fit=crop" alt=""><span class="live">● LIVE 34'</span> <span class="time">الدوري الإسباني</span><h3>ريال مدريد 1 - 0 برشلونة</h3><small>سانتياجو برنابيو • الشوط الأول</small><div class="odds"><button onclick="pick(this)">1<b>1.80</b></button><button onclick="pick(this)">X<b>3.10</b></button><button onclick="pick(this)">2<b>4.40</b></button></div></div>
+<div class="match"><img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=800&auto=format&fit=crop" alt=""><span class="time">بكرة 21:00 • الدوري الإنجليزي</span><h3>مانشستر سيتي × ليفربول</h3><small>الاتحاد • قبل الماتش</small><div class="odds"><button onclick="pick(this)">1<b>1.95</b></button><button onclick="pick(this)">X<b>3.50</b></button><button onclick="pick(this)">2<b>3.60</b></button></div></div>
+</div>
+</div>
+</div>
 
 <div class="bottom">
 <a href="index.html"><span>🏠</span>الرئيسية</a>
@@ -102,57 +90,10 @@ header{position:sticky;top:0;z-index:20;background:#0d0d0d;border-bottom:2px sol
 <a href="auth.html"><span>💰</span>المحفظة</a>
 <a href="auth.html"><span>👤</span>حسابي</a>
 </div>
-
+<div id="toast">✅ اتضافت في توقعاتك</div>
 <script>
-let bets=[],balance=1000;
-document.querySelectorAll('.odd').forEach(el=>{
-el.onclick=()=>{
-let m=el.dataset.m,p=el.dataset.p,o=parseFloat(el.dataset.o);
-let i=bets.findIndex(b=>b.m===m);
-if(el.classList.contains('sel')){
-el.classList.remove('sel');bets=bets.filter(b=>b.m!==m);
-}else{
-document.querySelectorAll('.odd').forEach(x=>{if(x.dataset.m===m)x.classList.remove('sel')});
-el.classList.add('sel');
-if(i>-1)bets[i]={m,p,o};else bets.push({m,p,o});
-}
-render();
-};
-});
-function render(){
-let list=document.getElementById('list'),total=1;
-if(bets.length===0){list.innerHTML='<div class="empty">دوس على أي سعر فوق وهييجي هنا</div>'}
-else{
-list.innerHTML='';
-bets.forEach((b,idx)=>{
-total*=b.o;
-let d=document.createElement('div');d.className='slip-item';
-d.innerHTML='<span>'+b.m+'<br><small style="color:#999">اختيار '+b.p+'</small></span><span><b style="color:#f5d76e">'+b.o.toFixed(2)+'</b> <button onclick="removeBet('+idx+')">✕</button></span>';
-list.appendChild(d);
-});
-}
-if(bets.length===0)total=1;
-let stake=parseFloat(document.getElementById('stake').value)||0;
-document.getElementById('totalOdd').textContent=total.toFixed(2);
-document.getElementById('win').textContent=Math.round(stake*total);
-let bar=document.getElementById('bar');
-bar.style.display=bets.length?'flex':'none';
-document.getElementById('barText').textContent='🧾 بطاقة الرهان ('+bets.length+') - أودز '+total.toFixed(2);
-}
-function removeBet(i){
-let m=bets[i].m;
-document.querySelectorAll('.odd').forEach(x=>{if(x.dataset.m===m)x.classList.remove('sel')});
-bets.splice(i,1);render();
-}
-document.getElementById('stake').addEventListener('input',render);
-function confirmBet(){
-let stake=parseFloat(document.getElementById('stake').value)||0;
-if(bets.length===0){document.getElementById('msg').textContent='اختار ماتش الأول';return}
-if(stake>balance){document.getElementById('msg').textContent='رصيدك مش كفاية';return}
-balance-=stake;document.getElementById('balance').textContent=balance;
-document.getElementById('msg').textContent='تم! اتخصم '+stake+' ورهانك اتسجل ✅';
-}
-render();
+function pick(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');let t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1600)}
+function f(b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 </script>
 </body>
 </html>
