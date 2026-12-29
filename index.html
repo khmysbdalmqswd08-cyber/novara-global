@@ -6,115 +6,148 @@
 <title>NOVARA GLOBAL | A WORLD OF PLAY</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff}
+:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#070707;--card:#141414;--line:#262626}
+body{background:var(--bg);color:#fff;padding-bottom:78px}
 a{text-decoration:none;color:inherit}
-.top{background:#d4af37;color:#000;text-align:center;font-size:13px;font-weight:bold;padding:7px}
-header{position:sticky;top:0;background:#111;border-bottom:2px solid #d4af37;z-index:10}
-.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
-.logo{font-size:24px;font-weight:bold;color:#d4af37}
-.logo span{display:block;font-size:10px;letter-spacing:4px;color:#fff}
+.ticker{background:var(--gold);color:#000;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold;padding:7px 0}
+.ticker div{display:inline-block;animation:move 22s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:13px 18px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.logo span{display:block;font-size:9px;letter-spacing:6px;color:#fff;font-weight:normal}
 .btns{display:flex;gap:8px}
-.btn{padding:10px 18px;border-radius:22px;font-weight:bold;font-size:14px}
-.btn-gold{background:#d4af37;color:#000}
-.btn-line{border:1px solid #d4af37;color:#d4af37}
-nav{max-width:1100px;margin:auto;display:flex;gap:6px;padding:0 20px 12px;flex-wrap:wrap}
-nav a{padding:8px 16px;border-radius:20px;background:#1c1c1c;font-size:14px}
-nav a.active{background:#d4af37;color:#000;font-weight:bold}
-.hero{text-align:center;padding:55px 20px;background:radial-gradient(circle at top,#2a2200,#0a0a0a 60%)}
-.hero small{color:#d4af37;letter-spacing:3px}
-.hero h1{font-size:36px;margin:12px 0}
-.hero h1 b{color:#d4af37}
-.hero p{color:#aaa;max-width:600px;margin:auto;line-height:1.7}
-.cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.sec{max-width:1100px;margin:auto;padding:28px 20px}
-.sec h2{color:#d4af37;margin-bottom:6px}
-.sec>p{color:#888;font-size:14px;margin-bottom:16px}
-.matches,.games,.feat{display:grid;gap:14px}
+.btn{padding:10px 17px;border-radius:24px;font-weight:bold;font-size:13px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;box-shadow:0 4px 16px rgba(212,175,55,.35)}
+.btn-line{border:1px solid var(--gold);color:var(--gold)}
+nav{max-width:1100px;margin:auto;display:flex;gap:7px;padding:0 18px 12px;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:20px;background:#1a1a1a;font-size:13px;white-space:nowrap;border:1px solid #242424}
+nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:bold;border:none}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.hero{margin-top:18px;border-radius:24px;padding:34px 22px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.35),transparent 55%),linear-gradient(160deg,#1d1802,#111);border:1px solid #3a2f08;position:relative;overflow:hidden}
+.hero small{color:var(--gold2);letter-spacing:4px;font-size:11px;font-weight:bold}
+.hero h1{font-size:34px;line-height:1.25;margin:12px 0}
+.hero h1 b{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;color:transparent}
+.hero p{color:#aaa;font-size:14px;line-height:1.8;max-width:550px;margin:auto}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.05);border:1px solid #2c2c2c;border-radius:14px;padding:10px 16px;min-width:105px}
+.stat b{color:var(--gold2);font-size:18px;display:block}
+.stat span{color:#888;font-size:11px}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.sec{margin-top:30px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sec-head h2{font-size:20px}
+.sec-head h2 i{color:var(--gold)}
+.sec-head a{color:var(--gold);font-size:13px}
+.grid{display:grid;gap:12px}
 .matches{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.match{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px}
-.match .time{color:#d4af37;font-size:12px;font-weight:bold}
-.match h3{margin:10px 0}
+.match{background:linear-gradient(160deg,#181818,#101010);border:1px solid var(--line);border-radius:18px;padding:16px}
+.match-top{display:flex;justify-content:space-between;align-items:center}
+.live{color:#ff3b30;font-size:11px;font-weight:bold}
+.live::before{content:"● ";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.time{color:#888;font-size:12px}
+.match h3{margin:12px 0 4px;font-size:17px}
+.league{color:#777;font-size:12px;margin-bottom:12px}
 .odds{display:flex;gap:8px}
-.odds span{flex:1;background:#222;border:1px solid #333;text-align:center;padding:9px;border-radius:10px;font-size:13px}
-.odds b{color:#d4af37;display:block}
+.odds span{flex:1;background:#1e1e1e;border:1px solid #2e2e2e;text-align:center;padding:10px 4px;border-radius:12px;font-size:12px;color:#aaa;cursor:pointer}
+.odds span:hover{border-color:var(--gold)}
+.odds b{color:var(--gold2);display:block;font-size:16px;margin-top:3px}
 .games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.game{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:20px 10px;text-align:center}
-.game:hover{border-color:#d4af37}
-.game .i{font-size:44px}
-.game h3{font-size:15px;margin:10px 0 3px}
-.game small{color:#777}
-.feat{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.box{background:#141414;border-top:3px solid #d4af37;border-radius:12px;padding:18px}
-.box p{color:#999;font-size:14px;line-height:1.6;margin-top:6px}
-footer{background:#111;border-top:1px solid #222;text-align:center;padding:25px;color:#777;font-size:13px;line-height:1.8}
+.game{border-radius:20px;padding:22px 10px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.g1{background:linear-gradient(150deg,#3a0ca3,#7209b7)}
+.g2{background:linear-gradient(150deg,#0077b6,#00b4d8)}
+.g3{background:linear-gradient(150deg,#9d0208,#dc2f02)}
+.g4{background:linear-gradient(150deg,#283618,#606c38)}
+.g5{background:linear-gradient(150deg,#7b2cbf,#c77dff)}
+.g6{background:linear-gradient(150deg,#9a6b00,#d4af37);color:#000}
+.game .i{font-size:42px}
+.game h3{font-size:15px;margin:9px 0 2px}
+.game small{opacity:.75;font-size:11px;letter-spacing:1px}
+.feat{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin-bottom:7px}
+.box p{color:#999;font-size:13px;line-height:1.7}
+footer{margin-top:36px;background:#0d0d0d;border-top:1px solid var(--line);text-align:center;padding:26px 18px;color:#777;font-size:12px;line-height:1.9}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
+.bottom a{text-align:center;font-size:10px;color:#888}
+.bottom a span{display:block;font-size:20px;margin-bottom:2px}
+.bottom a.active{color:var(--gold2)}
 </style>
 </head>
 <body>
-<div class="top">أهلاً بيك في NOVARA GLOBAL</div>
+<div class="ticker"><div>🏆 أحمد كسب 4500 في كراش &nbsp;&nbsp;•&nbsp;&nbsp; سارة كسبت 1200 في الطيارة &nbsp;&nbsp;•&nbsp;&nbsp; محمد كسب 9800 من الرياضة &nbsp;&nbsp;•&nbsp;&nbsp; NOVARA GLOBAL - BEYOND LIMITS</div></div>
 <header>
 <div class="head">
 <div class="logo">NOVARA<span>GLOBAL</span></div>
-<div class="btns">
-<a class="btn btn-line" href="auth.html">تسجيل الدخول</a>
-<a class="btn btn-gold" href="auth.html">إنشاء حساب</a>
-</div>
+<div class="btns"><a class="btn btn-line" href="auth.html">دخول</a><a class="btn btn-gold" href="auth.html">إيداع</a></div>
 </div>
 <nav>
 <a class="active" href="index.html">الرئيسية</a>
-<a href="sports.html">الرياضة</a>
-<a href="games.html">الألعاب</a>
-<a href="auth.html">المحفظة</a>
+<a href="sports.html">⚽ الرياضة</a>
+<a href="games.html">🎮 الألعاب</a>
+<a href="auth.html">💰 المحفظة</a>
 <a href="#support">الدعم</a>
 </nav>
 </header>
 
+<div class="wrap">
 <div class="hero">
 <small>THE NOVARA ENTERTAINMENT WORLD</small>
 <h1>A WORLD OF PLAY.<br><b>BEYOND LIMITS.</b></h1>
-<p>منصة عالمية في الرياضة والألعاب. تجربة سريعة، شكل فاخر، وكل حاجة في مكان واحد.</p>
-<div class="cta">
-<a class="btn btn-gold" href="sports.html">الرياضة ⚽</a>
-<a class="btn btn-line" href="games.html">الألعاب 🎮</a>
+<p>رياضة وألعاب في مكان واحد، بشكل فاخر وتجربة سريعة زي أكبر المنصات العالمية.</p>
+<div class="stats">
+<div class="stat"><b id="online">12,480</b><span>لاعب دلوقتي</span></div>
+<div class="stat"><b>850+</b><span>لعبة</span></div>
+<div class="stat"><b>24/7</b><span>دعم مباشر</span></div>
+</div>
+<div class="cta"><a class="btn btn-gold" href="games.html">العب دلوقتي 🚀</a><a class="btn btn-line" href="sports.html">الرياضة ⚽</a></div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><h2>مباريات <i>مباشرة</i> 🔥</h2><a href="sports.html">الكل ←</a></div>
+<div class="grid matches">
+<div class="match"><div class="match-top"><span class="live">LIVE 67'</span><span class="time">الدوري المصري</span></div><h3>الأهلي 2 - 1 الزمالك</h3><div class="league">الشوط الثاني</div><div class="odds"><span>1<b>1.45</b></span><span>X<b>4.20</b></span><span>2<b>6.00</b></span></div></div>
+<div class="match"><div class="match-top"><span class="live">LIVE 34'</span><span class="time">الدوري الإسباني</span></div><h3>ريال مدريد 1 - 0 برشلونة</h3><div class="league">الشوط الأول</div><div class="odds"><span>1<b>1.80</b></span><span>X<b>3.10</b></span><span>2<b>4.40</b></span></div></div>
+<div class="match"><div class="match-top"><span class="time">بكرة 21:00</span><span class="time">الدوري الإنجليزي</span></div><h3>مانشستر سيتي × ليفربول</h3><div class="league">قبل الماتش</div><div class="odds"><span>1<b>1.95</b></span><span>X<b>3.50</b></span><span>2<b>3.60</b></span></div></div>
 </div>
 </div>
 
 <div class="sec">
-<h2>مباريات اليوم 🔥</h2>
-<p>أهم الماتشات دلوقتي</p>
-<div class="matches">
-<div class="match"><div class="time">اليوم 21:00</div><h3>الأهلي × الزمالك</h3><div class="odds"><span>1<b>2.10</b></span><span>X<b>3.00</b></span><span>2<b>3.40</b></span></div></div>
-<div class="match"><div class="time">اليوم 22:00</div><h3>ريال مدريد × برشلونة</h3><div class="odds"><span>1<b>2.40</b></span><span>X<b>3.20</b></span><span>2<b>2.80</b></span></div></div>
-<div class="match"><div class="time">بكرة 19:00</div><h3>مانشستر سيتي × ليفربول</h3><div class="odds"><span>1<b>1.95</b></span><span>X<b>3.50</b></span><span>2<b>3.60</b></span></div></div>
-</div>
-</div>
-
-<div class="sec">
-<h2>مكتبة الألعاب 🎮</h2>
-<p>كراش، الطيارة، التفاحة، وألعاب تانية جاية</p>
-<div class="games">
-<a class="game" href="games.html"><div class="i">🚀</div><h3>كراش الصاروخ</h3><small>CRASH</small></a>
-<a class="game" href="games.html"><div class="i">✈️</div><h3>الطيارة</h3><small>PLANE</small></a>
-<a class="game" href="games.html"><div class="i">🍎</div><h3>التفاحة والمناجم</h3><small>MINES</small></a>
-<a class="game" href="games.html"><div class="i">🎡</div><h3>عجلة الحظ</h3><small>WHEEL</small></a>
-<a class="game" href="games.html"><div class="i">🎰</div><h3>سلوتس الدهب</h3><small>SLOTS</small></a>
-<a class="game" href="games.html"><div class="i">💎</div><h3>صندوق الكنز</h3><small>TREASURE</small></a>
+<div class="sec-head"><h2>مكتبة <i>الألعاب</i> 🎮</h2><a href="games.html">الكل ←</a></div>
+<div class="grid games">
+<a class="game g1" href="games.html"><div class="i">🚀</div><h3>كراش الصاروخ</h3><small>CRASH • HOT 🔥</small></a>
+<a class="game g2" href="games.html"><div class="i">✈️</div><h3>الطيارة</h3><small>PLANE</small></a>
+<a class="game g3" href="games.html"><div class="i">🍎</div><h3>التفاحة والمناجم</h3><small>MINES</small></a>
+<a class="game g4" href="games.html"><div class="i">🎡</div><h3>عجلة الحظ</h3><small>WHEEL</small></a>
+<a class="game g5" href="games.html"><div class="i">🎰</div><h3>سلوتس الدهب</h3><small>SLOTS</small></a>
+<a class="game g6" href="games.html"><div class="i">💎</div><h3>صندوق الكنز</h3><small>TREASURE • VIP</small></a>
 </div>
 </div>
 
 <div class="sec" id="support">
-<h2>ليه NOVARA؟</h2>
-<p>منظومة واحدة لكل حاجة</p>
-<div class="feat">
-<div class="box"><h3>⚡ سرعة</h3><p>صفحة خفيفة بتفتح بسرعة على الموبايل.</p></div>
-<div class="box"><h3>🔐 حساب آمن</h3><p>تسجيل دخول بجوجل وحساب لكل مستخدم.</p></div>
-<div class="box"><h3>👑 شكل عالمي</h3><p>أسود في دهبي، هوية واحدة في كل الصفحات.</p></div>
+<div class="sec-head"><h2>ليه <i>NOVARA</i>؟ 👑</h2></div>
+<div class="grid feat">
+<div class="box"><h3>⚡ سرعة البرق</h3><p>بتفتح في ثانية على أي موبايل، من غير تعقيد.</p></div>
+<div class="box"><h3>🏆 مكافآت يومية</h3><p>سجل كل يوم واكسب عملات ونقاط تتحول لفلوس.</p></div>
+<div class="box"><h3>👑 نظام VIP</h3><p>كل ما تلعب أكتر، ليڤلك يعلى ومكافآتك تكبر.</p></div>
+</div>
 </div>
 </div>
 
-<footer>
-<b style="color:#d4af37">NOVARA GLOBAL</b><br>
-A New Digital Entertainment Experience<br>
-© 2026 NOVARA GLOBAL. All Rights Reserved.
-</footer>
+<footer><b style="color:var(--gold)">NOVARA GLOBAL</b><br>A New Digital Entertainment Experience<br>© 2026 NOVARA GLOBAL. All Rights Reserved.</footer>
+
+<div class="bottom">
+<a class="active" href="index.html"><span>🏠</span>الرئيسية</a>
+<a href="sports.html"><span>⚽</span>الرياضة</a>
+<a href="games.html"><span>🎮</span>الألعاب</a>
+<a href="auth.html"><span>💰</span>المحفظة</a>
+<a href="auth.html"><span>👤</span>حسابي</a>
+</div>
+
+<script>
+let n=12480;
+setInterval(()=>{n+=Math.floor(Math.random()*41)-15;document.getElementById('online').textContent=n.toLocaleString('en')},3000);
+</script>
 </body>
 </html>
