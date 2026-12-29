@@ -4,89 +4,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>NOVARA SPORTS | Global Sports</title>
+<meta name="theme-color" content="#080808">
+<title>NOVARA SPORTS | Beyond The Game</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #332710}
-.logo{font-size:23px;font-weight:bold;color:#d8b45a;letter-spacing:2px}
-nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#d8b45a}
-.hero{text-align:center;padding:75px 20px 60px;background:radial-gradient(ellipse at top,#30230d,#090909 70%)}
-.hero h1{font-size:clamp(34px,7vw,60px);color:#e4c16b;margin:0 0 15px}
-.hero p{color:#bbb;line-height:1.8;max-width:650px;margin:auto}
-section{padding:35px 6%}
-h2{color:#e4c16b;font-size:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#151515;border:1px solid #40331c;border-radius:12px;padding:24px;min-height:145px}
-.card h3{color:#e4c16b;margin-top:0}
-.card p{color:#aaa;line-height:1.6;font-size:14px}
-.status{color:#d8b45a;font-size:13px}
-.notice{margin-top:25px;padding:18px;border:1px solid #5b4824;border-radius:10px;color:#bbb;line-height:1.7}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #332710;font-size:13px}
-@media(max-width:600px){header{gap:15px}nav{gap:12px}.hero{padding-top:55px}}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:#080808;
+color:#fff;
+font-family:Arial,sans-serif
+}
+header{
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+border-bottom:1px solid #3c3019;
+background:#0b0b0b
+}
+.logo{
+font-size:23px;
+font-weight:900;
+letter-spacing:3px;
+color:#e4c16b
+}
+.logo span{color:#fff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+color:#ddd;
+text-decoration:none;
+font-size:13px;
+transition:.3s
+}
+nav a:hover{color:#e4c16b}
+.hero{
+min-height:440px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:70px 20px;
+background:
+linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.48),rgba(0,0,0,.88)),
+url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85') center/cover;
+border-bottom:1px solid #493817
+}
+.hero-content{max-width:850px}
+.eyebrow{
+color:#e4c16b;
+letter-spacing:5px;
+font-size:12px;
+font-weight:bold
+}
+.hero h1{
+font-size:clamp(42px,8vw,82px);
+line-height:1.05;
+margin:20px 0;
+font-weight:900
+}
+.hero h1 span{color:#e4c16b}
+.hero p{
+color:#ddd;
+font-size:16px;
+line-height:1.8;
+max-width:650px;
+margin:auto
+}
+.hero-button{
+display:inline-block;
+margin-top:28px;
+padding:14px 30px;
+background:#d8b45a;
+color:#080808;
+text-decoration:none;
+font-weight:bold;
+border-radius:4px;
+letter-spacing:1px
+}
+section{padding:55px 6%}
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:25px
+}
+h2{
+color:#e4c16b;
+font-size:27px;
+margin:0
+}
+.section-heading p{color:#888;font-size:13px}
+.sports-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px
+}
+.sport-card{
+position:relative;
+height:310px;
+overflow:hidden;
+border:1px solid #40331c;
+border-radius:12px;
+background:#151515;
+transition:.35s
+}
+.sport-card:hover{
+transform:translateY(-7px);
+border-color:#d8b45a
+}
+.sport-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s
+}
+.sport-card:hover img{transform:scale(1.08)}
+.sport-card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent 25%,rgba(0,0,0,.95))
+}
+.sport-info{
+position:absolute;
+z-index:2;
+bottom:22px;
+left:22px;
+right:22px
+}
+.sport-info h3{
+font-size:25px;
+margin:0 0 8px;
+color:#fff
+}
+.sport-info p{
+font-size:13px;
+color:#ccc;
+line-height:1.5;
+margin:0
+}
+.sport-label{
+color:#e4c16b;
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:8px;
+display:block
+}
+.feature{
+background:linear-gradient(120deg,#17130b,#0c0c0c);
+border:1px solid #493817;
+border-radius:12px;
+padding:30px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+align-items:center
+}
+.feature h3{
+font-size:28px;
+color:#e4c16b;
+margin-top:0
+}
+.feature p{
+color:#aaa;
+line-height:1.8;
+font-size:14px
+}
+.feature img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:9px
+}
+.data-status{
+border:1px solid #493817;
+background:#111;
+padding:25px;
+border-radius:10px
+}
+.data-status h3{color:#e4c16b}
+.data-status p{color:#aaa;line-height:1.7;font-size:14px}
+.status{
+color:#d8b45a;
+font-size:12px;
+letter-spacing:1px
+}
+.notice{
+margin-top:20px;
+padding:18px;
+border-left:3px solid #d8b45a;
+background:#121212;
+color:#999;
+line-height:1.7;
+font-size:13px
+}
+footer{
+border-top:1px solid #332710;
+padding:35px 6%;
+text-align:center;
+color:#777;
+font-size:13px;
+line-height:2
+}
+footer strong{color:#d8b45a}
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+.hero{min-height:380px}
+.feature{grid-template-columns:1fr}
+section{padding:40px 5%}
+.sport-card{height:270px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">NOVARA SPORTS</div>
+<div class="logo">NOVARA <span>SPORTS</span></div>
 <nav>
-<a href="index.html">Home</a>
-<a href="games.html">Games</a>
-<a href="sports.html">Sports</a>
-<a href="index.html#support">Support</a>
-<a href="index.html#business">Business</a>
+<a href="index.html">HOME</a>
+<a href="games.html">GAMES</a>
+<a href="sports.html">SPORTS</a>
+<a href="index.html#support">SUPPORT</a>
+<a href="index.html#business">BUSINESS</a>
 </nav>
 </header>
 
 <main>
+
 <div class="hero">
-<h1>GLOBAL SPORTS</h1>
-<p>Discover the world of sports through NOVARA SPORTS. Explore competitions, teams, tournaments and the latest sports information.</p>
+<div class="hero-content">
+<div class="eyebrow">THE WORLD OF SPORTS</div>
+<h1>BEYOND THE <span>GAME.</span></h1>
+<p>
+Experience the passion, competition and excitement of global sports.
+Discover major sports, legendary competitions and the world of champions.
+</p>
+<a href="#categories" class="hero-button">EXPLORE SPORTS</a>
+</div>
 </div>
 
-<section>
-<h2>Sports Categories</h2>
-<div class="grid">
-<div class="card">
+<section id="categories">
+<div class="section-heading">
+<div>
+<h2>EXPLORE SPORTS</h2>
+<p>Discover your favorite sports around the world.</p>
+</div>
+</div>
+
+<div class="sports-grid">
+
+<div class="sport-card">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85" alt="Football stadium">
+<div class="sport-info">
+<span class="sport-label">GLOBAL COMPETITIONS</span>
 <h3>Football</h3>
-<p>Explore football competitions, clubs and international tournaments.</p>
-<div class="status">Sports section</div>
+<p>The world's most popular game.</p>
 </div>
-<div class="card">
+</div>
+
+<div class="sport-card">
+<img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85" alt="Basketball">
+<div class="sport-info">
+<span class="sport-label">PROFESSIONAL LEAGUES</span>
 <h3>Basketball</h3>
-<p>Discover professional basketball leagues and competitions.</p>
-<div class="status">Sports section</div>
+<p>Speed, skill and incredible moments.</p>
 </div>
-<div class="card">
+</div>
+
+<div class="sport-card">
+<img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=900&q=85" alt="Tennis court">
+<div class="sport-info">
+<span class="sport-label">INTERNATIONAL EVENTS</span>
 <h3>Tennis</h3>
-<p>Explore international tennis events and championships.</p>
-<div class="status">Sports section</div>
+<p>Precision, power and competition.</p>
 </div>
-<div class="card">
-<h3>Other Sports</h3>
-<p>Discover more sports from around the world.</p>
-<div class="status">Sports section</div>
 </div>
+
+<div class="sport-card">
+<img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85" alt="Athletics">
+<div class="sport-info">
+<span class="sport-label">MORE DISCIPLINES</span>
+<h3>Athletics</h3>
+<p>Discover sports from every corner of the world.</p>
+</div>
+</div>
+
 </div>
 </section>
 
 <section>
-<h2>Live Sports Data</h2>
-<div class="card">
-<h3>Sports Data Center</h3>
-<p>Live fixtures, scores, team statistics and competition information will appear here after connecting an authorized sports data provider.</p>
-<div class="status">Data provider connection pending</div>
+<div class="feature">
+<div>
+<span class="sport-label">NOVARA SPORTS EXPERIENCE</span>
+<h3>WHERE PASSION MEETS EXCELLENCE</h3>
+<p>
+NOVARA SPORTS brings sports enthusiasts closer to the competitions they love.
+Explore sports categories and discover a world of sporting excellence.
+</p>
 </div>
+<img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1000&q=85" alt="Football match">
+</div>
+</section>
+
+<section id="live">
+<div class="section-heading">
+<h2>SPORTS DATA CENTER</h2>
+<span class="status">● CONNECTION PENDING</span>
+</div>
+
+<div class="data-status">
+<h3>Live Sports Information</h3>
+<p>
+Live fixtures, scores, team statistics and competition information will appear here after connecting an authorized sports data provider.
+</p>
+<div class="status">DATA PROVIDER CONNECTION PENDING</div>
+</div>
+
 <div class="notice">
 <strong>Platform Information</strong><br>
-NOVARA SPORTS is currently a website interface. Live scores and automatic updates are not connected yet. They require a real sports data service and backend integration.
+NOVARA SPORTS is currently a website interface. Live scores and automatic updates are not connected yet. They require an authorized sports data service and backend integration.
 </div>
 </section>
+
 </main>
 
-<footer>© 2026 NOVARA GLOBAL. All Rights Reserved.</footer>
+<footer>
+<strong>NOVARA GLOBAL</strong><br>
+BEYOND LIMITS. BEYOND EXPECTATIONS.<br>
+© 2026 NOVARA GLOBAL. All Rights Reserved.
+</footer>
+
 </body>
 </html>
