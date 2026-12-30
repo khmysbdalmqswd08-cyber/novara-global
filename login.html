@@ -1,66 +1,90 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول | NOVARA</title><script src="https://accounts.google.com/gsi/client" async defer></script><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f6f8fb;max-width:430px;margin:auto;color:#222}
-.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 16px;box-shadow:0 2px 10px #0001}
-.logo{font-weight:900;font-style:italic;font-size:23px;color:#0b4f9c}.logo span{color:#f26522}
-.card{background:#fff;margin:16px;border-radius:18px;padding:22px 18px;box-shadow:0 6px 22px #0b4f9c14;text-align:center}
-h1{font-size:20px}.sub{color:#888;font-size:13px;margin:7px 0 16px;line-height:1.6}
-#gBtn{display:flex;justify-content:center}
-.msg{display:none;margin:0 16px 14px;border-radius:11px;padding:12px;text-align:center;font-weight:bold;font-size:13px;line-height:1.7}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Arial}
+body{background:#eef2f7;max-width:430px;margin:auto;color:#14213d}
+.hero{background:linear-gradient(160deg,#0b4f9c,#071f3d 70%);color:#fff;padding:28px 20px 74px;text-align:center;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;width:220px;height:220px;background:#f26522;opacity:.16;border-radius:50%;top:-90px;left:-70px}
+.logo{font-weight:900;font-style:italic;font-size:34px;letter-spacing:.5px;position:relative;z-index:1}
+.logo span{color:#f26522}
+.tag{font-size:13px;opacity:.85;margin-top:6px;position:relative;z-index:1}
+.hero h1{font-size:20px;margin-top:20px;position:relative;z-index:1}
+.hero p{font-size:12.5px;opacity:.8;margin-top:6px;line-height:1.7;position:relative;z-index:1}
+.card{background:#fff;margin:-52px 16px 0;border-radius:22px;padding:22px 18px;box-shadow:0 18px 40px #0b4f9c26;position:relative;z-index:2;text-align:center}
+.card h2{font-size:17px}
+.card p{font-size:12.5px;color:#7a8699;line-height:1.7;margin:8px 0 18px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:1.5px solid #dfe3ea;border-radius:14px;padding:15px;font-size:15px;font-weight:700;color:#1f1f1f;cursor:pointer;box-shadow:0 3px 12px #0001}
+.gbtn:active{transform:scale(.98)}
+.gicon{width:22px;height:22px;font-weight:900;font-size:18px;line-height:22px}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#067a37;font-weight:bold;margin-top:13px}
+.msg{display:none;margin:14px 16px 0;border-radius:14px;padding:13px;text-align:center;font-weight:bold;font-size:13px;line-height:1.7}
 .ok{background:#e6f7ec;color:#067a37;border:1px solid #9adbb0}.err{background:#fdecec;color:#b71c1c;border:1px solid #f3b1b1}
-h2{font-size:16px;margin:20px 16px 10px;text-align:right}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 20px}
-.game{background:#fff;border-radius:16px;padding:16px 10px;text-align:center;box-shadow:0 4px 14px #0001;cursor:pointer;border:2px solid transparent}
-.game:active{border-color:#1a73e8}
-.ic{font-size:36px}.name{font-weight:bold;font-size:14px;margin:8px 0 4px}.des{font-size:11px;color:#888;line-height:1.5}
-.play{margin-top:8px;background:#22b85c;color:#fff;font-size:12px;font-weight:bold;padding:7px 14px;border-radius:20px;display:inline-block}
-.note{font-size:11px;color:#999;text-align:center;line-height:1.6;margin:0 20px 18px}
+.feats{margin:18px 16px 0;background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px #0000000d}
+.feats div{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f3f6;font-size:13px;line-height:1.6}
+.feats div:last-child{border:none}
+.feats b{display:block;font-size:13px}
+.feats small{color:#8a94a6;font-size:11.5px}
+.ic{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.steps{display:flex;gap:8px;margin:16px}
+.step{flex:1;background:#fff;border-radius:14px;padding:12px 6px;text-align:center;font-size:11px;font-weight:bold;color:#555;box-shadow:0 4px 12px #0000000d;line-height:1.6}
+.step i{display:block;font-style:normal;width:24px;height:24px;background:#0b4f9c;color:#fff;border-radius:50%;margin:0 auto 6px;line-height:24px;font-size:12px}
+.note{text-align:center;font-size:11px;color:#9aa3b2;line-height:1.7;margin:14px 22px 22px}
 </style></head><body>
-<div class="top"><a href="index.html" style="font-size:20px;color:#555;text-decoration:none">➜</a><div class="logo">NOVA<span>RA</span></div><span style="width:20px"></span></div>
+
+<div class="hero">
+<div class="logo">NOVA<span>RA</span></div>
+<div class="tag">NOVARA GLOBAL</div>
+<h1>اهلا بيك تاني 👋</h1>
+<p>دخول آمن وسريع بحساب جوجل<br>من غير باسورد ومن غير أكواد فيك</p>
+</div>
 
 <div class="card">
-<h1>تسجيل الدخول</h1>
-<div class="sub">سجل بجوجل الحقيقي عشان تلعب<br>كل واحد بحسابه وإيميله لوحده</div>
-<div id="gBtn"></div>
-<div class="note" style="margin-top:12px">الفيس والإيميل الحقيقي هنضيفهم بعد ما نعمل التطبيق والسيرفر، مش هنحط زرار فيك تاني</div>
+<h2>تسجيل الدخول</h2>
+<p>دوس الزرار اللي تحت، اختار إيميل جوجل الحقيقي بتاعك<br>وهتفتح على حسابك على طول</p>
+<button class="gbtn" onclick="loginGoogle()"><span class="gicon"><span style="color:#4285F4">G</span></span> المتابعة باستخدام Google</button>
+<div class="secure">🔒 دخول آمن 100% بإيميل جوجل الحقيقي</div>
 </div>
+
 <div class="msg" id="msg"></div>
 
-<h2>🎮 ألعابنا</h2>
-<div class="grid">
-<div class="game" onclick="playGame('لعبة التفاحة 🍎')"><div class="ic">🍎</div><div class="name">التفاحة</div><div class="des">اجمع التفاح واكسب نقاط</div><span class="play">العب دلوقتي</span></div>
-<div class="game" onclick="playGame('الماتشات ⚽')"><div class="ic">⚽</div><div class="name">الماتشات</div><div class="des">توقع نتيجة الماتشات</div><span class="play">العب دلوقتي</span></div>
-<div class="game" onclick="playGame('السلوتس 🎰')"><div class="ic">🎰</div><div class="name">السلوتس</div><div class="des">لف واكسب الجايزة الكبيرة</div><span class="play">العب دلوقتي</span></div>
-<div class="game" onclick="playGame('الطيارة ✈️')"><div class="ic">✈️</div><div class="name">الطيارة</div><div class="des">طير واجمع الهدايا</div><span class="play">العب دلوقتي</span></div>
+<div class="steps">
+<div class="step"><i>1</i>دوس جوجل</div>
+<div class="step"><i>2</i>اختار إيميلك</div>
+<div class="step"><i>3</i>حسابك يفتح</div>
 </div>
-<p class="note">دوس على أي لعبة وانت مش مسجل، هيقولك سجل الأول<br>بعد ما تسجل بجوجل دوس عليها تاني هتفتح معاك</p>
+
+<div class="feats">
+<div><span class="ic" style="background:#e8f0fe">🛡️</span><div><b>حسابك محفوظ بإيميلك</b><small>كل واحد ليه حسابه لوحده، محدش بيدخل على حساب التاني</small></div></div>
+<div><span class="ic" style="background:#e6f7ec">⚡</span><div><b>دخول في ثانيتين</b><small>من غير ما تكتب رقم ولا باسورد ولا تستنى كود</small></div></div>
+<div><span class="ic" style="background:#fff1e6">✅</span><div><b>إيميل حقيقي 100%</b><small>مش رقم فيك، ده إيميل جوجل الرسمي بتاعك</small></div></div>
+</div>
+
+<p class="note">بالدخول انت موافق على شروط NOVARA<br>الفيس والإيميل بالباسورد هنضيفهم لما نعملهم حقيقي 100%، مش هنحط حاجة فيك</p>
 
 <script>
 const CLIENT_ID='2714247309-f4comlktfbgcinf5oe59hjbngnbvjhkq.apps.googleusercontent.com';
 let users=JSON.parse(localStorage.getItem('novara_users')||'{}');
 function save(){localStorage.setItem('novara_users',JSON.stringify(users))}
-function showMsg(t,ok){let m=document.getElementById('msg');m.className='msg '+(ok?'ok':'err');m.innerHTML=t;m.style.display='block';window.scrollTo(0,120)}
-function enter(id,txt){
-localStorage.setItem('novara_logged','1');localStorage.setItem('novara_phone',id);
-if(users[id]&&users[id].name)localStorage.setItem('novara_name',users[id].name);
-showMsg('✅ '+txt+'<br>جاري فتح الرئيسية...',true);
-setTimeout(function(){location.href='index.html'},1200);
-}
-function playGame(name){
-if(localStorage.getItem('novara_logged')=='1'){showMsg('تمام، انت مسجل ✅<br>هنفتحلك '+name+' من الرئيسية',true);setTimeout(function(){location.href='index.html'},1000);}
-else{showMsg('لازم تسجل بجوجل الأول عشان تلعب '+name+'<br>دوس زرار جوجل فوق 👆',false);window.scrollTo(0,0);}
-}
-let gDone=false;
-function initG(){
-if(gDone||!window.google)return;gDone=true;
-google.accounts.id.initialize({client_id:CLIENT_ID,callback:handleG,auto_select:false});
-google.accounts.id.renderButton(document.getElementById('gBtn'),{theme:'outline',size:'large',width:320,text:'continue_with'});
+function showMsg(t,ok){let m=document.getElementById('msg');m.className='msg '+(ok?'ok':'err');m.innerHTML=t;m.style.display='block';window.scrollTo(0,180)}
+function loginGoogle(){
+if(!window.google){showMsg('جوجل لسه بيحمل، استنى ثانية ودوس تاني',false);return}
+google.accounts.id.prompt();
 }
 function handleG(resp){
 try{
 let p=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
 let em=p.email.toLowerCase(),nm=p.name||'';
-if(users[em]){enter(em,'اهلا بيك تاني يا '+nm);}
-else{users[em]={pass:'',method:'Google',name:nm,pic:p.picture};save();localStorage.setItem('novara_name',nm);enter(em,'اتعملك حساب بجوجل يا '+nm);}
-}catch(e){showMsg('حصلت مشكلة في جوجل، جرب تاني',false)}}
-window.onload=()=>setTimeout(initG,600);
+let isOld=!!users[em];
+if(!isOld){users[em]={pass:'',method:'Google',name:nm,pic:p.picture};save();}
+localStorage.setItem('novara_logged','1');
+localStorage.setItem('novara_phone',em);
+localStorage.setItem('novara_name',nm);
+showMsg('✅ '+(isOld?'اهلا بيك تاني يا '+nm:'اتعملك حساب يا '+nm)+'<br>جاري فتح حسابك...',true);
+setTimeout(function(){location.href='index.html'},1200);
+}catch(e){showMsg('حصلت مشكلة، دوس تاني واختار إيميلك',false)}
+}
+window.onload=function(){
+setTimeout(function(){
+if(!window.google)return;
+google.accounts.id.initialize({client_id:CLIENT_ID,callback:handleG,auto_select:false});
+},500);
+};
 </script></body></html>
