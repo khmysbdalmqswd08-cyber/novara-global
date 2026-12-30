@@ -16,9 +16,14 @@ header{background:#0a1024;padding:7px 10px;display:flex;justify-content:space-be
 .box{background:#000;border-radius:10px;overflow:hidden}
 #cv{width:100%;height:170px;display:block}
 #next{text-align:center;color:#9db4ff;font-size:12px;margin:6px 0}
-.panel{display:flex;gap:6px;background:#121a3d;padding:6px;border-radius:9px;margin-top:7px}
+.panel{background:#121a3d;padding:6px;border-radius:9px;margin-top:7px}
+.prow{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tab{flex:1;background:#1a2456;color:#8ea0d8;border:none;border-radius:7px;padding:8px;font-size:12px;font-weight:bold}
+.tab.on{background:#232f6b;color:#fff}
 .btns{flex:1;display:flex;flex-direction:column;gap:6px}
 .auto{background:transparent;border:1px solid #e67e22;color:#e67e22;border-radius:7px;padding:7px;font-size:11px;font-weight:bold}
+.auto.on{background:#e67e22;color:#fff}
 .big{background:#f26522;color:#fff;border:none;border-radius:7px;padding:12px 6px;font-weight:bold;font-size:13px;cursor:pointer}
 .big.cash{background:#28a745}.big.wait{background:#555}
 .inp{flex:1.3}
@@ -28,9 +33,17 @@ header{background:#0a1024;padding:7px 10px;display:flex;justify-content:space-be
 .amount button{background:#fff;border:none;font-size:16px;padding:0 8px}
 .q{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px}
 .q button{background:#232f6b;color:#fff;border:none;padding:8px 4px;border-radius:6px;font-size:12px}
+.autoBox{display:block;margin-top:8px;border-top:1px solid #232f6b;padding-top:8px}
+.frow{display:flex;gap:6px;margin-bottom:6px}
+.field{flex:1}
+.field label{display:block;text-align:center;font-size:10px;color:#9db4ff;margin-bottom:3px}
+.field input{width:100%;background:#fff;border:none;border-radius:6px;text-align:center;font-weight:bold;font-size:13px;padding:8px;outline:none;color:#000}
+.radios{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px;font-size:11px;margin:5px 0;text-align:center}
+.radios b{color:#ff8a80;font-size:11px}
+.radios b.g{color:#28a745}
 .stats{display:flex;margin-top:9px;border-radius:8px;overflow:hidden;text-align:center;font-size:11px}
 .stats div{flex:1;padding:8px 3px;background:linear-gradient(90deg,#a4161a,#f26522)}
-.stats b{display:block;font-size:13px;margin-top:3px}
+.stats b{display:block;font-size:12px;margin-top:3px}
 .table{margin-top:8px;background:#0a1024;border-radius:9px;overflow:hidden}
 .table .head,.table .line{display:flex;justify-content:space-between;padding:7px 9px;font-size:11px;border-bottom:1px solid #1e2a5a}
 .table .head{color:#8ea0d8;font-weight:bold}
@@ -44,16 +57,34 @@ header{background:#0a1024;padding:7px 10px;display:flex;justify-content:space-be
 <div class="box"><canvas id="cv" width="800" height="300"></canvas></div>
 <div id="next">...</div>
 <div class="panel">
-<div class="btns"><button class="auto" onclick="toast('تجريبي')">تمكين التشغيل التلقائي</button><button class="big" id="btn1" onclick="act(0)">وضع الرهان</button></div>
+<div class="tabs"><button class="tab on" id="t10" onclick="sw(0,0)">محدد الرهان</button><button class="tab" id="t11" onclick="sw(0,1)">رهان آلي</button></div>
+<div class="prow">
+<div class="btns"><button class="auto" id="ab1" onclick="togAuto(0)">تمكين التشغيل التلقائي</button><button class="big" id="btn1" onclick="act(0)">وضع الرهان</button></div>
 <div class="inp"><div class="amount"><span>EGP</span><input id="bet1" type="number" value="100"><button onclick="setB(1,0)">×</button></div><div class="q"><button onclick="setB(1,10)">10</button><button onclick="setB(1,50)">50</button><button onclick="setB(1,100)">100</button><button onclick="setB(1,400)">400</button><button onclick="setB(1,1000)">1000</button><button onclick="setB(1,5000)">5000</button></div></div>
 </div>
+<div class="autoBox" id="auto1">
+<div class="frow"><div class="field"><label>الرهان الأساسي</label><input id="base1" type="number" value="100"></div><div class="field"><label>الحد الأقصى للمراهنة</label><input id="max1" type="number" value="1000"></div></div>
+<div class="frow"><div class="field"><label>السحب التلقائي (x)</label><input id="cash1" type="number" step="0.1" value="1.2"></div></div>
+<div class="radios"><b>إذا خسرت</b><label><input type="radio" name="loss1" value="reset"> العودة إلى الأساسي</label><label><input type="radio" name="loss1" value="double" checked> ضاعف رهانك</label></div>
+<div class="radios"><b class="g">إذا ربحت</b><label><input type="radio" name="win1" value="reset" checked> العودة إلى الأساسي</label><label><input type="radio" name="win1" value="double"> ضاعف رهانك</label></div>
+</div>
+</div>
 <div class="panel">
-<div class="btns"><button class="auto" onclick="toast('تجريبي')">تمكين التشغيل التلقائي</button><button class="big" id="btn2" onclick="act(1)">وضع الرهان</button></div>
+<div class="tabs"><button class="tab on" id="t20" onclick="sw(1,0)">محدد الرهان</button><button class="tab" id="t21" onclick="sw(1,1)">رهان آلي</button></div>
+<div class="prow">
+<div class="btns"><button class="auto" id="ab2" onclick="togAuto(1)">تمكين التشغيل التلقائي</button><button class="big" id="btn2" onclick="act(1)">وضع الرهان</button></div>
 <div class="inp"><div class="amount"><span>EGP</span><input id="bet2" type="number" value="20"><button onclick="setB(2,0)">×</button></div><div class="q"><button onclick="setB(2,10)">10</button><button onclick="setB(2,50)">50</button><button onclick="setB(2,100)">100</button><button onclick="setB(2,400)">400</button><button onclick="setB(2,1000)">1000</button><button onclick="setB(2,5000)">5000</button></div></div>
 </div>
-<div class="stats"><div>عدد رهاناتك<b id="cnt">0</b></div><div>مجموع رهاناتك<b id="totBet">0 EGP</b></div><div>مجموع ربحك<b id="totWin">0 EGP</b></div></div>
-<div class="table"><div class="head"><span>المستخدم</span><span>الفرص</span><span>الرهان</span><span>الأرباح</span></div><div id="myBets"><div class="line"><span>انت</span><span>x0</span><span>0 EGP</span><span>0 EGP</span></div></div></div>
-<div id="msg" style="text-align:center;color:#9db4ff;font-size:11px;margin-top:8px">العداد بيعد لوحده حتى لو ملعبتش</div>
+<div class="autoBox" id="auto2">
+<div class="frow"><div class="field"><label>الرهان الأساسي</label><input id="base2" type="number" value="20"></div><div class="field"><label>الحد الأقصى للمراهنة</label><input id="max2" type="number" value="1000"></div></div>
+<div class="frow"><div class="field"><label>السحب التلقائي (x)</label><input id="cash2" type="number" step="0.1" value="1.2"></div></div>
+<div class="radios"><b>إذا خسرت</b><label><input type="radio" name="loss2" value="reset"> العودة إلى الأساسي</label><label><input type="radio" name="loss2" value="double" checked> ضاعف رهانك</label></div>
+<div class="radios"><b class="g">إذا ربحت</b><label><input type="radio" name="win2" value="reset" checked> العودة إلى الأساسي</label><label><input type="radio" name="win2" value="double"> ضاعف رهانك</label></div>
+</div>
+</div>
+<div class="stats"><div>عدد اللاعبين<b id="gPlayers">6112</b></div><div>مجموع الرهانات<b id="gBet">613815 EGP</b></div><div>مجموع الربح<b id="gWin">28719 EGP</b></div></div>
+<div class="stats"><div>رهاناتك انت<b id="cnt">0</b></div><div>مجموع رهاناتك<b id="totBet">0 EGP</b></div><div>مجموع ربحك<b id="totWin">0 EGP</b></div></div>
+<div class="table"><div class="head"><span>اسم المستخدم</span><span>الفرص</span><span>الرهان</span><span>الأرباح</span></div><div id="rows"></div></div>
 </div>
 <div id="toast"></div>
 <script>
@@ -63,16 +94,24 @@ setBal(getBal());
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 function setB(n,v){document.getElementById('bet'+n).value=v==0?'':v}
 let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),phase='wait',crashAt=2,startT=0,pts=[],bets=[null,null],myCnt=0,myBetSum=0,myWinSum=0;
+let autos=[{on:false,cur:0},{on:false,cur:0}],gP=6112,gB=613815,gW=28719;
+function sw(i,t){document.getElementById('t'+(i+1)+'0').className='tab'+(t==0?' on':'');document.getElementById('t'+(i+1)+'1').className='tab'+(t==1?' on':'')}
 function addHist(v){let h=document.getElementById('hist');let d=document.createElement('span');d.className='chip';d.textContent=v.toFixed(2)+'x';h.prepend(d);while(h.children.length>12)h.lastChild.remove()}
 [2.61,1.24,2.14,1.08,3.45,5.2,1.62].reverse().forEach(addHist);
 function plane(x,y,a,t){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#b71c1c';ctx.beginPath();ctx.moveTo(-38,-2);ctx.lineTo(-52,-22);ctx.lineTo(-40,-24);ctx.lineTo(-26,-6);ctx.closePath();ctx.fill();let g=ctx.createLinearGradient(-45,-12,45,12);g.addColorStop(0,'#c62828');g.addColorStop(1,'#e53935');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-45,-4);ctx.quadraticCurveTo(-40,-13,0,-14);ctx.quadraticCurveTo(35,-14,46,-4);ctx.quadraticCurveTo(48,2,42,6);ctx.quadraticCurveTo(10,13,-30,10);ctx.quadraticCurveTo(-44,8,-45,-4);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-42,4);ctx.quadraticCurveTo(0,10,44,2);ctx.quadraticCurveTo(0,13,-42,8);ctx.closePath();ctx.fill();ctx.fillStyle='#0d2b45';ctx.beginPath();ctx.ellipse(28,-10,14,7,-0.15,0,7);ctx.fill();ctx.fillStyle='#8e0000';ctx.beginPath();ctx.moveTo(-4,8);ctx.lineTo(-16,26);ctx.lineTo(-6,27);ctx.lineTo(8,10);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(48,0,18,0,7);ctx.fill();ctx.save();ctx.translate(48,0);ctx.rotate(t*28);ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(0,-13,3,13,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,13,3,13,0,0,7);ctx.fill();ctx.restore();ctx.restore()}
 function draw(m,cr,t){ctx.clearRect(0,0,800,300);ctx.fillStyle='#0b1220';ctx.fillRect(0,0,800,300);ctx.strokeStyle='rgba(255,255,255,.08)';for(let x=0;x<800;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,300);ctx.stroke()}for(let y=0;y<300;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}if(pts.length>1){ctx.beginPath();ctx.strokeStyle=cr?'#e4051d':'#ff2a3c';ctx.lineWidth=5;ctx.lineCap='round';ctx.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();let l=pts[pts.length-1],p=pts[pts.length-2];plane(l.x,l.y,Math.atan2(l.y-p.y,l.x-p.x),t)}else plane(90,240,-0.35,0);ctx.font='900 52px Arial';ctx.textAlign='center';ctx.fillStyle=cr?'#e4051d':'#fff';ctx.fillText(m.toFixed(2)+'x',400,62)}
-function upd(){document.getElementById('cnt').textContent=myCnt;document.getElementById('totBet').textContent=myBetSum+' EGP';document.getElementById('totWin').textContent=myWinSum+' EGP'}
-function addRow(mult,amt,win,cashed){let box=document.getElementById('myBets');if(myCnt==1&&box.textContent.includes('x0'))box.innerHTML='';box.innerHTML='<div class="line"><span>انت</span><span style="color:'+(cashed?'#7fb3ff':'#ff8a80')+'">'+(cashed?mult.toFixed(2)+'x':'x0')+'</span><span>'+amt+' EGP</span><span style="color:'+(win?'#28a745':'#ff8a80')+'">'+win+' EGP</span></div>'+box.innerHTML}
-function btnText(i,m){let b=document.getElementById('btn'+(i+1));if(!bets[i]){b.className='big';b.textContent='وضع الرهان'}else if(phase=='wait'){b.className='big wait';b.textContent='في الانتظار...'}else if(phase=='fly'&&!bets[i].cashed){b.className='big cash';b.textContent='سحب • '+Math.floor(bets[i].amt*m)+' EGP'}else{b.className='big wait';b.textContent='كسبت!'}}
-function act(i){if(phase=='wait'&&!bets[i]){let amt=parseInt(document.getElementById('bet'+(i+1)).value||0);if(amt<10){toast('أقل رهان 10');return}if(amt>getBal()){toast('رصيدك مش كفاية');return}setBal(getBal()-amt);bets[i]={amt:amt,cashed:false};myCnt++;myBetSum+=amt;upd();btnText(i,1);toast('اتحط رهان '+amt+' ج')}else if(phase=='fly'&&bets[i]&&!bets[i].cashed){let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;let win=Math.floor(bets[i].amt*m);bets[i].cashed=true;bets[i].win=win;bets[i].mult=m;setBal(getBal()+win);myWinSum+=win;upd();btnText(i,m);toast('كسبت '+win+' ج 🎉')}}
-function waitLoop(){phase='wait';pts=[];draw(1,false,0);let c=5;document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...';btnText(0,1);btnText(1,1);let iv=setInterval(()=>{c--;if(c<=0){clearInterval(iv);flyLoop()}else document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...'},1000)}
-function flyLoop(){phase='fly';startT=Date.now();crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;document.getElementById('next').textContent='الطيارة طايرة... ✈️';function loop(){let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;let pr=Math.min(el/8,1);pts.push({x:90+pr*620,y:240-pr*160-Math.sin(el*1.4)*4});draw(m,false,el);btnText(0,m);btnText(1,m);if(m>=crashAt){phase='crash';draw(crashAt,true,el);addHist(crashAt);bets.forEach(b=>{if(b&&!b.cashed)addRow(crashAt,b.amt,0,false);if(b&&b.cashed)addRow(b.mult,b.amt,b.win,true)});bets=[null,null];document.getElementById('next').textContent='وقعت عند '+crashAt.toFixed(2)+'x 💥';setTimeout(waitLoop,1800);return}requestAnimationFrame(loop)}loop()}
+function upd(){document.getElementById('cnt').textContent=myCnt;document.getElementById('totBet').textContent=myBetSum+' EGP';document.getElementById('totWin').textContent=myWinSum+' EGP';document.getElementById('gPlayers').textContent=gP;document.getElementById('gBet').textContent=Math.floor(gB)+' EGP';document.getElementById('gWin').textContent=Math.floor(gW)+' EGP'}
+function addRow(name,mult,amt,win,cashed,me){let box=document.getElementById('rows');box.innerHTML='<div class="line" style="'+(me&&name=='انت'?'background:#1a2456':'')+'"><span>'+name+'</span><span style="color:'+(cashed?'#7fb3ff':'#ff8a80')+'">'+(cashed?mult.toFixed(2)+'x':'x0')+'</span><span>'+Math.floor(amt)+' EGP</span><span style="color:'+(win?'#28a745':'#ff8a80')+'">'+Math.floor(win)+' EGP</span></div>'+box.innerHTML;while(box.children.length>25)box.lastChild.remove()}
+function fakeRows(n){for(let k=0;k<n;k++){let amt=50+Math.random()*25000;let name=Math.floor(Math.random()*90+10)+'******';let winCh=Math.random()<0.35;if(winCh){let m=1.1+Math.random()*3;addRow(name,m,amt,amt*m,m,false)}else addRow(name,0,amt,0,false,false)}}
+fakeRows(8);upd();
+setInterval(()=>{fakeRows(1);gP+=Math.floor(Math.random()*3+1);gB+=Math.random()*6000;if(Math.random()<0.4)gW+=Math.random()*2500;upd()},2800);
+function btnText(i,m){let b=document.getElementById('btn'+(i+1));if(autos[i].on){b.className='big wait';b.textContent='آلي شغال...'}else if(!bets[i]){b.className='big';b.textContent='وضع الرهان'}else if(phase=='wait'){b.className='big wait';b.textContent='في الانتظار...'}else if(phase=='fly'&&!bets[i].cashed){b.className='big cash';b.textContent='سحب • '+Math.floor(bets[i].amt*m)+' EGP'}else{b.className='big wait';b.textContent='كسبت!'}}
+function place(i,amt,isAuto){if(amt<10||amt>getBal())return false;setBal(getBal()-amt);bets[i]={amt:amt,cashed:false,auto:isAuto};myCnt++;myBetSum+=amt;upd();btnText(i,1);return true}
+function doCash(i,m){let win=Math.floor(bets[i].amt*m);bets[i].cashed=true;bets[i].win=win;bets[i].mult=m;setBal(getBal()+win);myWinSum+=win;upd();if(!bets[i].auto)toast('كسبت '+win+' ج 🎉')}
+function act(i){if(autos[i].on)return;if(phase=='wait'&&!bets[i]){let amt=parseInt(document.getElementById('bet'+(i+1)).value||0);if(!place(i,amt,false))toast('أقل رهان 10 أو رصيدك مش كفاية')}else if(phase=='fly'&&bets[i]&&!bets[i].cashed){let el=(Date.now()-startT)/1000;doCash(i,1+el*el*0.16+el*0.22)}}
+function togAuto(i){let b=document.getElementById('ab'+(i+1));if(autos[i].on){autos[i].on=false;b.className='auto';b.textContent='تمكين التشغيل التلقائي';btnText(i,1);toast('وقف الآلي');return}let base=parseInt(document.getElementById('base'+(i+1)).value||0),mx=parseInt(document.getElementById('max'+(i+1)).value||0),cs=parseFloat(document.getElementById('cash'+(i+1)).value||0);if(base<10||mx<base||cs<1.01){toast('ظبط الخانات');return}autos[i]={on:true,cur:base,base:base,max:mx,cash:cs,loss:document.querySelector('input[name=loss'+(i+1)+']:checked').value,win:document.querySelector('input[name=win'+(i+1)+']:checked').value};b.className='auto on';b.textContent='إيقاف التشغيل الآلي';sw(i,1);toast('بدأ الآلي '+base+' ج');if(phase=='wait'&&!bets[i])place(i,base,true);btnText(i,1)}
+function waitLoop(){phase='wait';pts=[];draw(1,false,0);[0,1].forEach(i=>{if(autos[i].on&&!bets[i])place(i,autos[i].cur,true)});let c=5;document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...';btnText(0,1);btnText(1,1);let iv=setInterval(()=>{c--;if(c<=0){clearInterval(iv);flyLoop()}else document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...'},1000)}
+function flyLoop(){phase='fly';startT=Date.now();crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;document.getElementById('next').textContent='الطيارة طايرة... ✈️';function loop(){let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;let pr=Math.min(el/8,1);pts.push({x:90+pr*620,y:240-pr*160-Math.sin(el*1.4)*4});draw(m,false,el);[0,1].forEach(i=>{if(bets[i]&&bets[i].auto&&!bets[i].cashed&&m>=autos[i].cash)doCash(i,autos[i].cash)});btnText(0,m);btnText(1,m);if(m>=crashAt){phase='crash';draw(crashAt,true,el);addHist(crashAt);let saved=bets.slice();bets.forEach((b,i)=>{if(b&&!b.cashed)addRow('انت',crashAt,b.amt,0,false,true);if(b&&b.cashed)addRow('انت',b.mult,b.amt,b.win,true,true)});fakeRows(4);gP+=2;gB+=Math.random()*50000;gW+=Math.random()*8000;upd();saved.forEach((b,i)=>{if(autos[i].on&&b&&b.auto){if(b.cashed)autos[i].cur=autos[i].win=='double'?autos[i].cur*2:autos[i].base;else autos[i].cur=autos[i].loss=='double'?autos[i].cur*2:autos[i].base;if(autos[i].cur>autos[i].max)autos[i].cur=autos[i].max}});bets=[null,null];document.getElementById('next').textContent='وقعت عند '+crashAt.toFixed(2)+'x 💥';setTimeout(waitLoop,1800);return}requestAnimationFrame(loop)}loop()}
 waitLoop();
 </script>
 </body>
