@@ -1,33 +1,57 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVARA</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff;color:#111;max-width:430px;margin:auto;padding-bottom:80px}
-a{text-decoration:none;color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff}
-.logo{font-weight:900;font-style:italic;font-size:21px;color:#0b4f9c}
-.logo span{color:#f26522}
-.pill{background:#1db954;color:#fff;border-radius:18px;padding:4px 5px 4px 10px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:6px;direction:ltr}
-.pill b{background:#fff;color:#1db954;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
-.srch{width:33px;height:33px;border:1px solid #dfe3e8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a73e8}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;padding:12px 12px 6px;text-align:center;font-size:10px;font-weight:bold}
-.sq{width:48px;height:48px;border-radius:13px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;box-shadow:0 2px 6px #0002}
-.r{background:linear-gradient(145deg,#ff5a5a,#c40000)}
-.o{background:linear-gradient(145deg,#ffb347,#ff7a00)}
-.g{background:linear-gradient(145deg,#3ddc84,#009624)}
-.p{background:linear-gradient(145deg,#b388ff,#6a1b9a)}
-.b{background:linear-gradient(145deg,#4fc3f7,#1565c0)}
-.t{background:linear-gradient(145deg,#4dd0e1,#00838f)}
-.pk{background:linear-gradient(145deg,#f48fb1,#ad1457)}
-.gd{background:linear-gradient(145deg,#ffd54f,#b28704);color:#5d4037}
-.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 12px 2px;direction:ltr}
-.promo{border-radius:14px;height:150px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;overflow:hidden}
-.p1{background:radial-gradient(circle at 50% 28%,#2a5cff,#071633 72%);font-size:13px}
-.p1 i{font-size:42px;font-style:normal;color:#ffd54f}
-.p2{background:radial-gradient(circle at 50% 25%,#ffe082,#ff8f00 72%);color:#4e2600;font-size:13px}
-.p2 i{font-size:44px;font-style:normal}
-.p3{background:radial-gradient(circle at 50% 28%,#263a8f,#050b26 75%);font-size:11
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#fff;max-width:430px;margin:auto;padding-bottom:78px}a{text-decoration:none;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}.logo{font-weight:900;font-style:italic;font-size:21px;color:#0b4f9c}.logo span{color:#f26522}
+.pill{background:#1db954;color:#fff;border-radius:18px;padding:4px 10px;font-size:12px;font-weight:bold;display:flex;gap:6px;align-items:center;direction:ltr}.pill b{background:#fff;color:#1db954;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.srch{width:33px;height:33px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a73e8}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;padding:12px;text-align:center;font-size:10px;font-weight:bold}
+.sq{width:48px;height:48px;border-radius:13px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;font-weight:900}
+.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:6px 12px;direction:ltr}
+.promo{height:145px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:12px}
+.circs{display:flex;justify-content:space-between;padding:14px 12px;text-align:center;font-size:10px;font-weight:bold;direction:ltr}
+.circ{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px}
+.te{text-align:center;font-weight:900;letter-spacing:3px;color:#0b4f9c;padding:8px}
+.ucl{margin:0 12px;border:1px solid #e3e8ef;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:7px 2px 9px;font-size:10px;text-align:center;z-index:9}
+.mid{width:56px;height:56px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-27px auto 0;border:4px solid #fff}
+.dep{display:none;padding:12px}.box{background:#eef6ff;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #eee;font-weight:bold;font-size:13px}
+.fast{background:#1db954;color:#fff;font-size:10px;padding:3px 8px;border-radius:9px}
+input{width:100%;padding:12px;border:1px solid #bbb;border-radius:9px;text-align:center;font-weight:bold;font-size:16px;margin:8px 0}
+.big{width:100%;background:#1db954;color:#fff;border:none;padding:13px;border-radius:9px;font-weight:bold;font-size:15px}
+</style></head><body>
+<div id="home">
+<div class="top"><div class="logo">1X<span>NOVARA</span></div><div class="pill" onclick="goDep()"><b>+</b><span>EGP</span><span id="bal">0.00</span></div><div class="srch">🔍</div></div>
+<div class="grid" id="grid"></div>
+<div class="promos">
+<a class="promo" href="apple.html" style="background:radial-gradient(circle at 50% 28%,#2a5cff,#071633 72%)"><span style="font-size:40px;color:#ffd54f">☾</span>BLACK<br>FRIDAY</a>
+<a class="promo" href="apple.html" style="background:radial-gradient(circle at 50% 25%,#ffe082,#ff8f00 72%);color:#4e2600"><span style="font-size:42px">🐔</span>CHICK<br>POINT</a>
+<a class="promo" href="#" onclick="goDep();return false" style="background:radial-gradient(circle at 50% 28%,#263a8f,#050b26 75%)"><span style="font-size:30px">₿</span>CRYPTO<br>FREEBET</a>
+</div>
+<div class="circs" id="circs"></div>
+<div class="te">TOP-EVENTS</div>
+<div class="ucl"><span style="color:#6a1b9a;font-size:24px">★</span><span style="flex:1;margin-right:8px">دوري أبطال أوروبا UCL</span><span style="background:#e53935;color:#fff;padding:4px 9px;border-radius:10px;font-size:10px">LIVE</span></div>
+</div>
+
+<div id="dep" class="dep">
+<button onclick="goHome()" style="border:none;background:none;font-size:20px">➜ رجوع</button>
+<h2 style="text-align:center;color:#0b4f9c;margin:8px 0">إعادة تعبئة الحساب</h2>
+<div class="box"><div style="font-size:12px;color:#666">رقم الحساب كوكيل</div><div style="font-size:22px;font-weight:900;color:#0b4f9c" id="acc">1928429697</div><button class="big" style="width:auto;padding:8px 18px" onclick="navigator.clipboard&&navigator.clipboard.writeText('1928429697');alert('اتنسخ الرقم')">نسخ الرقم</button></div>
+<div id="methods"></div>
+<input id="amt" type="number" placeholder="المبلغ ج.م">
+<button class="big" onclick="confirmDep()">تأكيد الإيداع</button>
+</div>
+
+<div class="nav"><a href="index.html">☰<br>القائمة</a><a href="games.html">👥<br>الفريق</a><a href="apple.html"><div class="mid">🎟️</div>القسيمة</a><a href="games.html">⭐<br>المفضلة</a><a href="#" onclick="goDep();return false">▶<br>إيداع</a></div>
+<script>
+if(!localStorage.getItem('novara_v2')){localStorage.setItem('novara_balance','0');localStorage.setItem('novara_v2','1')}
+function showBal(){document.getElementById('bal').textContent=parseFloat(localStorage.getItem('novara_balance')||0).toFixed(2)}showBal();
+let icons=[["▶","بث مباشر","#e53935"],["★","المفضلة","#ff7a00"],["⚽","كرة القدم","#009624"],["🎮","رياضات","#6a1b9a"],["🕹️","الألعاب","#7b1fa2"],["🎲","النرد","#1565c0"],["🃏","الورق","#00838f"],["🎁","العروض","#ef6c00"],["777","سلوتس","#ad1457"],["♠","الكازينو","#b28704"]];
+document.getElementById('grid').innerHTML=icons.map(x=>'<a href="games.html"><div class="sq" style="background:'+x[2]+'">'+x[0]+'</div>'+x[1]+'</a>').join('');
+let circs=[["🍎","#ffe0e0","التفاحة","apple.html"],["🐴","#efebe9","سباق الخيل","games.html"],["$","#fff8e1","رهان العملات","games.html"],["🎁","#ffebee","الهدايا","games.html"],["💎","#e3f2fd","الماس","games.html"]];
+document.getElementById('circs').innerHTML=circs.map(x=>'<a href="'+x[3]+'"><div class="circ" style="background:'+x[1]+'">'+x[0]+'</div>'+x[2]+'</a>').join('');
+let meth=["Vodafone","Instapay","Etisalat","Orange Cash","telda","AIRTM","BinancePay","Tether on BSC","Bitcoin","Ethereum"];
+document.getElementById('methods').innerHTML=meth.map(m=>'<div class="row"><span>'+m+'</span><span class="fast">FAST</span></div>').join('');
+function goDep(){document.getElementById('home').style.display='none';document.getElementById('dep').style.display='block';scrollTo(0,0)}
+function goHome(){document.getElementById('dep').style.display='none';document.getElementById('home').style.display='block';scrollTo(0,0)}
+function confirmDep(){let a=parseInt(document.getElementById('amt').value||0);if(a<10)return alert('أقل إيداع 10 ج');let b=parseFloat(localStorage.getItem('novara_balance')||0)+a;localStorage.setItem('novara_balance',b);showBal();alert('تم إيداع '+a+' ج ✅')}
+</script></body></html>
