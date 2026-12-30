@@ -2,127 +2,91 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVARA GLOBAL | نوفارا جلوبال</title>
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVARA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#0a0a0a;--card:#151515;--line:#242424}
-body{background:var(--bg);color:#fff;padding-bottom:80px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;color:#111;padding-bottom:70px;max-width:430px;margin:auto}
 a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.97);border-bottom:1px solid var(--line)}
-.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-.logo{font-size:22px;font-weight:900;color:var(--gold)}
-.logo span{display:block;font-size:8px;letter-spacing:5px;color:#fff}
-.btns{display:flex;gap:8px}
-.btn{padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px}
-.login{background:#1c1c1c;border:1px solid #333;color:#fff}
-.reg{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
-nav{max-width:1100px;margin:auto;display:flex;gap:7px;padding:0 16px 11px;overflow-x:auto}
-nav a{padding:8px 16px;border-radius:20px;background:#1a1a1a;font-size:13px;white-space:nowrap;border:1px solid #242424}
-nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:bold}
-.wrap{max-width:1100px;margin:auto;padding:14px 16px}
-.hero{position:relative;border-radius:20px;overflow:hidden;height:170px;display:flex;align-items:flex-end;border:1px solid #3a2f08;margin-bottom:16px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .over{position:relative;width:100%;padding:18px;background:linear-gradient(to top,rgba(0,0,0,.93),transparent)}
-.hero h1{font-size:24px}
-.hero h1 b{color:var(--gold2)}
-.hero p{color:#ddd;font-size:13px;margin-top:5px}
-.hero button{margin-top:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:none;padding:11px 22px;border-radius:20px;font-weight:900;cursor:pointer}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-.card h2{font-size:17px;margin-bottom:12px}
-.card h2 span{color:var(--gold2)}
-.match{display:flex;justify-content:space-between;align-items:center;background:#0d0d0d;border:1px solid #222;border-radius:12px;padding:11px;margin-bottom:9px}
-.teams{font-size:14px;font-weight:bold;line-height:1.5}
-.teams small{color:#ff3b30}
-.odds{display:flex;gap:6px}
-.odd{width:56px;background:#222;border:1px solid #343434;color:#aaa;border-radius:11px;padding:7px 2px;cursor:pointer;font-size:11px;text-align:center}
-.odd b{display:block;color:var(--gold2);font-size:15px;margin-top:2px}
-.odd.on{background:var(--gold);color:#000}
-.odd.on b{color:#000}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.game{border-radius:14px;padding:22px 10px;text-align:center;font-weight:900;font-size:15px;min-height:90px;display:flex;align-items:center;justify-content:center;border:1px solid #333}
-.g1{background:linear-gradient(135deg,#7b1fa2,#e91e63)}
-.g2{background:linear-gradient(135deg,#b8860b,#f44336)}
-.g3{background:linear-gradient(135deg,#111,#3a2f08);color:var(--gold2)}
-.g4{background:linear-gradient(135deg,#1565c0,#00b0ff)}
-.g5{background:linear-gradient(135deg,#5d4037,#ff9800)}
-.g6{background:linear-gradient(135deg,#111,#444);color:var(--gold2)}
-.promos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.promo{border-radius:14px;padding:16px;background:#1a1a1a;border:1px solid #3a2f08}
-.promo b{color:var(--gold2);font-size:18px}
-.promo p{font-size:13px;color:#bbb;margin-top:6px;line-height:1.6}
-footer{text-align:center;color:#888;font-size:13px;line-height:1.8;padding:16px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.98);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
-.bottom a{text-align:center;font-size:10px;color:#888}
-.bottom a span{display:block;font-size:20px}
-.bottom a.active{color:var(--gold2)}
-#toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
-@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}.promos{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff}
+.srch{width:34px;height:34px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1a73e8}
+.pill{background:#25c05a;color:#fff;border-radius:18px;padding:5px 6px 5px 10px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:6px}
+.pill b{background:#fff;color:#25c05a;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.logo{font-weight:900;font-style:italic;font-size:21px;color:#0b4f9c;letter-spacing:-1px}
+.logo span{color:#f26522}
+.grid{margin:4px 10px;border:1px solid #e3e8ef;border-radius:14px;padding:10px 4px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:10px;color:#333}
+.grid div{padding:4px 0}
+.gic{font-size:20px;display:block;margin-bottom:3px}
+.sic{font-size:16px;color:#1a73e8;display:block;margin-bottom:3px}
+.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
+.promo{text-align:center;font-size:11px;font-weight:bold}
+.pimg{height:88px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;margin-bottom:5px}
+.p1{background:radial-gradient(circle at 30% 30%,#7b2ff7,#0b1e4b)}
+.p2{background:radial-gradient(circle at 50% 30%,#ffb347,#8a3b00);font-size:15px;line-height:1.1}
+.p3{background:radial-gradient(circle at 30% 30%,#00c6ff,#0b1e4b)}
+.pimg small{font-size:22px;font-weight:normal}
+.circs{display:flex;justify-content:space-between;padding:6px 12px 14px;text-align:center;font-size:10px}
+.circ{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px;border:2px solid #eee}
+.te{text-align:center;font-weight:900;letter-spacing:1px;font-size:15px;color:#0b4f9c;margin:8px 0}
+.ucl{margin:0 12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
+.ucl i{width:36px;height:36px;border-radius:50%;background:#6a1b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.evt{margin:8px 12px;background:#f7f9fc;border-radius:12px;padding:12px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:end;padding:6px 4px 8px;font-size:10px;text-align:center;z-index:9}
+.nav a{width:20%}
+.mid{width:56px;height:56px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-26px auto 0;border:4px solid #fff;box-shadow:0 2px 8px #0003}
+.on{color:#f26522;font-weight:bold}
 </style>
 </head>
 <body>
-<header>
-<div class="head">
-<a href="index.html" class="logo">NOVARA<span>GLOBAL</span></a>
-<div class="btns"><a class="btn login" href="auth.html">تسجيل الدخول</a><a class="btn reg" href="auth.html">التسجيل</a></div>
+
+<div class="top">
+<div class="srch">🔍</div>
+<div class="pill"><span id="bal">5033.64</span> ج.م <b>+</b></div>
+<div class="logo">NOVA<span>RA</span></div>
 </div>
-<nav>
-<a class="active" href="index.html">الرئيسية</a>
-<a href="sports.html">⚽ الرياضة</a>
-<a href="games.html">🎮 الألعاب</a>
-<a href="auth.html">💰 المحفظة</a>
-<a href="auth.html">👤 حسابي</a>
-</nav>
-</header>
 
-<div class="wrap">
-<section class="hero">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1600&auto=format&fit=crop" alt="">
-<div class="over"><h1>مكافأة <b>200%</b> 🎁</h1><p>أهلاً بيك في NOVARA GLOBAL - رياضة مباشرة وكازينو في مكان واحد</p><button onclick="location.href='auth.html'">سجل دلوقتي وابدأ</button></div>
-</section>
-
-<section class="card">
-<h2>🔴 مباريات مباشرة <span>LIVE</span></h2>
-<div class="match"><div class="teams">الأهلي × الزمالك<br><small>67' • 2 - 1</small></div><div class="odds"><button class="odd" onclick="pick(this)">1<b>1.85</b></button><button class="odd" onclick="pick(this)">X<b>3.20</b></button><button class="odd" onclick="pick(this)">2<b>4.10</b></button></div></div>
-<div class="match"><div class="teams">ريال مدريد × برشلونة<br><small>34' • 1 - 0</small></div><div class="odds"><button class="odd" onclick="pick(this)">1<b>2.10</b></button><button class="odd" onclick="pick(this)">X<b>3.00</b></button><button class="odd" onclick="pick(this)">2<b>3.40</b></button></div></div>
-<div class="match"><div class="teams">مانشستر سيتي × ليفربول<br><small style="color:#999">اليوم 22:00</small></div><div class="odds"><button class="odd" onclick="pick(this)">1<b>2.40</b></button><button class="odd" onclick="pick(this)">X<b>3.30</b></button><button class="odd" onclick="pick(this)">2<b>2.90</b></button></div></div>
-</section>
-
-<section class="card">
-<h2>🎰 ألعاب مشهورة</h2>
-<div class="games">
-<a class="game g1" href="games.html">✈️ Aviator</a>
-<a class="game g2" href="games.html">🎡 Roulette</a>
-<a class="game g3" href="games.html">⚽ Football X</a>
-<a class="game g4" href="games.html">🎰 Slots</a>
-<a class="game g5" href="games.html">🃏 Blackjack</a>
-<a class="game g6" href="games.html">💎 Crash X</a>
+<div class="grid">
+<div><span class="gic">🎮</span>1xGames</div>
+<div><span class="gic">🕹️</span>ألعاب</div>
+<div><span class="gic">🎲</span>Esports</div>
+<div><span class="gic">⚽</span>رياضة</div>
+<div><span class="gic">⭐</span>آخر</div>
+<div><span class="sic">🔵</span>مباشر</div>
+<div><span class="sic">🔵</span>عروض</div>
+<div><span class="sic">🔵</span>كازينو</div>
+<div><span class="sic">🔵</span>سلوتس</div>
+<div><span class="sic">🔵</span>المزيد</div>
 </div>
-</section>
 
-<section class="card">
-<h2>🎁 العروض</h2>
 <div class="promos">
-<div class="promo"><b>200% بونص</b><p>على أول إيداع ليك في NOVARA GLOBAL</p></div>
-<div class="promo"><b>Cashback يومي</b><p>ارجع جزء من خسائرك كل يوم</p></div>
-</div>
-</section>
-
-<footer><b style="color:#fff">NOVARA GLOBAL</b><br>رياضة • كازينو مباشر • ألعاب<br>© 2026 NOVARA GLOBAL</footer>
+<a class="promo" href="apple.html"><div class="pimg p1"><small>🌙</small></div>Black Friday</a>
+<a class="promo" href="apple.html"><div class="pimg p2">CHICK<br>POINT</div>Chick Point</a>
+<a class="promo" href="apple.html"><div class="pimg p3"><small>₿</small>30%</div>Crypto Freebet</a>
 </div>
 
-<div class="bottom">
-<a href="index.html" class="active"><span>🏠</span>الرئيسية</a>
-<a href="sports.html"><span>⚽</span>الرياضة</a>
-<a href="games.html"><span>🎮</span>الألعاب</a>
-<a href="auth.html"><span>💰</span>المحفظة</a>
-<a href="auth.html"><span>👤</span>حسابي</a>
+<div class="circs">
+<a href="apple.html"><div class="circ" style="background:#ffe0e0">🍎</div>التفاحة</a>
+<a href="games.html"><div class="circ" style="background:#e8f5e9">🐴</div>Horse</a>
+<a href="games.html"><div class="circ" style="background:#fff3e0">🪙</div>Coin Bet</a>
+<a href="games.html"><div class="circ" style="background:#e3f2fd">🎁</div>Really Big</a>
+<a href="games.html"><div class="circ" style="background:#e0f7fa">🎁</div>الهدايا</a>
 </div>
 
-<div id="toast">تم اختيار الأودز ✓</div>
+<div class="te">TOP-EVENTS</div>
+<div class="ucl"><span>UCL</span><i>★</i></div>
+<a href="apple.html"><div class="evt"><span>🍎 لعبة التفاحة ×349</span><span>العب ←</span></div></a>
+
+<div class="nav">
+<a href="index.html" class="on">🔥<br>رهان</a>
+<a href="games.html">⭐<br>المفضلة</a>
+<a href="apple.html"><div class="mid">🎟️</div>القسيمة</a>
+<a href="games.html">👥<br>الفريق</a>
+<a href="games.html">☰<br>القائمة</a>
+</div>
+
 <script>
-function pick(el){document.querySelectorAll('.odd').forEach(x=>x.classList.remove('on'));el.classList.add('on');var t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1600)}
+let b=localStorage.getItem('novara_balance')||'5033.64';
+document.getElementById('bal').textContent=b;
 </script>
 </body>
 </html>
