@@ -20,213 +20,46 @@ nav{max-width:1100px;margin:auto;display:flex;gap:7px;padding:0 16px 11px;overfl
 nav a{padding:8px 16px;border-radius:20px;background:#1a1a1a;font-size:13px;white-space:nowrap;border:1px solid #242424}
 nav a.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:bold;border:none}
 .wrap{max-width:1100px;margin:auto;padding:16px}
-.hero{text-align:center;padding:12px 0 6px}
-.hero h1{font-size:28px}
+.hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#2a2103,#151515);border:1px solid #3a2f08;border-radius:18px;padding:18px;margin-bottom:14px}
+.hero h1{font-size:22px}
 .hero h1 b{color:var(--gold2)}
-.betbar{background:#151515;border:1px solid var(--gold);border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center;margin:16px 0}
+.hero p{color:#aaa;font-size:12px;margin-top:4px}
+.liveNum{background:#000;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center}
+.liveNum b{color:#00e676;font-size:18px}
+.liveNum small{display:block;color:#888;font-size:10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.cats button{flex-shrink:0;background:#1a1a1a;color:#ddd;border:1px solid #2a2a2a;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+.cats button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.search{width:100%;background:#161616;border:1px solid #2c2c2c;color:#fff;border-radius:14px;padding:13px 15px;font-size:14px;outline:none;margin-bottom:16px}
+.betbar{background:#151515;border:1px solid var(--gold);border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center;margin-bottom:16px}
 .betbar input{flex:1;background:#0d0d0d;color:#fff;border:1px solid #444;border-radius:11px;padding:12px;font-size:16px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
-.tile img{width:100%;height:100px;object-fit:cover;display:block;background:#222}
-.tile .t{padding:10px}
-.tile small{color:var(--gold2);font-size:10px;letter-spacing:1px}
-.soon{opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.thumb{height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.thumb .icon{font-size:44px}
+.thumb .hot{position:absolute;top:8px;right:8px;background:#ff3b30;color:#fff;font-size:10px;font-weight:bold;padding:3px 8px;border-radius:20px}
+.thumb .rtp{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:var(--gold2);font-size:10px;padding:3px 8px;border-radius:20px}
+.info{padding:11px 12px}
+.info h3{font-size:15px}
+.info small{color:#888;font-size:11px}
+.meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#aaa}
+.meta b{color:#00e676}
+.playbtn{margin-top:10px;background:#222;border:1px solid #333;color:#fff;text-align:center;padding:9px;border-radius:10px;font-weight:bold;font-size:13px}
+.tile:hover .playbtn{background:var(--gold);color:#000}
+.c1{background:linear-gradient(135deg,#6a0dad,#d81b60)}
+.c2{background:linear-gradient(135deg,#c62828,#ff9800)}
+.c3{background:linear-gradient(135deg,#0d47a1,#00b0ff)}
+.c4{background:linear-gradient(135deg,#111,#3a2f08)}
+.c5{background:linear-gradient(135deg,#00695c,#00c853)}
+.c6{background:linear-gradient(135deg,#4a148c,#7b1fa2)}
+.c7{background:linear-gradient(135deg,#bf360c,#ff5722)}
+.c8{background:linear-gradient(135deg,#263238,#546e7a)}
+.c9{background:linear-gradient(135deg,#880e4f,#e91e63)}
+.c10{background:linear-gradient(135deg,#1b5e20,#76ff03)}
+.c11{background:linear-gradient(135deg,#212121,#424242)}
+.c12{background:linear-gradient(135deg,#ff8f00,#ffd54f);color:#000}
 .play{background:linear-gradient(160deg,#181818,#101010);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:20px;text-align:center}
 .play h2{font-size:20px;margin-bottom:6px}
 .display{font-size:42px;font-weight:bold;color:var(--gold2);margin:14px 0;min-height:54px}
 .msg{color:#aaa;font-size:13px;min-height:20px;margin-bottom:12px}
-.bigbtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:none;padding:14px 26px;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;margin:4px}
-.graybtn{background:#262626;color:#fff;border:1px solid #444;padding:13px 22px;border-radius:14px;font-weight:bold;cursor:pointer;margin:4px}
-.mines{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:320px;margin:auto}
-.mines button{height:78px;font-size:32px;background:#222;border:1px solid #3a3a3a;border-radius:15px;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.98);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px;z-index:30}
-.bottom a{text-align:center;font-size:10px;color:#888}
-.bottom a span{display:block;font-size:20px}
-.bottom a.active{color:var(--gold2)}
-#toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
-</style>
-</head>
-<body>
-<header>
-<div class="head"><div class="logo">NOVARA<span>GLOBAL</span></div>
-<div style="display:flex;gap:8px;align-items:center"><div class="balance">الرصيد: <b class="balVal">1000</b> 💰</div><a class="btn-gold" href="auth.html">إيداع</a></div></div>
-<nav><a href="index.html">الرئيسية</a><a href="sports.html">⚽ الرياضة</a><a class="active" href="games.html">🎮 الألعاب</a><a href="auth.html">💰 المحفظة</a><a href="auth.html">👤 حسابي</a></nav>
-</header>
-
-<div class="wrap">
-<div class="hero"><h1>مكتبة <b>الألعاب</b> 🎮</h1><p style="color:#999;font-size:13px;margin-top:6px">كل ألعاب 1xBet هنا، وبنفس رصيدك</p></div>
-
-<div class="betbar"><span>💵 مبلغ الرهان</span><input type="number" id="bet" value="100"><span>جنيه</span></div>
-
-<div class="grid">
-<a class="tile" href="#crash"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=600&auto=format&fit=crop"><div class="t"><h3>كراش 🚀</h3><small>CRASH • شغالة</small></div></a>
-<a class="tile" href="#crash"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600&auto=format&fit=crop"><div class="t"><h3>الطيارة ✈️</h3><small>AVIATOR • شغالة</small></div></a>
-<a class="tile" href="#mines"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600&auto=format&fit=crop"><div class="t"><h3>المناجم 💎</h3><small>MINES • شغالة</small></div></a>
-<a class="tile" href="#dice"><img src="https://loremflickr.com/600/400/dice"><div class="t"><h3>النرد 🎲</h3><small>DICE • شغالة</small></div></a>
-<a class="tile" href="#wheel"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600&auto=format&fit=crop"><div class="t"><h3>العجلة 🎡</h3><small>WHEEL • شغالة</small></div></a>
-<a class="tile" href="#coin"><img src="https://loremflickr.com/600/400/coin"><div class="t"><h3>العملة 🪙</h3><small>COIN • شغالة</small></div></a>
-<div class="tile soon" onclick="soon('سلوتس الدهب 🎰')"><img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=600&auto=format&fit=crop"><div class="t"><h3>سلوتس 🎰</h3><small>قريباً 🔜</small></div></div>
-<div class="tile soon" onclick="soon('الروليت 🎡')"><img src="https://loremflickr.com/600/400/roulette"><div class="t"><h3>روليت</h3><small>قريباً 🔜</small></div></div>
-<div class="tile soon" onclick="soon('بلاك جاك 🃏')"><img src="https://loremflickr.com/600/400/poker"><div class="t"><h3>بلاك جاك 🃏</h3><small>قريباً 🔜</small></div></div>
-<div class="tile soon" onclick="soon('بوكر ♠️')"><img src="https://loremflickr.com/600/400/cards"><div class="t"><h3>بوكر ♠️</h3><small>قريباً 🔜</small></div></div>
-</div>
-
-<div class="play" id="crash">
-<h2>كراش الصاروخ 🚀</h2><p style="color:#888;font-size:13px">اسحب فلوسك قبل ما الصاروخ يقع</p>
-<div class="display" id="crashDisp">1.00x</div>
-<div class="msg" id="crashMsg">دوس ابدأ وبعدين اسحب في الوقت الصح</div>
-<button class="bigbtn" onclick="startCrash()">ابدأ 🚀</button>
-<button class="graybtn" onclick="cashCrash()">اسحب الفلوس 💰</button>
-</div>
-
-<div class="play" id="mines">
-<h2>المناجم 💎</h2><p style="color:#888;font-size:13px">في 3 قنابل، اختار الدهب واكسب أكتر</p>
-<div class="display" id="mineDisp" style="font-size:24px">المكسب: 0</div>
-<div class="msg" id="mineMsg">دوس ابدأ وبعدين دوس على أي مربع</div>
-<div class="mines" id="mineGrid"></div>
-<button class="bigbtn" onclick="startMines()" style="margin-top:14px">ابدأ المناجم 💎</button>
-<button class="graybtn" onclick="cashMines()">اسحب الفلوس 💰</button>
-</div>
-
-<div class="play" id="dice">
-<h2>النرد 🎲</h2><p style="color:#888;font-size:13px">لو الرقم فوق 50 تكسب الضعف</p>
-<div class="display" id="diceDisp">🎲</div>
-<div class="msg" id="diceMsg">اختار فوق 50 أو تحت 50</div>
-<button class="bigbtn" onclick="rollDice(true)">فوق 50 ⬆️</button>
-<button class="graybtn" onclick="rollDice(false)">تحت 50 ⬇️</button>
-</div>
-
-<div class="play" id="wheel">
-<h2>عجلة الحظ 🎡</h2><p style="color:#888;font-size:13px">أحمر ×2 • أسود ×2 • دهبي ×5</p>
-<div class="display" id="wheelDisp">🎡</div>
-<div class="msg" id="wheelMsg">اختار لونك ودوس لف</div>
-<button class="bigbtn" onclick="spinWheel('red')">أحمر 🔴 ×2</button>
-<button class="graybtn" onclick="spinWheel('black')">أسود ⚫ ×2</button>
-<button class="bigbtn" onclick="spinWheel('gold')">دهبي 🟡 ×5</button>
-</div>
-
-<div class="play" id="coin">
-<h2>العملة 🪙</h2><p style="color:#888;font-size:13px">خمن الصورة، تكسب ×1.9</p>
-<div class="display" id="coinDisp">🪙</div>
-<div class="msg" id="coinMsg">ملك ولا كتابة؟</div>
-<button class="bigbtn" onclick="flipCoin('ملك')">ملك 👑</button>
-<button class="graybtn" onclick="flipCoin('كتابة')">كتابة ✍️</button>
-</div>
-
-</div>
-
-<div class="bottom">
-<a href="index.html"><span>🏠</span>الرئيسية</a>
-<a href="sports.html"><span>⚽</span>الرياضة</a>
-<a class="active" href="games.html"><span>🎮</span>الألعاب</a>
-<a href="auth.html"><span>💰</span>المحفظة</a>
-<a href="auth.html"><span>👤</span>حسابي</a>
-</div>
-<div id="toast"></div>
-
-<script>
-function getBal(){return parseInt(localStorage.getItem('novara_balance')||'1000')}
-function setBal(v){localStorage.setItem('novara_balance',v);document.querySelectorAll('.balVal').forEach(e=>e.textContent=v)}
-setBal(getBal());
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
-function soon(n){toast(n+' قريباً جداً 🔜')}
-function placeBet(){
-let b=parseInt(document.getElementById('bet').value||0);
-if(b<10){toast('أقل رهان 10 جنيه');return 0}
-if(b>getBal()){toast('رصيدك مش كفاية 💰');return 0}
-setBal(getBal()-b);return b;
-}
-// CRASH
-let cInt,cMult=1,cBet=0,cPoint=0,cOn=false;
-function startCrash(){
-if(cOn)return;
-cBet=placeBet();if(!cBet)return;
-cOn=true;cMult=1;cPoint=1.1+Math.random()*4;
-document.getElementById('crashMsg').textContent='الصاروخ طالع... اسحب قبل ما يقع!';
-cInt=setInterval(()=>{
-cMult*=1.045;
-document.getElementById('crashDisp').textContent=cMult.toFixed(2)+'x 🚀';
-if(cMult>=cPoint){
-clearInterval(cInt);cOn=false;
-document.getElementById('crashDisp').textContent=cPoint.toFixed(2)+'x 💥';
-document.getElementById('crashMsg').textContent='وقع! خسرت '+cBet+' جنيه';
-}
-},90);
-}
-function cashCrash(){
-if(!cOn)return;
-clearInterval(cInt);cOn=false;
-let win=Math.floor(cBet*cMult);
-setBal(getBal()+win);
-document.getElementById('crashMsg').textContent='كسبت '+win+' جنيه 🎉';
-toast('كسبت '+win+' جنيه 🎉');
-}
-// MINES
-let mBet=0,mMines=[],mPicks=0,mOn=false,mMult=1;
-function startMines(){
-if(mOn)return;
-mBet=placeBet();if(!mBet)return;
-mMines=[];while(mMines.length<3){let n=Math.floor(Math.random()*9);if(!mMines.includes(n))mMines.push(n)}
-mPicks=0;mOn=true;mMult=1;
-let g=document.getElementById('mineGrid');g.innerHTML='';
-for(let i=0;i<9;i++){
-let b=document.createElement('button');b.textContent='❓';
-b.onclick=function(){pickMine(i,b)};
-g.appendChild(b);
-}
-document.getElementById('mineDisp').textContent='المكسب: 0';
-document.getElementById('mineMsg').textContent='اختار مربع...';
-}
-function pickMine(i,btn){
-if(!mOn)return;
-if(mMines.includes(i)){
-btn.textContent='💣';mOn=false;
-document.querySelectorAll('#mineGrid button').forEach((b,idx)=>{if(mMines.includes(idx))b.textContent='💣'});
-document.getElementById('mineMsg').textContent='بوم! خسرت '+mBet+' جنيه';
-}else{
-btn.textContent='💎';btn.disabled=true;mPicks++;
-mMult=1+mPicks*0.6;
-document.getElementById('mineDisp').textContent='المكسب: '+Math.floor(mBet*mMult)+' جنيه ('+mMult.toFixed(1)+'x)';
-}
-}
-function cashMines(){
-if(!mOn||mPicks==0)return;
-let win=Math.floor(mBet*mMult);
-setBal(getBal()+win);mOn=false;
-document.getElementById('mineMsg').textContent='كسبت '+win+' جنيه 🎉';
-toast('كسبت '+win+' جنيه 🎉');
-}
-// DICE
-function rollDice(over){
-let b=placeBet();if(!b)return;
-let r=Math.floor(Math.random()*100);
-document.getElementById('diceDisp').textContent=r+' 🎲';
-let win=over? r>49 : r<50;
-if(win){setBal(getBal()+b*2);document.getElementById('diceMsg').textContent='كسبت '+(b*2)+' جنيه 🎉';toast('كسبت '+(b*2)+' جنيه 🎉')}
-else{document.getElementById('diceMsg').textContent='خسرت '+b+' جنيه'}
-}
-// WHEEL
-function spinWheel(choice){
-let b=placeBet();if(!b)return;
-let d=document.getElementById('wheelDisp');d.textContent='🎡💨';
-setTimeout(()=>{
-let pool=['red','red','black','black','red','black','gold'];
-let res=pool[Math.floor(Math.random()*pool.length)];
-let map={red:'🔴 أحمر',black:'⚫ أسود',gold:'🟡 دهبي'};
-d.textContent=map[res];
-let mult=res=='gold'?5:2;
-if(res==choice){setBal(getBal()+b*mult);document.getElementById('wheelMsg').textContent='كسبت '+(b*mult)+' جنيه 🎉';toast('كسبت '+(b*mult)+' جنيه 🎉')}
-else{document.getElementById('wheelMsg').textContent='خسرت '+b+' جنيه'}
-},900);
-}
-// COIN
-function flipCoin(choice){
-let b=placeBet();if(!b)return;
-let res=Math.random()<0.5?'ملك':'كتابة';
-document.getElementById('coinDisp').textContent=res=='ملك'?'👑':'✍️';
-if(res==choice){let win=Math.floor(b*1.9);setBal(getBal()+win);document.getElementById('coinMsg').textContent='كسبت '+win+' جنيه 🎉';toast('كسبت '+win+' جنيه 🎉')}
-else{document.getElementById('coinMsg').textContent='خسرت '+b+' جنيه، طلعت '+res}
-}
-</script>
-</body>
-</html>
+.bigbtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:none;padding:
