@@ -6,26 +6,30 @@
 <title>NOVARA | الألعاب</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0a0a0a;color:#fff}
-header{background:#141414;border-bottom:1px solid #222;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+body{background:#f1f1f1;color:#111}
+header{background:#111;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-style:italic;font-size:20px}.logo span{color:#e4051d}
-.bal{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:7px 12px;font-size:13px}
-.wrap{max-width:900px;margin:auto;padding:14px}
-.card{display:block;text-decoration:none;color:#fff;background:#141414;border:1px solid #262626;border-radius:16px;overflow:hidden;max-width:420px}
-.cover{height:220px;background:radial-gradient(circle at 30% 80%,#3a0a12,#0b1220 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.cover .plane{font-size:85px;transform:rotate(25deg);filter:drop-shadow(0 10px 15px rgba(228,5,29,.5))}
-.cover .name{color:#ff2a3c;font-size:34px;font-weight:900;font-style:italic;text-shadow:0 3px 10px #000}
-.info{padding:14px}.info h3{font-size:17px;margin-bottom:6px}.info p{color:#888;font-size:12px;margin-bottom:12px}
-.btn{display:block;text-align:center;background:#e4051d;color:#fff;font-weight:bold;padding:13px;border-radius:10px}
+.bal{background:#222;border-radius:8px;padding:7px 12px;font-size:13px}
+.wrap{max-width:700px;margin:auto;padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{text-decoration:none;color:#111;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cover{height:115px;background:radial-gradient(circle at 20% 20%,#7b1fa2,#1a0533 60%,#4a0000);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cover .txt{color:#ffcc00;font-size:26px;font-weight:900;letter-spacing:1px;text-shadow:0 3px 0 #b45309,0 5px 12px #000}
+.cover .plane{font-size:34px;transform:rotate(20deg);margin-top:2px}
+.name{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:bold;font-size:15px}
+.star{color:#2196f3;font-size:20px}
 </style>
 </head>
 <body>
 <header><div class="logo">NOVA<span>RA</span></div><div class="bal">💰 <b id="bal">1000</b> ج</div></header>
-<div class="wrap"><h2 style="margin:10px 0 14px">🎮 ألعابنا</h2>
+<div class="wrap">
+<div class="grid">
 <a class="card" href="plane.html">
-<div class="cover"><div class="plane">✈️</div><div class="name">Aviator</div></div>
-<div class="info"><h3>✈️ Aviator</h3><p>الطيارة الحمرا - اسحب فلوسك قبل ما تطير</p><span class="btn">العب دلوقتي ▶</span></div>
-</a></div>
+<div class="cover"><div class="txt">AVIATOR</div><div class="plane">✈️</div></div>
+<div class="name"><span class="star">☆</span><span>Aviator</span></div>
+</a>
+</div>
+</div>
 <script>
 let b=parseInt(localStorage.getItem('novara_balance')||'1000');if(!b||b<10)b=1000;localStorage.setItem('novara_balance',b);document.getElementById('bal').textContent=b;
 </script>
