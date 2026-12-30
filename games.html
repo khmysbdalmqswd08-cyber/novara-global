@@ -3,36 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVARA | الألعاب</title>
+<title>NOVARA Games</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f1f1f1;color:#111}
-header{background:#111;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-style:italic;font-size:20px}.logo span{color:#e4051d}
+body{background:#f2f2f2;color:#111;padding-bottom:20px}
+header{background:#111;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.logo{font-weight:900;font-style:italic;font-size:20px}
+.logo span{color:#e4051d}
 .bal{background:#222;border-radius:8px;padding:7px 12px;font-size:13px}
-.wrap{max-width:700px;margin:auto;padding:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{text-decoration:none;color:#111;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.cover{height:115px;background:radial-gradient(circle at 20% 20%,#7b1fa2,#1a0533 60%,#4a0000);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.txt{color:#ffcc00;font-size:26px;font-weight:900;text-shadow:0 3px 0 #b45309,0 5px 12px #000;z-index:2}
-.rplane{color:#ff1a1a;font-size:60px;transform:rotate(38deg);text-shadow:0 0 18px #ff6600,0 5px 10px #000;line-height:1;z-index:2}
-.trail{position:absolute;width:180px;height:8px;border-radius:20px;background:linear-gradient(90deg,transparent,#ff8800,#ffcc00);z-index:1}
-.t1{top:62px;right:10px;transform:rotate(-8deg)}
-.t2{bottom:24px;left:8px;transform:rotate(-6deg);width:140px}
-.name{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:bold;font-size:15px}
-.star{color:#2196f3;font-size:20px}
+.tabs{display:flex;gap:8px;padding:10px 12px 2px}
+.tab{flex:1;text-align:center;background:#fff;border-radius:20px;padding:8px;font-size:13px;font-weight:bold;color:#333;text-decoration:none}
+.tab.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.img{height:105px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center}
+.img b{font-size:17px;font-style:italic;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.img i{font-size:38px;font-style:normal;margin-bottom:4px}
+.c1{background:linear-gradient(135deg,#7b1fa2,#2a0a4a)}
+.c2{background:linear-gradient(135deg,#d32f2f,#7b1113)}
+.c3{background:linear-gradient(135deg,#1565c0,#0a2a5e)}
+.c4{background:linear-gradient(135deg,#2e7d32,#0d3b1e)}
+.c5{background:linear-gradient(135deg,#ef6c00,#6d2c00)}
+.c6{background:linear-gradient(135deg,#263238,#000)}
+.info{display:flex;justify-content:space-between;align-items:center;padding:9px 10px}
+.info b{font-size:13px}
+.star{color:#2196f3;font-size:18px}
+.soon{font-size:10px;background:#f5d76e;border-radius:10px;padding:3px 7px;font-weight:bold}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-weight:bold;padding:11px 20px;border-radius:24px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<header><div class="logo">NOVA<span>RA</span></div><div class="bal">💰 <b id="bal">1000</b> ج</div></header>
-<div class="wrap"><div class="grid">
-<a class="card" href="plane.html">
-<div class="cover"><div class="txt">AVIATOR</div><div class="trail t1"></div><div class="trail t2"></div><div class="rplane">✈</div></div>
-<div class="name"><span class="star">☆</span><span>Aviator</span></div>
-</a>
-</div></div>
+<header><div class="bal">💰 <b class="balVal">1000</b> ج</div><div class="logo">NOVA<span>RA</span></div></header>
+<div class="tabs"><a class="tab on" href="#">الأفضل</a><a class="tab" href="#" onclick="toast('قريباً')">ليك</a><a class="tab" href="#" onclick="toast('قريباً')">الكل</a></div>
+<div class="grid">
+<a class="card" href="apple.html"><div class="img c2"><i>🍎</i><b>Apple Of Fortune</b></div><div class="info"><b>Apple Of Fortune</b><span class="star">☆</span></div></a>
+<a class="card" href="plane.html"><div class="img c1"><i>✈️</i><b>AVIATOR</b></div><div class="info"><b>Aviator</b><span class="star">☆</span></div></a>
+<a class="card" href="#" onclick="toast('Crystal قريباً');return false"><div class="img c3"><i>💎</i><b>Crystal</b></div><div class="info"><b>Crystal</b><span class="soon">قريباً</span></div></a>
+<a class="card" href="#" onclick="toast('Gems Odyssey قريباً');return false"><div class="img c4"><i>💚</i><b>Gems Odyssey</b></div><div class="info"><b>Gems Odyssey</b><span class="soon">قريباً</span></div></a>
+<a class="card" href="#" onclick="toast('Crash قريباً');return false"><div class="img c5"><i>🚀</i><b>CRASH</b></div><div class="info"><b>Crash</b><span class="soon">قريباً</span></div></a>
+<a class="card" href="#" onclick="toast('Mines قريباً');return false"><div class="img c6"><i>💣</i><b>Mines</b></div><div class="info"><b>Mines</b><span class="soon">قريباً</span></div></a>
+</div>
+<div id="toast"></div>
 <script>
-let b=parseInt(localStorage.getItem('novara_balance')||'1000');if(!b||b<10)b=1000;localStorage.setItem('novara_balance',b);document.getElementById('bal').textContent=b;
+function getBal(){return parseInt(localStorage.getItem('novara_balance')||'1000')}
+document.querySelectorAll('.balVal').forEach(e=>e.textContent=getBal());
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
 </script>
 </body>
 </html>
