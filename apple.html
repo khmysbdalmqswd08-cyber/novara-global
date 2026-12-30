@@ -6,49 +6,40 @@
 <title>Apple Of Fortune | NOVARA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:linear-gradient(180deg,#06281a,#0f5132 55%,#14532d);color:#fff;padding-bottom:14px;min-height:100vh}
-header{background:rgba(0,0,0,.35);padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:16px}
-.bal{background:rgba(0,0,0,.5);border-radius:8px;padding:5px 9px;font-size:12px}
-.wrap{max-width:420px;margin:auto;padding:8px}
-#msg{text-align:center;color:#ffe082;font-size:13px;font-weight:bold;margin:6px 0;min-height:18px}
-.board{padding:6px 2px}
-.row{display:flex;gap:8px;align-items:center;margin-bottom:7px;direction:ltr}
-.mult{width:38px;height:18px;text-align:center;font-size:9px;font-weight:bold;color:#bbf7d0;background:#14532d;border-radius:10px;line-height:18px;flex-shrink:0}
-.mult.on{background:#4ade80;color:#000}
-.mult.done{background:#16a34a;color:#fff}
-.cell{flex:1;aspect-ratio:1;border-radius:50%;border:2px solid #4a2f18;background:radial-gradient(circle at 32% 30%,#d2a679,#7a5230 70%);font-size:20px;cursor:pointer;max-width:56px;margin:auto}
-.cell.active{background:radial-gradient(circle at 32% 30%,#ffb09a,#d32f2f 75%);animation:pulse 1s infinite}
-.cell.good{background:radial-gradient(circle at 32% 30%,#86efac,#15803d 75%)}
-.cell.bad{background:radial-gradient(circle at 32% 30%,#555,#111 75%)}
-.cell:disabled{cursor:default}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
-.ctrl{background:rgba(8,25,55,.92);border-radius:10px;padding:8px;margin-top:8px}
-.mini{display:flex;gap:6px;margin-bottom:7px}
-.mini button{flex:1;background:#5b9bd5;color:#fff;border:none;border-radius:6px;padding:7px 2px;font-size:12px;font-weight:bold}
-.betrow{display:flex;gap:6px;align-items:center;background:#0b2a4a;border-radius:8px;padding:6px}
-.betrow label{background:#5b9bd5;border-radius:6px;padding:8px 10px;font-size:12px;font-weight:bold}
-.betrow input{flex:1;background:transparent;border:none;color:#fff;text-align:center;font-weight:bold;font-size:16px;outline:none}
-.betrow span{font-size:10px;color:#9db4ff}
-.big{width:100%;margin-top:7px;background:#28a745;color:#fff;border:none;border-radius:8px;padding:13px;font-weight:bold;font-size:15px;cursor:pointer}
+body{background:radial-gradient(circle at 80% 20%,#1b7a43,transparent 60%),linear-gradient(180deg,#07301d,#0d5c33);color:#fff;min-height:100vh;padding-bottom:10px}
+header{background:rgba(0,0,0,.25);padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.bal{background:rgba(0,0,0,.45);border-radius:8px;padding:5px 9px;font-size:12px}
+.wrap{max-width:380px;margin:auto;padding:6px}
+#msg{text-align:center;color:#ffe082;font-size:12px;font-weight:bold;margin:4px 0;min-height:16px}
+.row{display:flex;gap:7px;align-items:center;margin-bottom:5px;direction:ltr}
+.mult{width:42px;height:14px;border-radius:8px;background:#052e1b;opacity:.65;flex-shrink:0}
+.mult.on{background:#8aff3c;opacity:1}
+.mult.done{background:#2e7d32;opacity:1}
+.cell{flex:1;aspect-ratio:1;max-width:54px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:radial-gradient(circle at 35% 30%,#b07a4a,#6d4525 75%);font-size:18px;margin:auto}
+.cell.future{opacity:.45;filter:brightness(.55)}
+.cell.active{background:radial-gradient(circle at 35% 30%,#ff8a65,#a63d1f 75%)}
+.cell.done{background:radial-gradient(circle at 35% 30%,#ffcc80,#ef6c00 75%)}
+.cell.bad{background:radial-gradient(circle at 35% 30%,#777,#111 75%)}
+.mini{display:flex;gap:6px;margin:6px 0}
+.mini button{flex:1;background:#5b9bd5;color:#fff;border:none;border-radius:6px;padding:8px 2px;font-size:12px;font-weight:bold}
+.betrow{display:flex;gap:8px;align-items:center;background:rgba(8,25,55,.75);border-radius:8px;padding:7px}
+.betrow label{background:#5b9bd5;border-radius:6px;padding:9px 14px;font-size:12px;font-weight:bold}
+.betrow input{flex:1;background:transparent;border:none;color:#fff;text-align:center;font-weight:bold;font-size:17px;outline:none}
+.foot{display:flex;justify-content:space-between;font-size:11px;color:#cfe8ff;margin-top:7px;padding:0 4px}
+.big{width:100%;margin-top:7px;background:#5b9bd5;color:#fff;border:none;border-radius:8px;padding:12px;font-weight:bold;font-size:15px}
 .big.cash{background:#f26522}
-.stats{display:flex;margin-top:9px;border-radius:8px;overflow:hidden;text-align:center;font-size:11px}
-.stats div{flex:1;padding:8px 3px;background:linear-gradient(90deg,#a4161a,#f26522)}
-.stats b{display:block;font-size:13px;margin-top:3px}
 #toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:10px 18px;border-radius:24px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<header><a href="games.html" style="color:#fff;text-decoration:none;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:7px;font-size:12px">➜ رجوع</a><div class="logo">🍎 Apple Of Fortune</div><div class="bal">💰 <b class="balVal">1000</b></div></header>
+<header><a href="games.html" style="color:#fff;text-decoration:none;font-size:12px">➜ رجوع</a><div style="font-weight:900;font-size:13px">🍎 FORTUNE</div><div class="bal">💰 <b class="balVal">1000</b></div></header>
 <div class="wrap">
 <div id="msg">حط رهانك ودوس وضع الرهان</div>
-<div class="board" id="board"></div>
-<div class="ctrl">
-<div class="mini"><button onclick="setB(10)">أقل</button><button onclick="half()">X/2</button><button onclick="dbl()">X2</button><button onclick="setB(1000)">أعلى</button></div>
-<div class="betrow"><label>الرهان</label><input id="bet" type="number" value="100"><span>EGP</span></div>
+<div id="board"></div>
+<div class="mini"><button onclick="setB(1000)">أعلى</button><button onclick="dbl()">X2</button><button onclick="half()">X/2</button><button onclick="setB(10)">أقل</button></div>
+<div class="betrow"><label>الرهان</label><input id="bet" type="number" value="100"></div>
 <button class="big" id="mainBtn" onclick="mainAct()">وضع الرهان</button>
-</div>
-<div class="stats"><div>جولاتك<b id="cnt">0</b></div><div>مجموع رهاناتك<b id="totBet">0 EGP</b></div><div>مجموع ربحك<b id="totWin">0 EGP</b></div></div>
+<div class="foot"><span>⚙️ إعدادات</span><span>⚡ دفعة واحدة</span></div>
 </div>
 <div id="toast"></div>
 <script>
@@ -61,21 +52,19 @@ function half(){let i=document.getElementById('bet');i.value=Math.max(10,Math.fl
 function dbl(){let i=document.getElementById('bet');i.value=(parseInt(i.value||0))*2}
 let mults=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68];
 let badCounts=[1,1,1,1,2,2,2,3,3,4];
-let playing=false,level=0,betAmt=0,bads=[],cnt=0,totBet=0,totWin=0,pickedCol=-1;
-function upd(){document.getElementById('cnt').textContent=cnt;document.getElementById('totBet').textContent=totBet+' EGP';document.getElementById('totWin').textContent=totWin+' EGP'}
+let playing=false,level=0,betAmt=0,bads=[];
 function makeBads(){bads=[];for(let r=0;r<10;r++){let a=[0,1,2,3,4].sort(()=>Math.random()-.5);bads.push(a.slice(0,badCounts[r]))}}
 function drawBoard(reveal){
 let b=document.getElementById('board');b.innerHTML='';
 for(let r=9;r>=0;r--){
 let row=document.createElement('div');row.className='row';
-let m=document.createElement('div');m.className='mult'+(playing&&r==level?' on':(r<level?' done':''));m.textContent=mults[r].toFixed(2)+'x';row.appendChild(m);
+let m=document.createElement('div');m.className='mult'+(playing&&r==level?' on':(r<level?' done':''));row.appendChild(m);
 for(let c=0;c<5;c++){
-let btn=document.createElement('button');btn.className='cell';
-let isBad=bads[r]&&bads[r].includes(c);
-if(reveal){btn.textContent=isBad?'☠️':'🍎';btn.className='cell '+(isBad?'bad':'good')}
-else if(playing&&r==level){btn.textContent='🍎';btn.className='cell active';btn.onclick=()=>pick(r,c)}
-else if(r<level){btn.textContent='🍎';btn.className='cell good'}
-else{btn.textContent='';btn.disabled=true}
+let btn=document.createElement('button');let isBad=bads[r]&&bads[r].includes(c);
+if(reveal){btn.className='cell '+(isBad?'bad':'done');btn.textContent=isBad?'☠️':'🍎'}
+else if(playing&&r==level){btn.className='cell active';btn.textContent='🍎';btn.onclick=()=>pick(r,c)}
+else if(r<level){btn.className='cell done';btn.textContent='🍎'}
+else{btn.className='cell future';btn.disabled=true}
 row.appendChild(btn);
 }
 b.appendChild(row);
@@ -83,17 +72,16 @@ b.appendChild(row);
 }
 function pick(r,c){
 if(!playing||r!=level)return;
-pickedCol=c;
-if(bads[r].includes(c)){playing=false;drawBoard(true);document.getElementById('msg').textContent='تفاحة بايظة ☠️ خسرت '+betAmt+' ج';toast('خسرت '+betAmt+' ج');resetBtn();return}
+if(bads[r].includes(c)){playing=false;drawBoard(true);document.getElementById('msg').textContent='خسرت '+betAmt+' ج ☠️';toast('خسرت '+betAmt+' ج');resetBtn();return}
 level++;let win=Math.floor(betAmt*mults[level-1]);
-document.getElementById('msg').textContent='صح! x'+mults[level-1].toFixed(2)+' = '+win+' ج';
+document.getElementById('msg').textContent='x'+mults[level-1].toFixed(2)+' = '+win+' ج';
 let btn=document.getElementById('mainBtn');btn.className='big cash';btn.textContent='خذ الأرباح • '+win+' EGP';
 drawBoard(false);
 if(level>=10)cashOut();
 }
 function cashOut(){
 if(!playing||level==0)return;
-let win=Math.floor(betAmt*mults[level-1]);setBal(getBal()+win);totWin+=win;upd();
+let win=Math.floor(betAmt*mults[level-1]);setBal(getBal()+win);
 playing=false;drawBoard(true);document.getElementById('msg').textContent='كسبت '+win+' ج 🎉';toast('كسبت '+win+' ج 🎉');resetBtn();
 }
 function resetBtn(){let b=document.getElementById('mainBtn');b.className='big';b.textContent='وضع الرهان'}
@@ -102,8 +90,8 @@ if(playing){cashOut();return}
 let amt=parseInt(document.getElementById('bet').value||0);
 if(amt<10){toast('أقل رهان 10');return}
 if(amt>getBal()){toast('رصيدك مش كفاية');return}
-setBal(getBal()-amt);betAmt=amt;cnt++;totBet+=amt;upd();
-makeBads();level=0;pickedCol=-1;playing=true;drawBoard(false);
+setBal(getBal()-amt);betAmt=amt;
+makeBads();level=0;playing=true;drawBoard(false);
 document.getElementById('msg').textContent='اختار تفاحة حمرا 🍎';
 let b=document.getElementById('mainBtn');b.className='big';b.textContent='في الانتظار...';
 }
