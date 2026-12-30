@@ -7,14 +7,12 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0a0a0a;color:#fff;padding-bottom:20px}
-a{color:inherit;text-decoration:none}
-header{background:#141414;border-bottom:1px solid #222;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header{background:#141414;border-bottom:1px solid #222;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
 .logo{color:#e4051d;font-weight:900;font-style:italic;font-size:22px}
 .bal{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:7px 12px;font-size:13px}
-.bal b{color:#fff}
-.dep{background:#28a745;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:13px}
+.dep{background:#28a745;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:13px;text-decoration:none}
 .wrap{max-width:980px;margin:auto;padding:10px}
-.toprow{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 10px;font-size:12px;color:#aaa}
+.toprow{display:flex;justify-content:space-between;font-size:12px;color:#aaa;margin:6px 2px 10px}
 .hist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .chip{font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;background:#2a2a3a;color:#9db4ff}
 .chip.win{background:#1e2f4a;color:#7fb3ff}.chip.lose{background:#2a1e2e;color:#c77dff}.chip.big{background:#1a3320;color:#69f0ae}
@@ -34,8 +32,122 @@ header{background:#141414;border-bottom:1px solid #222;padding:10px 14px;display
 .side h3{font-size:13px;display:flex;justify-content:space-between;margin-bottom:10px}
 .side h3 span{color:#888;font-weight:normal}
 .betline{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #222;font-size:12px}
-.betline .u{color:#ccc}
-.betline .amt{color:#888}
 .betline .mult{background:#1e3a5f;color:#7fb3ff;padding:3px 8px;border-radius:6px;font-weight:bold}
 .betline .win{color:#28a745;font-weight:bold}
-.betline.me{background:#1
+.betline.me{background:#1a2f1a;border-radius:8px}
+.total{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;color:#aaa}
+#toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
+@media(max-width:760px){.main{flex-direction:column}.side{width:100%}#cv{height:250px}}
+</style>
+</head>
+<body>
+<header>
+<a href="games.html" style="background:#222;color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:bold">➜ رجوع</a>
+<div class="logo">Aviator</div>
+<div style="display:flex;gap:8px;align-items:center"><div class="bal">💰 <b class="balVal">1000</b> ج</div><a class="dep" href="auth.html">إيداع</a></div>
+</header>
+<div class="wrap">
+<div class="toprow"><span>🎮 NOVARA Aviator</span><span>Provably Fair • Powered by NOVARA</span></div>
+<div class="hist" id="hist"></div>
+<div class="main">
+<div class="game">
+<div class="box"><canvas id="cv" width="900" height="340"></canvas></div>
+<div class="betpanel">
+<div class="betrow"><button onclick="chg(-10)">−</button><input id="bet" type="number" value="100"><button onclick="chg(10)">+</button></div>
+<div class="quick"><button onclick="setBet(20)">20</button><button onclick="setBet(50)">50</button><button onclick="setBet(100)">100</button><button onclick="setBet(500)">500</button><button onclick="setBet(1000)">1000</button></div>
+<button class="big" id="btn" onclick="action()">BET • 100 ج</button>
+<div id="msg" style="text-align:center;color:#888;font-size:12px;margin-top:10px">حط مبلغك ودوس BET، واسحب قبل ما الطيارة تطير</div>
+<div style="display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:12px;color:#aaa"><label><input type="checkbox" id="autoCash"> سحب تلقائي</label><label><input type="checkbox"> رهان تلقائي</label></div>
+</div>
+</div>
+<div class="side">
+<h3>ALL BETS <span id="betsCount">731</span></h3>
+<div id="bets"></div>
+<div class="total"><span>المجموع</span><b id="totalWin">0 ج</b></div>
+<div class="total"><span>الكاش أوت</span><b id="cashCount">0/0</b></div>
+</div>
+</div>
+</div>
+<div id="toast"></div><script>
+function getBal(){return parseInt(localStorage.getItem('novara_balance')||'1000')}
+function setBal(v){localStorage.setItem('novara_balance',v);document.querySelectorAll('.balVal').forEach(e=>e.textContent=v)}
+setBal(getBal());
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function chg(v){let i=document.getElementById('bet');i.value=Math.max(10,(parseInt(i.value)||100)+v);updBtn()}
+function setBet(v){document.getElementById('bet').value=v;updBtn()}
+function updBtn(){if(!flying)document.getElementById('btn').textContent='BET • '+(document.getElementById('bet').value||0)+' ج'}
+document.getElementById('bet').addEventListener('input',updBtn);
+let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let flying=false,cashed=false,betAmt=0,crashAt=2,start=0,points=[];
+const names=['a***1','m***4','s***2','k***9','o***3','h***7','r***5','d***8','f***6','y***0'];
+function addHist(v){let h=document.getElementById('hist');let d=document.createElement('span');d.className='chip '+(v>=10?'big':v>=2?'win':'lose');d.textContent=v.toFixed(2)+'x';h.prepend(d);while(h.children.length>14)h.lastChild.remove()}
+[2.61,1.24,2.14,1.08,3.45,5.20,1.62,1.21,10.4,1.45].reverse().forEach(v=>addHist(v));
+function makeBets(m,me){
+let box=document.getElementById('bets');box.innerHTML='';let total=0,c=0;let list=[];
+for(let i=0;i<9;i++){let amt=[20,50,100,100,200,500][Math.floor(Math.random()*6)];let cm=+(1.1+Math.random()*Math.max(0.4,m-0.8)).toFixed(2);list.push({n:names[Math.floor(Math.random()*names.length)],amt:amt,cm:cm,win:Math.floor(amt*cm),me:false});total+=Math.floor(amt*cm);c++}
+if(me){list.unshift({n:'انت',amt:betAmt,cm:m,win:Math.floor(betAmt*m),me:true});total+=Math.floor(betAmt*m);c++}
+list.forEach(b=>{box.innerHTML+='<div class="betline '+(b.me?'me':'')+'"><span>'+b.n+'</span><span style="color:#888">'+b.amt+' ج</span><span class="mult">'+b.cm+'x</span><span class="win">'+b.win+' ج</span></div>'});
+document.getElementById('totalWin').textContent=total.toLocaleString()+' ج';
+document.getElementById('cashCount').textContent=c+'/'+list.length;
+document.getElementById('betsCount').textContent=700+Math.floor(Math.random()*120);
+}
+makeBets(1.5,false);
+function drawPlane(x,y,ang,t){
+ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+ctx.fillStyle='#b71c1c';ctx.beginPath();ctx.moveTo(-38,-2);ctx.lineTo(-52,-22);ctx.lineTo(-40,-24);ctx.lineTo(-26,-6);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(-38,4);ctx.lineTo(-52,12);ctx.lineTo(-42,14);ctx.lineTo(-28,6);ctx.closePath();ctx.fill();
+let g=ctx.createLinearGradient(-45,-12,45,12);g.addColorStop(0,'#c62828');g.addColorStop(1,'#e53935');ctx.fillStyle=g;
+ctx.beginPath();ctx.moveTo(-45,-4);ctx.quadraticCurveTo(-40,-13,0,-14);ctx.quadraticCurveTo(35,-14,46,-4);ctx.quadraticCurveTo(48,2,42,6);ctx.quadraticCurveTo(10,13,-30,10);ctx.quadraticCurveTo(-44,8,-45,-4);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-42,4);ctx.quadraticCurveTo(0,10,44,2);ctx.quadraticCurveTo(0,13,-42,8);ctx.closePath();ctx.fill();
+ctx.fillStyle='#0d2b45';ctx.beginPath();ctx.ellipse(28,-10,14,7,-0.15,0,7);ctx.fill();
+ctx.fillStyle='#8ec9ff';ctx.beginPath();ctx.ellipse(31,-11,6,3,-0.15,0,7);ctx.fill();
+ctx.fillStyle='#102a43';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(12-i*11,-6,2.4,0,7);ctx.fill()}
+ctx.fillStyle='#8e0000';ctx.beginPath();ctx.moveTo(-4,8);ctx.lineTo(-16,26);ctx.lineTo(-6,27);ctx.lineTo(8,10);ctx.closePath();ctx.fill();
+ctx.fillStyle='#111';ctx.beginPath();ctx.arc(4,20,5,0,7);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,0.22)';ctx.beginPath();ctx.arc(48,0,18,0,7);ctx.fill();
+ctx.save();ctx.translate(48,0);ctx.rotate(t*28);ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(0,-13,3,13,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,13,3,13,0,0,7);ctx.fill();ctx.restore();
+ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(46,0,4,0,7);ctx.fill();
+ctx.restore();
+}
+function draw(m,pts,crashed,t){
+ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+let rg=ctx.createRadialGradient(180,260,20,180,260,520);rg.addColorStop(0,'rgba(228,5,29,0.14)');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,cv.width,cv.height);
+ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=1;
+for(let x=0;x<=cv.width;x+=90){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke()}
+for(let y=0;y<=cv.height;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke()}
+if(pts.length>1){
+ctx.beginPath();ctx.strokeStyle=crashed?'#e4051d':'#ff2a3c';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#e4051d';ctx.shadowBlur=10;
+ctx.moveTo(pts[0].x,pts[0].y);for(let p of pts)ctx.lineTo(p.x,p.y);ctx.stroke();ctx.shadowBlur=0;
+let last=pts[pts.length-1],prev=pts[Math.max(0,pts.length-2)];drawPlane(last.x,last.y,Math.atan2(last.y-prev.y,last.x-prev.x),t);
+}else drawPlane(90,cv.height-60,-0.35,0);
+ctx.font='900 56px Arial';ctx.textAlign='center';ctx.fillStyle=crashed?'#e4051d':'#fff';ctx.fillText(m.toFixed(2)+'x',cv.width/2,66);
+if(crashed){ctx.font='bold 20px Arial';ctx.fillStyle='#ff8a80';ctx.fillText('FLY AWAY!',cv.width/2,98)}
+}
+draw(1,[],false,0);
+function action(){if(!flying)startRound();else cashOut()}
+function startRound(){
+let b=parseInt(document.getElementById('bet').value||0);
+if(b<10){toast('أقل رهان 10 جنيه');return}
+if(b>getBal()){toast('رصيدك مش كفاية');return}
+betAmt=b;setBal(getBal()-b);flying=true;cashed=false;points=[];start=Date.now();
+crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;
+let btn=document.getElementById('btn');btn.className='big cash';
+document.getElementById('msg').textContent='الطيارة طايرة... اسحب في الوقت الصح';
+function loop(){
+let el=(Date.now()-start)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
+let prog=Math.min(el/8,1);points.push({x:90+prog*(cv.width-200),y:cv.height-60-prog*(cv.height-150)-Math.sin(el*1.4)*5});
+draw(m,points,false,el);btn.textContent='CASH OUT • '+Math.floor(betAmt*m)+' ج ('+m.toFixed(2)+'x)';
+if(document.getElementById('autoCash').checked&&m>=2)cashOut();
+if(m>=crashAt){flying=false;draw(crashAt,points,true,el);btn.className='big';btn.textContent='BET • '+betAmt+' ج';document.getElementById('msg').textContent=cashed?'كسبت خلاص':'وقعت! خسرت '+betAmt+' ج';addHist(crashAt);makeBets(crashAt,cashed);return}
+requestAnimationFrame(loop);
+}loop();
+}
+function cashOut(){
+if(!flying||cashed)return;cashed=true;let el=(Date.now()-start)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
+let win=Math.floor(betAmt*m);setBal(getBal()+win);
+document.getElementById('msg').textContent='كسبت '+win+' ج عند '+m.toFixed(2)+'x 🎉';toast('كسبت '+win+' جنيه 🎉');
+document.getElementById('btn').textContent='كسبت '+win+' ج ✅';makeBets(m,true);
+}
+</script>
+</body>
+</html>
