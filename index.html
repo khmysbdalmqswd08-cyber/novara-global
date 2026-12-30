@@ -1,95 +1,111 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA</title><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Arial}
-body{background:#eef1f6;max-width:430px;margin:auto;color:#14213d;padding-bottom:82px}
-.top{background:#071f3d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;position:sticky;top:0;z-index:20}
-.logo{font-weight:900;font-style:italic;font-size:22px}.logo span{color:#f26522}
-.user{display:flex;align-items:center;gap:8px}
-.bal{background:#22b85c;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:bold}
-.loginbtn{background:#f26522;color:#fff;border:none;padding:8px 13px;border-radius:20px;font-weight:bold;font-size:12px}
-.avatar{width:33px;height:33px;border-radius:50%;background:#f26522;display:flex;align-items:center;justify-content:center;font-weight:900}
-.wallet{margin:14px 16px 0;background:linear-gradient(120deg,#0b4f9c,#071f3d);color:#fff;border-radius:20px;padding:16px}
-.wallet small{opacity:.8;font-size:11px}
-.wallet .amount{font-size:24px;font-weight:900;margin:4px 0 12px}
-.actions{display:flex;gap:8px}
-.actions button{flex:1;border:none;padding:10px;border-radius:12px;font-weight:bold;font-size:12px;cursor:pointer}
-.a1{background:#22b85c;color:#fff}.a2{background:#ffffff22;color:#fff;border:1px solid #ffffff44!important}
-.banners{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 2px}
-.banners::-webkit-scrollbar{display:none}
-.banner{min-width:82%;border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden}
-.b1{background:linear-gradient(120deg,#0b4f9c,#071f3d)}.b2{background:linear-gradient(120deg,#7b2ff7,#2b0a5e)}.b3{background:linear-gradient(120deg,#f26522,#8f2d00)}
-.banner .big{font-size:50px;position:absolute;left:8px;bottom:-4px}
-.banner b{font-size:18px;display:block}.banner small{opacity:.85;font-size:12px;display:block;margin:5px 0 11px}
-.banner button{background:#fff;color:#111;border:none;padding:8px 15px;border-radius:20px;font-weight:bold;font-size:12px}
-h2{font-size:16px;margin:22px 16px 10px;display:flex;justify-content:space-between;align-items:center}
-h2 a{font-size:11px;color:#1a73e8;text-decoration:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 16px}
-.sq{border-radius:20px;color:#fff;padding:16px 12px;cursor:pointer;position:relative;min-height:118px}
-.sq .ic{font-size:34px}.sq b{display:block;font-size:16px;margin-top:7px}.sq small{font-size:11px;opacity:.85}
-.sq span{position:absolute;bottom:11px;right:11px;background:#fff;color:#111;font-size:10px;font-weight:bold;padding:5px 9px;border-radius:14px}
-.c1{background:linear-gradient(135deg,#111,#444)}.c2{background:linear-gradient(135deg,#c81e1e,#ff5a5a)}
-.c3{background:linear-gradient(135deg,#0f766e,#14b8a6)}.c4{background:linear-gradient(135deg,#7b2ff7,#3a0ca3)}
-.ga1{background:linear-gradient(135deg,#ff5a5a,#c81e1e)}.ga2{background:linear-gradient(135deg,#f59e0b,#f26522)}
-.ga3{background:linear-gradient(135deg,#1a73e8,#0b3d91)}.ga4{background:linear-gradient(135deg,#22b85c,#067a37)}
-.match{background:#fff;margin:0 16px 10px;border-radius:16px;padding:13px;box-shadow:0 4px 14px #0000000d}
-.head{display:flex;justify-content:space-between;font-size:11px;color:#8a94a6;margin-bottom:8px}
-.teams{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
-.vs{background:#eef2f7;color:#0b4f9c;font-size:11px;padding:5px 9px;border-radius:12px}
-.odds{display:flex;gap:8px;margin-top:10px}
-.odd{flex:1;background:#f2f6fb;border-radius:11px;padding:8px;text-align:center;font-size:12px;font-weight:bold}
-.odd b{display:block;color:#0b4f9c;margin-top:2px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#071f3d;color:#fff;display:flex;padding:9px 0 7px;z-index:20}
-.nav a{flex:1;text-align:center;color:#a9b8cc;text-decoration:none;font-size:10px;font-weight:bold}
-.nav a.on{color:#fff}.nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}.nav a.on i{color:#f26522}
-.msg{display:none;margin:12px 16px 0;background:#fff3cd;border:1px solid #ffe08a;color:#7a5a00;border-radius:12px;padding:11px;text-align:center;font-weight:bold;font-size:12px}
+body{background:#fff;max-width:430px;margin:auto;color:#222;padding-bottom:78px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #f1f1f1}
+.logo{font-weight:900;font-style:italic;font-size:20px;color:#0b2a4a}.logo span{color:#f26522}
+.search{font-size:19px;color:#333}
+.btns{display:flex;gap:8px;padding:10px 14px;background:#fff}
+.btns button{flex:1;border:none;padding:11px;border-radius:9px;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
+.green{background:#28a745}.blue{background:#2a7de1}
+.balbar{flex:1;background:#eef6ff;border-radius:9px;padding:11px;text-align:center;font-weight:bold;font-size:13px;color:#0b4f9c}
+.tabs{display:flex;gap:4px;padding:4px 10px 0;border-bottom:2px solid #eef1f4;overflow-x:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:62px;text-align:center;font-size:12px;font-weight:bold;color:#555;padding:9px 2px;cursor:pointer;white-space:nowrap}
+.tab.on{color:#1a73e8;border-bottom:3px solid #1a73e8;margin-bottom:-2px}
+.tab i{display:block;font-style:normal;font-size:19px;margin-bottom:3px}
+.sports{display:flex;justify-content:space-between;padding:13px 16px 4px}
+.sport{text-align:center;font-size:10px;color:#555;width:52px}
+.sport .c{width:42px;height:42px;margin:0 auto 4px;background:#eaf2fd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.games{display:flex;gap:12px;overflow-x:auto;padding:14px 16px 6px}
+.games::-webkit-scrollbar{display:none}
+.g{text-align:center;min-width:96px;cursor:pointer}
+.g .cover{width:96px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;box-shadow:0 6px 16px #0003;position:relative;overflow:hidden}
+.g .cover small{position:absolute;bottom:7px;right:0;left:0;font-size:10px;font-weight:900;text-shadow:0 1px 4px #000}
+.g p{font-size:11px;margin-top:6px;line-height:1.3;color:#333}
+.covers1{background:linear-gradient(135deg,#3b1d5e,#ff7a18)}
+.covers2{background:linear-gradient(135deg,#8f2d00,#ffb03a)}
+.covers3{background:linear-gradient(135deg,#0b2a6b,#2a7de1)}
+.covers4{background:linear-gradient(135deg,#c81e1e,#ff5a5a)}
+.covers5{background:linear-gradient(135deg,#067a37,#22b85c)}
+.mini{display:flex;gap:14px;overflow-x:auto;padding:10px 16px 14px}
+.mini::-webkit-scrollbar{display:none}
+.m{text-align:center;min-width:58px;cursor:pointer}
+.m .c{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto}
+.m p{font-size:10px;margin-top:5px;line-height:1.3}
+h3{text-align:center;font-size:15px;font-weight:900;letter-spacing:.5px;margin:8px 0 12px;color:#0b2a4a}
+.evt{margin:0 16px 10px;border:1px solid #eef1f4;border-radius:12px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#fff}
+.evt .r{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:14px}
+.evt .ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.evt small{color:#999;font-size:11px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #eee;display:flex;align-items:flex-end;padding:7px 4px 9px;z-index:30}
+.nav a{flex:1;text-align:center;color:#777;text-decoration:none;font-size:10px;font-weight:bold}
+.nav a i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.nav a.on{color:#0b4f9c}
+.nav .center{width:56px;height:56px;background:#2a7de1;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-24px auto 2px;border:4px solid #fff;box-shadow:0 6px 16px #2a7de155}
+.msg{display:none;margin:10px 16px;background:#fff3cd;border:1px solid #ffe08a;color:#7a5a00;border-radius:11px;padding:11px;text-align:center;font-weight:bold;font-size:12px}
 </style></head><body>
 
-<div class="top"><div class="logo">NOVA<span>RA</span></div><div class="user" id="userBox"></div></div>
+<div class="top"><div class="search">🔍</div><div class="logo">NOVA<span>RA</span></div></div>
 
-<div class="wallet">
-<small>رصيدي</small>
-<div class="amount" id="balTxt">0.00 EGP</div>
-<div class="actions"><button class="a1" onclick="toast('الشحن هيتفتح الخطوة الجاية 💰')">+ اشحن</button><button class="a2" onclick="toast('السحب هيتفتح الخطوة الجاية 💸')">سحب</button><button class="a2" onclick="toast('دي حركاتي ليك 😉 رصيد التجربة 1000')">🎁 بونص</button></div>
+<div class="btns" id="btns">
+<button class="green" onclick="location.href='register.html'">التسجيل</button>
+<button class="blue" onclick="location.href='login.html'">تسجيل الدخول</button>
 </div>
 
-<div class="banners">
-<div class="banner b1"><span class="big">⚽</span><b>ماتشات النهاردة 🔥</b><small>الأهلي والزمالك الساعة 9</small><button onclick="document.getElementById('matches').scrollIntoView({behavior:'smooth'})">شوف الماتشات</button></div>
-<div class="banner b2"><span class="big">🎰</span><b>الكازينو فتح 🎰</b><small>سلوتس وروليت وبلاك جاك</small><button onclick="document.getElementById('casino').scrollIntoView({behavior:'smooth'})">روح الكازينو</button></div>
-<div class="banner b3"><span class="big">🍎</span><b>التفاحة رجعت 🍎</b><small>اجمع واكسب نقاط كل يوم</small><button onclick="toast('التفاحة خطوة 2، هنعملها بعد الرئيسية 🍎')">قريباً</button></div>
+<div class="tabs">
+<div class="tab on" onclick="tab(this)"><i>⭐</i>أحدث</div>
+<div class="tab" onclick="tab(this)"><i>⚽</i>الرياضة</div>
+<div class="tab" onclick="tab(this)"><i>🎮</i>Esports</div>
+<div class="tab" onclick="tab(this)"><i>🎰</i>الكازينو</div>
+<div class="tab" onclick="tab(this)"><i>🎲</i>الألعاب</div>
+</div>
+
+<div class="sports">
+<div class="sport"><div class="c">⚽</div>كرة القدم</div>
+<div class="sport"><div class="c">🏀</div>كرة السلة</div>
+<div class="sport"><div class="c">🎾</div>التنس</div>
+<div class="sport"><div class="c">🏐</div>الكرة الطائرة</div>
+<div class="sport"><div class="c">🏒</div>الهوكي</div>
+<div class="sport"><div class="c">🥊</div>الملاكمة</div>
 </div>
 
 <div class="msg" id="msg"></div>
 
-<h2 id="matches">⚽ الماتشات <a href="#" onclick="toast('المراهنة خطوة لوحدها بعد كده ⚽');return false">الكل ›</a></h2>
-<div class="match"><div class="head"><span>الدوري المصري</span><span>9:00 م</span></div><div class="teams"><span>الأهلي</span><span class="vs">VS</span><span>الزمالك</span></div><div class="odds"><div class="odd">1<b>2.10</b></div><div class="odd">X<b>3.00</b></div><div class="odd">2<b>3.40</b></div></div></div>
-<div class="match"><div class="head"><span>الدوري الإنجليزي</span><span>10:30 م</span></div><div class="teams"><span>ليفربول</span><span class="vs">VS</span><span>مان سيتي</span></div><div class="odds"><div class="odd">1<b>2.40</b></div><div class="odd">X<b>3.20</b></div><div class="odd">2<b>2.80</b></div></div></div>
-
-<h2 id="casino">🎰 الكازينو</h2>
-<div class="grid">
-<div class="sq c1" onclick="toast('السلوتس خطوة لوحدها 🎰')"><div class="ic">🎰</div><b>السلوتس</b><small>لف واكسب الكبير</small><span>قريباً</span></div>
-<div class="sq c2" onclick="toast('الروليت خطوة لوحدها 🎡')"><div class="ic">🎡</div><b>الروليت</b><small>اختار اللون والرقم</small><span>قريباً</span></div>
-<div class="sq c3" onclick="toast('بلاك جاك خطوة لوحدها 🃏')"><div class="ic">🃏</div><b>بلاك جاك</b><small>قرب من 21 واكسب</small><span>قريباً</span></div>
-<div class="sq c4" onclick="toast('البوكر خطوة لوحدها ♠️')"><div class="ic">♠️</div><b>البوكر</b><small>العب ضد اللاعبين</small><span>قريباً</span></div>
+<div class="games">
+<div class="g" onclick="toast('مغامرة الهالوين - خطوة 2 🎃')"><div class="cover covers1">🎃<small>MYSTERY</small></div><p>Halloween<br>Mystery Doors</p></div>
+<div class="g" onclick="toast('التفاحة 🍎 - خطوة 2')"><div class="cover covers4">🍎<small>NOVARA</small></div><p>التفاحة<br>Apple Game</p></div>
+<div class="g" onclick="toast('نقطة الفوز - خطوة 2')"><div class="cover covers2">🔥<small>WIN</small></div><p>ChickPoint<br>نقطة الفوز</p></div>
+<div class="g" onclick="toast('مكافأة مجانية - خطوة 2')"><div class="cover covers3">🎁<small>30 FREE</small></div><p>Crypto Freebet<br>مكافأة مجانية</p></div>
+<div class="g" onclick="toast('الطيارة ✈️ - خطوة 2')"><div class="cover covers5">✈️<small>FLY</small></div><p>الطيارة<br>Crash Fly</p></div>
 </div>
 
-<h2>🎮 الألعاب</h2>
-<div class="grid">
-<div class="sq ga1" onclick="toast('التفاحة خطوة لوحدها 🍎')"><div class="ic">🍎</div><b>التفاحة</b><small>اجمع واكسب نقاط</small><span>قريباً</span></div>
-<div class="sq ga2" onclick="toast('الطيارة خطوة لوحدها ✈️')"><div class="ic">✈️</div><b>الطيارة</b><small>طير واجمع الهدايا</small><span>قريباً</span></div>
-<div class="sq ga3" onclick="toast('السباق خطوة لوحدها 🏎️')"><div class="ic">🏎️</div><b>السباق</b><small>اسرع واحد يكسب</small><span>قريباً</span></div>
-<div class="sq ga4" onclick="toast('الكنز خطوة لوحدها 💎')"><div class="ic">💎</div><b>الكنز</b><small>دور على الكنز</small><span>قريباً</span></div>
+<div class="mini">
+<div class="m" onclick="toast('رويال كريستال 💎')"><div class="c" style="background:radial-gradient(circle,#ffb03a,#8f2d00)">💎</div><p>Royal<br>Crystals</p></div>
+<div class="m" onclick="toast('حارق 🔥')"><div class="c" style="background:radial-gradient(circle,#ff5a5a,#7a0a0a)">🔥</div><p>Burning<br>Hot</p></div>
+<div class="m" onclick="toast('كريستال ✨')"><div class="c" style="background:radial-gradient(circle,#7b2ff7,#2b0a5e)">✨</div><p>Crystal</p></div>
+<div class="m" onclick="toast('كراش 🚀')"><div class="c" style="background:radial-gradient(circle,#ff9a3d,#c81e1e)">🚀</div><p>Crash</p></div>
+<div class="m" onclick="toast('كل الألعاب 🎲')"><div class="c" style="background:#2a7de1">🎲</div><p>كل الألعاب</p></div>
 </div>
 
-<div class="nav"><a href="index.html" class="on"><i>🏠</i>الرئيسية</a><a href="#matches"><i>⚽</i>الماتشات</a><a href="#casino"><i>🎰</i>الكازينو</a><a href="login.html"><i>👤</i>حسابي</a></div>
+<h3>TOP-EVENTS</h3>
+<div class="evt" onclick="toast('دوري الأبطال ⚽ - المراهنة خطوة جاية')"><div class="r"><span class="ic" style="background:#6a0dad">🏆</span>UCL</div><small>شوف الماتشات ›</small></div>
+<div class="evt" onclick="toast('الدوري الأوروبي 🧡')"><div class="r"><span class="ic" style="background:#f26522">⚽</span>Europa League</div><small>شوف الماتشات ›</small></div>
+<div class="evt" onclick="toast('الدوري الإنجليزي 👑')"><div class="r"><span class="ic" style="background:#3d195b">👑</span>Premier League</div><small>شوف الماتشات ›</small></div>
+<div class="evt" onclick="toast('الدوري المصري 🇪🇬')"><div class="r"><span class="ic" style="background:#c81e1e">🇪🇬</span>الدوري المصري</div><small>شوف الماتشات ›</small></div>
+
+<div class="nav">
+<a href="index.html" class="on"><i>🏠</i>الرئيسية</a>
+<a href="#" onclick="toast('التاريخ قريباً 🕐');return false"><i>🕐</i>التاريخ</a>
+<a href="#" onclick="toast('القسيمة 🎫 - خطوة المراهنة الجاية');return false"><span class="center">🎫</span>القسيمة</a>
+<a href="#" onclick="toast('المفضلة ⭐');return false"><i>⭐</i>المفضلة</a>
+<a href="login.html"><i>👤</i>حسابي</a>
+</div>
 
 <script>
 let logged=localStorage.getItem('novara_logged')=='1';
 let name=localStorage.getItem('novara_name')||'';
-let phone=localStorage.getItem('novara_phone')||'';
-if(logged&&!localStorage.getItem('novara_balance'))localStorage.setItem('novara_balance','1000');
-let bal=parseFloat(localStorage.getItem('novara_balance')||'0');
-document.getElementById('balTxt').textContent=bal.toFixed(2)+' EGP';
-let box=document.getElementById('userBox');
-if(logged){let s=name?name.split(' ')[0]:phone;box.innerHTML='<span class="bal">💰 '+bal.toFixed(2)+'</span><span class="avatar">'+s.charAt(0).toUpperCase()+'</span>'}
-else{box.innerHTML='<button class="loginbtn" onclick="location.href=\'login.html\'">تسجيل الدخول</button>'}
-function toast(t){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';window.scrollTo(0,0);setTimeout(()=>m.style.display='none',2500)}
+let bal=localStorage.getItem('novara_balance')||'1000';
+if(logged){document.getElementById('btns').innerHTML='<div class="balbar">💰 '+bal+' EGP &nbsp;•&nbsp; اهلا يا '+(name.split(' ')[0]||'')+'</div>'}
+function tab(el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');toast('قسم '+el.innerText.trim()+' - هنظبطه خطوة خطوة')}
+function toast(t){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';window.scrollTo(0,180);setTimeout(()=>m.style.display='none',2200)}
 </script></body></html>
