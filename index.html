@@ -1,53 +1,63 @@
 <!DOCTYPE html><html lang="ar" dir="rtl" id="html"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA GLOBAL</title><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f2f4f7;max-width:430px;margin:auto;padding-bottom:90px;color:#111}
-.langbar{background:#0b2a5b;color:#fff;display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;position:relative}
+body{background:#081a36;max-width:430px;margin:auto;padding-bottom:90px;color:#fff}
+.langbar{background:#050f22;color:#fff;display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;position:relative}
 .drop{display:none;position:absolute;top:32px;left:10px;background:#fff;color:#111;border-radius:12px;box-shadow:0 10px 30px #0003;width:150px;z-index:20;overflow:hidden}
 .drop div{padding:11px 14px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
-.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;position:sticky;top:0;z-index:15;box-shadow:0 2px 10px #0001}
-.logo{font-size:20px;font-weight:900;font-style:italic;color:#0b2a5b}.logo span{color:#e8b44a}
-.bal{background:#fff3d6;color:#8a6500;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px}
+.top{background:#0d2447;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;position:sticky;top:0;z-index:15}
+.logo{font-size:20px;font-weight:900;font-style:italic;color:#fff}.logo span{color:#e8b44a}
+.bal{background:#3a2f00;color:#ffe27a;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px}
 .dep{background:#00c853;color:#fff;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:13px;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
-.hero{margin:14px;background:linear-gradient(135deg,#0b2a5b,#1e88e5);color:#fff;border-radius:20px;padding:20px 16px;text-align:center}
+.hero{margin:14px;background:linear-gradient(135deg,#e8b44a,#ff8f00);color:#111;border-radius:20px;padding:20px 16px;text-align:center}
 .hero b{font-size:19px;display:block;margin-bottom:6px}
-.hero small{opacity:.9}
-.hero a{display:inline-block;margin-top:12px;background:#e8b44a;color:#111;padding:10px 22px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
-.search{margin:0 14px 12px;background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:8px}
-.search input{flex:1;border:none;outline:none;font-size:14px}
+.hero a{display:inline-block;margin-top:12px;background:#111;color:#fff;padding:10px 22px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+.search{margin:0 14px 12px;background:#13294d;border-radius:14px;padding:12px 14px;display:flex;gap:8px}
+.search input{flex:1;border:none;outline:none;font-size:14px;background:none;color:#fff}
 .chips{display:flex;gap:8px;padding:0 14px 12px;overflow-x:auto}
-.chips span{background:#fff;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
-.chips span.on{background:#0b2a5b;color:#fff}
+.chips span{background:#13294d;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.chips span.on{background:#e8b44a;color:#111}
+.trend{display:flex;gap:10px;overflow-x:auto;padding:0 14px}
+.trend img{width:160px;height:95px;object-fit:cover;border-radius:14px;flex-shrink:0;cursor:pointer}
 h2{font-size:16px;margin:20px 14px 10px}h2 span{color:#e8b44a}
 .games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
 .g{text-align:center;font-size:11px;font-weight:bold;cursor:pointer;position:relative}
-.g img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#ddd}
+.g img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#13294d}
 .g div{margin-top:5px}
 .hot{position:absolute;top:6px;right:6px;background:red;color:#fff;font-size:9px;padding:3px 7px;border-radius:10px;font-weight:bold}
-.match{background:#fff;margin:0 14px 12px;padding:16px;border-radius:18px}
-.head{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-bottom:12px}
-.soon{color:#0b2a5b;background:#eef2ff;padding:3px 8px;border-radius:12px;font-weight:bold}
+.wheel{margin:20px 14px;background:linear-gradient(135deg,#7b1fa2,#e53935);border-radius:20px;padding:20px;text-align:center}
+.wheel b{font-size:17px}
+.wheel button{margin-top:12px;background:#fff;color:#111;border:none;padding:11px 24px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
+#wEmoji{display:block;font-size:44px;margin:8px 0}
+.spin{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.match{background:#13294d;margin:0 14px 12px;padding:16px;border-radius:18px}
+.head{display:flex;justify-content:space-between;font-size:11px;color:#9db4d6;margin-bottom:12px}
+.soon{color:#111;background:#e8b44a;padding:3px 8px;border-radius:12px;font-weight:bold}
 .teams{display:flex;align-items:center;gap:8px}
 .team{flex:1;text-align:center;font-weight:900;font-size:13px}
 .team img{width:66px;height:66px;object-fit:contain;display:block;margin:0 auto 6px}
-.vs{background:#0b2a5b;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.vs{background:#e8b44a;color:#111;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;flex-shrink:0}
 .q{text-align:center;font-weight:bold;font-size:13px;margin:14px 0 8px}
 .win{display:flex;gap:8px}
-.win button{flex:1;padding:11px 4px;border-radius:12px;border:1px solid #ddd;background:#f2f4f7;font-weight:bold;font-size:12px;cursor:pointer}
-.win button:active{background:#0b2a5b;color:#fff}
-.cd{text-align:center;color:#e53935;font-weight:bold;font-size:12px;margin-top:10px}
-#toast{position:fixed;bottom:86px;right:14px;background:#111;color:#fff;padding:11px 14px;border-radius:14px;font-size:12px;font-weight:bold;display:none;z-index:20;box-shadow:0 8px 20px #0004}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 2px 12px;z-index:10}
-.nav a{flex:1;text-align:center;color:#777;text-decoration:none;font-size:10px;font-weight:bold}
-.nav a.on{color:#1e88e5}
-.mid{background:#0b2a5b;color:#fff!important;width:54px;height:54px;border-radius:50%;margin:-24px auto 2px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.win button{flex:1;padding:11px 4px;border-radius:12px;border:none;background:#1c3a66;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
+.win button:active{background:#e8b44a;color:#111}
+.cd{text-align:center;color:#ff8a65;font-weight:bold;font-size:12px;margin-top:10px}
+#toast{position:fixed;bottom:86px;right:14px;background:#fff;color:#111;padding:11px 14px;border-radius:14px;font-size:12px;font-weight:bold;display:none;z-index:20;box-shadow:0 8px 20px #0006}
+#sup{position:fixed;bottom:86px;left:14px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;z-index:20;text-decoration:none;box-shadow:0 8px 20px #0005}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#0d2447;border-top:1px solid #1e3a66;display:flex;padding:8px 2px 12px;z-index:10}
+.nav a{flex:1;text-align:center;color:#8aa0c2;text-decoration:none;font-size:10px;font-weight:bold}
+.nav a.on{color:#e8b44a}
+.mid{background:#e8b44a;color:#111!important;width:54px;height:54px;border-radius:50%;margin:-24px auto 2px;display:flex;align-items:center;justify-content:center;font-size:22px}
 </style></head><body>
 <div class="langbar"><span>🌐 <b id="langLabel" onclick="var d=document.getElementById('drop');d.style.display=d.style.display=='block'?'none':'block'">العربية ▾</b></span><span>NOVARA GLOBAL • 24/7</span><div class="drop" id="drop"><div onclick="setLang('ar')">🇪🇬 العربية</div><div onclick="setLang('en')">🇬🇧 English</div><div onclick="setLang('en')">🇫🇷 Français</div><div onclick="setLang('en')">🇪🇸 Español</div><div onclick="setLang('en')">🇹🇷 Türkçe</div></div></div>
 <div class="top"><div class="logo">NOVA<span>RA</span></div><span class="bal" id="b">0 ج</span><a class="dep" href="deposit.html">💰 إيداع</a></div>
-<div class="hero"><b id="heroT">🎁 بونص أول إيداع 100%</b><small id="heroS">اعمل أول إيداع وخد قدّه بونص لحد 10,000 ج</small><br><a href="deposit.html">اعمل إيداع دلوقتي</a></div>
+<div class="hero"><b id="heroT">🎁 بونص أول إيداع 100%</b><small id="heroS">اعمل أول إيداع وخد قدّه بونص لحد 10,000 ج</small><br><small>👥 <span id="online">12,438</span> بيلعبوا دلوقتي</small><br><a href="deposit.html">اعمل إيداع دلوقتي</a></div>
 <div class="search">🔍 <input id="q" placeholder="دور على لعبة..." oninput="searchGames()"></div>
-<div class="chips"><span class="on">الكل</span><span>🔥 مشهورة</span><span>✈️ كراش</span><span>🎰 سلوتس</span><span>🃏 طاولة</span></div>
-<h2>🎮 الألعاب <span>المشهورة</span></h2>
+<div class="chips"><span class="on">الكل</span><span>🔥 مشهورة</span><span>✈️ كراش</span><span>🎰 سلوتس</span><span>🃏 طاولة</span><span>🐯 Fortune</span></div>
+<h2>🔥 الرائج <span>دلوقتي</span></h2>
+<div class="trend"><img onclick="playGame('الطيارة')" src="https://img.utdstc.com/icon/a2e/1e7/a2e1e7df5a929fee662665ee4557034fd2bc667663135c34a86b2727baa6616d:600"><img onclick="playGame('التفاحة')" src="https://img.utdstc.com/icon/7ae/000/7ae00010d133b5c6e677a7e64a947cc60e495604833f7fedd96bd2d396e3b8f3:600"><img onclick="playGame('Fortune Tiger')" src="https://www.i2malaysiasmy.com/images/reference/games/fortune-tiger.jpg"><img onclick="playGame('Gates')" src="https://play-lh.googleusercontent.com/v97UY5_cj6V58kyHUAyZ9UeOGTDTJfizJkBfNIJksEaC7t_-ryB11a4KwGd8Elee806A"></div>
+<h2>🎮 كل الألعاب <span>(18)</span></h2>
 <div class="games" id="games">
 <div class="g" onclick="playGame('الطيارة')"><span class="hot">HOT</span><img src="https://img.utdstc.com/icon/a2e/1e7/a2e1e7df5a929fee662665ee4557034fd2bc667663135c34a86b2727baa6616d:600"><div>الطيارة</div></div>
 <div class="g" onclick="playGame('التفاحة')"><span class="hot">HOT</span><img src="https://img.utdstc.com/icon/7ae/000/7ae00010d133b5c6e677a7e64a947cc60e495604833f7fedd96bd2d396e3b8f3:600"><div>التفاحة</div></div>
@@ -61,22 +71,31 @@ h2{font-size:16px;margin:20px 14px 10px}h2 span{color:#e8b44a}
 <div class="g" onclick="playGame('باكارات')"><img src="https://www.mobzway.com/assets/images/game-icon/baccrat.webp"><div>باكارات</div></div>
 <div class="g" onclick="playGame('Dragon Tiger')"><img src="https://www.mega888my.org/assets/frontend/images/live_casino/dragon-tiger.jpg"><div>Dragon Tiger</div></div>
 <div class="g" onclick="playGame('Crash X')"><img src="https://casinocrypto-prod-pictures-sb2osc.fra1.digitaloceanspaces.com/fea87ae9-7190-432e-83c1-8badab02ede6.webp"><div>Crash X</div></div>
+<div class="g" onclick="playGame('Fortune Tiger')"><span class="hot">HOT</span><img src="https://www.i2malaysiasmy.com/images/reference/games/fortune-tiger.jpg"><div>Fortune Tiger</div></div>
+<div class="g" onclick="playGame('Fortune Ox')"><img src="https://bx.blessx9.com/games/fortuneOx.png"><div>Fortune Ox</div></div>
+<div class="g" onclick="playGame('Fortune Dragon')"><img src="https://www.galera.bet.br/library/Game%20Icons/PG%20Soft%20via%20BrasilTech/Fortune-Dragon-Thumb-Brasiltech.webp"><div>Fortune Dragon</div></div>
+<div class="g" onclick="playGame('Fortune Rabbit')"><img src="https://cdn-papp-pc.fellda.com/file/icon/web13/pc/zh/111008201.webp?t=1785149639"><div>Fortune Rabbit</div></div>
+<div class="g" onclick="playGame('Lightning Roulette')"><img src="https://lightningroulette-game.in/assets/images/lightning-app-logo-525.webp"><div>Lightning Roulette</div></div>
+<div class="g" onclick="playGame('Sic Bo')"><img src="https://koi.hamary.co/_next/static/media/icon.3658cf32.webp"><div>Sic Bo</div></div>
 </div>
+<div class="wheel"><b>🎡 عجلة الحظ اليومية</b><span id="wEmoji">🎡</span><small>أول لفة ببلاش.. اكسب لحد 1,000 ج</small><br><button onclick="spin()">لف العجلة</button></div>
 <h2>⚽ ماتشات <span>بكرة</span></h2>
 <div class="match"><div class="head"><span>🇪🇬 الدوري المصري</span><span class="soon">بكرة 9:00</span></div><div class="teams"><div class="team"><img src="https://assets.football-logos.cc/logos/egypt/3000x3000/al-ahly.9d54a164.png">الأهلي</div><div class="vs">VS</div><div class="team"><img src="https://i.pinimg.com/originals/a6/51/ce/a651ceb44edb17aaa9ad0fde3ba1acb9.png">الزمالك</div></div><div class="cd" data-t="21:00">⏳ باقي...</div><div class="q">مين اللي هيكسب؟</div><div class="win"><button onclick="pick(this,'الأهلي')">الأهلي</button><button onclick="pick(this,'تعادل')">تعادل</button><button onclick="pick(this,'الزمالك')">الزمالك</button></div></div>
 <div class="match"><div class="head"><span>🇪🇸 الليجا</span><span class="soon">بكرة 10:00</span></div><div class="teams"><div class="team"><img src="https://rmfcampslosangeles.com/wp-content/uploads/2019/03/favicon.png">ريال مدريد</div><div class="vs">VS</div><div class="team"><img src="https://www.ennaharonline.com/wp-content/uploads/2021/07/%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9.jpg">برشلونة</div></div><div class="cd" data-t="22:00">⏳ باقي...</div><div class="q">مين اللي هيكسب؟</div><div class="win"><button onclick="pick(this,'ريال مدريد')">ريال مدريد</button><button onclick="pick(this,'تعادل')">تعادل</button><button onclick="pick(this,'برشلونة')">برشلونة</button></div></div>
 <div class="match"><div class="head"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</span><span class="soon">بكرة 11:00</span></div><div class="teams"><div class="team"><img src="https://brandlogos.net/wp-content/uploads/2021/12/liverpool_fc-brandlogo.net_-512x512.png">ليفربول</div><div class="vs">VS</div><div class="team"><img src="https://i0.wp.com/dreamleaguesoccer.com.br/wp-content/uploads/Logo-manchester-city.png?resize=512%2C376&ssl=1">مانشستر سيتي</div></div><div class="cd" data-t="23:00">⏳ باقي...</div><div class="q">مين اللي هيكسب؟</div><div class="win"><button onclick="pick(this,'ليفربول')">ليفربول</button><button onclick="pick(this,'تعادل')">تعادل</button><button onclick="pick(this,'مانشستر سيتي')">مانشستر سيتي</button></div></div>
-<div id="toast"></div>
+<div id="toast"></div><a id="sup" href="#support" onclick="alert('الدعم قريباً')">💬</a>
 <div class="nav"><a href="index.html" class="on">🏠<br>الرئيسية</a><a href="#games">🎰<br>الكازينو</a><a href="#account"><span class="mid">👤</span>حسابي</a><a href="#support">🎧<br>الدعم</a><a href="#support">📝<br>الشكاوي</a></div>
 <script>
 let bal=localStorage.getItem('novara_balance')||'0';
 document.getElementById('b').textContent=bal+' ج';
 function playGame(n){if(bal=='0'){if(confirm('رصيدك 0 ج\nعشان تلعب '+n+' لازم تعمل إيداع الأول\nتدوس موافق وتروح للإيداع؟'))location.href='deposit.html'}else alert(n+' هتفتح هنا قريباً')}
-function pick(b,t){b.parentElement.querySelectorAll('button').forEach(x=>x.style.background='#f2f4f7');b.style.background='#0b2a5b';b.style.color='#fff';alert('اخترت: '+t+'\nحظ سعيد!')}
+function pick(b,t){b.parentElement.querySelectorAll('button').forEach(x=>{x.style.background='#1c3a66';x.style.color='#fff'});b.style.background='#e8b44a';b.style.color='#111';alert('اخترت: '+t+'\nحظ سعيد!')}
 function searchGames(){let q=document.getElementById('q').value;document.querySelectorAll('.g').forEach(g=>{g.style.display=g.innerText.includes(q)?'':'none'})}
 function setLang(l){document.getElementById('html').dir=l=='en'?'ltr':'rtl';document.getElementById('langLabel').textContent=l=='en'?'English ▾':'العربية ▾';document.getElementById('drop').style.display='none'}
+function spin(){let e=document.getElementById('wEmoji');e.classList.add('spin');setTimeout(()=>{e.classList.remove('spin');alert('🎉 مبروك! كسبت 50 ج\nهتتضاف لرصيدك بعد الإيداع')},1500)}
 let hero=[['🎁 بونص أول إيداع 100%','اعمل أول إيداع وخد قدّه بونص لحد 10,000 ج'],['✈️ الطيارة شغالة دلوقتي','اخرج في الوقت الصح واكسب'],['⚽ ماتشات بكرة','توقع مين اللي هيكسب تحت']],hi=0;
 setInterval(()=>{hi=(hi+1)%3;document.getElementById('heroT').textContent=hero[hi][0];document.getElementById('heroS').textContent=hero[hi][1]},3500);
+let on=12438;setInterval(()=>{on+=Math.floor(Math.random()*20)-8;document.getElementById('online').textContent=on.toLocaleString()},2000);
 function cd(){let n=new Date();document.querySelectorAll('.cd').forEach(e=>{let p=e.dataset.t.split(':'),t=new Date();t.setDate(t.getDate()+1);t.setHours(p[0],p[1],0);let d=t-n,h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);e.textContent='⏳ باقي '+h+'س '+m+'د '+s+'ث على الماتش'})}
 cd();setInterval(cd,1000);
 let msgs=['🔥 لعبة الطيارة شغالة دلوقتي','🎁 البونص اليومي جاهز خدّه','⚽ توقع ماتش بكرة واكسب نقاط'],mi=0;
