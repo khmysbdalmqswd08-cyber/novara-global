@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول | NOVARA</title><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f6f8fb;max-width:430px;margin:auto;color:#222}
+.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 16px;box-shadow:0 2px 10px #0001}
+.logo{font-weight:900;font-style:italic;font-size:23px;color:#0b4f9c}.logo span{color:#f26522}
+.card{background:#fff;margin:18px 16px;border-radius:18px;padding:22px 18px;box-shadow:0 6px 22px #0b4f9c14}
+h1{font-size:21px;text-align:center}
+.sub{text-align:center;color:#888;font-size:13px;margin:6px 0 18px}
+.tabs{display:flex;background:#eef1f5;border-radius:22px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:none;background:none;padding:9px 2px;border-radius:18px;font-weight:bold;font-size:12px;color:#666;cursor:pointer}
+.tabs button.on{background:#fff;color:#0b4f9c;box-shadow:0 2px 7px #0002}
+.f{margin-bottom:13px}label{font-size:12px;font-weight:bold;color:#444;display:block;margin-bottom:5px}
+.in{display:flex;align-items:center;border:1.5px solid #dfe3ea;border-radius:11px;overflow:hidden;background:#fff}
+.in:focus-within{border-color:#1a73e8}
+.pre{background:#f2f5f9;padding:12px 10px;font-weight:bold;font-size:13px;border-left:1px solid #dfe3ea}
+input{flex:1;border:none;outline:none;padding:13px;font-size:15px;min-width:0}
+.eye{background:none;border:none;padding:0 11px;cursor:pointer;font-size:15px}
+.forgot{text-align:left;font-size:12px;margin:-4px 0 14px}
+.forgot a{color:#1a73e8;text-decoration:none}
+.btn{width:100%;background:#1a73e8;color:#fff;border:none;border-radius:11px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+.msg{display:none;margin:0 16px 14px;border-radius:11px;padding:12px;text-align:center;font-weight:bold;font-size:13px;line-height:1.7}
+.ok{background:#e6f7ec;color:#067a37;border:1px solid #9adbb0}.err{background:#fdecec;color:#b71c1c;border:1px solid #f3b1b1}
+#gBtn{display:flex;justify-content:center;margin:8px 0}
+.have{text-align:center;font-size:13px;color:#666;margin-top:18px}.have a{color:#1a73e8;font-weight:bold}
+.note{font-size:11px;color:#999;text-align:center;line-height:1.6;margin-top:12px}
+</style></head><body>
+<div class="top"><a href="index.html" style="font-size:20px;color:#555;text-decoration:none">➜</a><div class="logo">NOVA<span>RA</span></div><span style="width:20px"></span></div>
+<div class="card">
+<h1>تسجيل الدخول</h1><div class="sub">اهلا بيك تاني في NOVARA</div>
+<div class="tabs"><button class="on" onclick="tab(0,this)">📱 برقم الهاتف</button><button onclick="tab(1,this)">✉️ بالإيميل</button><button onclick="tab(2,this)">🌐 بجوجل</button></div>
+
+<div id="p0">
+<div class="f"><label>رقم الموبايل</label><div class="in"><span class="pre">🇪🇬 +20</span><input id="ph" type="tel" placeholder="01xxxxxxxxx"></div></div>
+<div class="f"><label>كلمة المرور</label><div class="in"><input id="pw" type="password" placeholder="كلمة المرور"><button class="eye" onclick="tPw('pw',this)">👁</button></div></div>
+<div class="forgot"><a href="#" onclick="forgot();return false">نسيت كلمة المرور؟</a></div>
+<button class="btn" onclick="doLogin('phone')">تسجيل الدخول</button>
+</div>
+
+<div id="p1" style="display:none">
+<div class="f"><label>البريد الإلكتروني</label><div class="in"><input id="em" type="email" placeholder="example@mail.com"></div></div>
+<div class="f"><label>كلمة المرور</label><div class="in"><input id="pw2" type="password" placeholder="كلمة المرور"><button class="eye" onclick="tPw('pw2',this)">👁</button></div></div>
+<div class="forgot"><a href="#" onclick="forgot();return false">نسيت كلمة المرور؟</a></div>
+<button class="btn" onclick="doLogin('email')">تسجيل الدخول</button>
+</div>
+
+<div id="p2" style="display:none;text-align:center">
+<div style="font-size:13px;color:#555;font-weight:bold;margin-bottom:10px">دوس زرار جوجل، اختار حسابك اللي سجلت بيه قبل كده</div>
+<div id="gBtn"></div>
+<div class="note">لو إيميل جوجل ده لسه مسجلش عندنا، هيتعملك حساب جديد بيه على طول</div>
+</div>
+
+<div class="have">معندكش حساب؟ <a href="register.html">إنشاء حساب جديد</a></div>
+</div>
+<div class="msg" id="msg"></div>
+<p class="note" style="margin:0 20px 20px">حسابك محفوظ على موبايلك ده برقمك وإيميلك، وكل واحد ليه حسابه لوحده</p>
+
+<script>
+const CLIENT_ID='2714247309-f4comlktfbgcinf5oe59hjbngnbvjhkq.apps.googleusercontent.com';
+let users=JSON.parse(localStorage.getItem('novara_users')||'{}');
+function save(){localStorage.setItem('novara_users',JSON.stringify(users))}
+function tab(i,el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');[0,1,2].forEach(n=>document.getElementById('p'+n).style.display=n==i?'block':'none');hideMsg();if(i==2)initG()}
+function tPw(id,el){let e=document.getElementById(id);e.type=e.type=='password'?'text':'password'}
+function showMsg(t,ok){let m=document.getElementById('msg');m.className='msg '+(ok?'ok':'err');m.innerHTML=t;m.style.display='block';scrollTo(0,200)}
+function hideMsg(){document.getElementById('msg').style.display='none'}
+function enter(id,txt){
+localStorage.setItem('novara_logged','1');localStorage.setItem('novara_phone',id);
+if(users[id]&&users[id].name)localStorage.setItem('novara_name',users[id].name);
+showMsg('✅ '+txt+'<br>جاري فتح الرئيسية...',true);
+setTimeout(function(){location.href='index.html'},1200);
+}
+function doLogin(type){
+let id=type=='phone'?document.getElementById('ph').value.trim():document.getElementById('em').value.trim();
+let pw=type=='phone'?document.getElementById('pw').value:document.getElementById('pw2').value;
+if(type=='phone'&&id.length<11)return showMsg('اكتب رقم موبايل مصري صح، 11 رقم',false);
+if(type=='email'&&!id.includes('@'))return showMsg('اكتب إيميل صح فيه @',false);
+let k=users[id]?id:Object.keys(users).find(x=>x.toLowerCase()==id.toLowerCase());
+if(!k)return showMsg('الرقم أو الإيميل ده مش مسجل قبل كده<br><a href="register.html" style="color:#b71c1c;text-decoration:underline">اعمل حساب جديد الأول من هنا</a>',false);
+if(users[k].pass&&users[k].pass!=pw)return showMsg('كلمة المرور غلط، جرب تاني أو دوس نسيت كلمة المرور',false);
+enter(k,'اهلا بيك تاني، دخلت على حسابك');
+}
+function forgot(){
+let id=(document.getElementById('ph').value||document.getElementById('em').value||'').trim();
+if(!id)return showMsg('اكتب رقمك أو إيميلك الأول فوق وبعدين دوس نسيت كلمة المرور',false);
+let k=users[id]?id:Object.keys(users).find(x=>x.toLowerCase()==id.toLowerCase());
+if(!k)return showMsg('الرقم ده مش مسجل قبل كده، اعمل حساب جديد الأول',false);
+showMsg('تمام، رقمك مسجل عندنا ✅<br>في النسخة الحقيقية هنبعتلك كود SMS هنا، دلوقتي سجل من جديد بكلمة مرور جديدة من صفحة إنشاء الحساب',true);
+}
+let gDone=false;
+function initG(){
+if(gDone||!window.google)return;gDone=true;
+google.accounts.id.initialize({client_id:CLIENT_ID,callback:handleG,auto_select:false});
+google.accounts.id.renderButton(document.getElementById('gBtn'),{theme:'outline',size:'large',width:320,text:'continue_with'});
+}
+function handleG(resp){
+try{
+let p=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
+let em=p.email.toLowerCase(),nm=p.name||'';
+if(users[em]){enter(em,'اهلا بيك تاني يا '+nm+'، ده حساب جوجل بتاعك');}
+else{users[em]={pass:'',method:'Google',name:nm,pic:p.picture};save();localStorage.setItem('novara_name',nm);enter(em,'اتعملك حساب بجوجل يا '+nm);}
+}catch(e){showMsg('حصلت مشكلة في جوجل، جرب تاني',false)}}
+window.onload=()=>setTimeout(initG,600);
+</script></body></html>
