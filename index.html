@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,11 +7,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f2f4f7;max-width:430px;margin:auto;padding-bottom:85px;color:#111}
-.langbar{background:#0b2a5b;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-size:12px;position:relative}
+.langbar{background:#0b2a5b;color:#fff;display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;position:relative}
 .langbar b{cursor:pointer}
 .drop{display:none;position:absolute;top:32px;left:10px;background:#fff;color:#111;border-radius:12px;box-shadow:0 10px 30px #0003;width:150px;z-index:20;overflow:hidden}
 .drop div{padding:11px 14px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
-.drop div:hover{background:#eef2ff}
 .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 .logo{font-size:21px;font-weight:900;font-style:italic;color:#0b2a5b}
 .logo span{color:#e8b44a}
@@ -25,17 +24,17 @@ body{background:#f2f4f7;max-width:430px;margin:auto;padding-bottom:85px;color:#1
 .cats div{flex:1;text-align:center;font-size:11px}
 .cats b{font-size:21px;display:block;margin-bottom:4px}
 .cats .on{color:#1e88e5;font-weight:bold}
-.hero{margin:14px;background:linear-gradient(135deg,#111,#3a2a05);border:1px solid #e8b44a;border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden}
+.hero{margin:14px;background:linear-gradient(135deg,#111,#3a2a05);border:1px solid #e8b44a;border-radius:22px;padding:20px;color:#fff}
 .hero h1{font-size:24px;line-height:1.35}
 .hero h1 span{color:#e8b44a}
 .hero p{color:#ccc;font-size:12px;margin:8px 0 14px;line-height:1.7}
 .hero a{display:inline-block;background:#e8b44a;color:#111;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:900}
-.ticker{background:#fff;padding:9px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee}
+.ticker{background:#fff;padding:9px 0;overflow:hidden;white-space:nowrap}
 .ticker div{display:inline-block;animation:move 16s linear infinite;color:#b9821e;font-size:12px;font-weight:bold}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-130%)}}
 h2{font-size:16px;margin:18px 14px 10px}
 .row{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 10px}
-.card{min-width:122px;height:112px;border-radius:18px;color:#fff;padding:14px;font-weight:900;font-size:14px}
+.card{min-width:122px;height:112px;border-radius:18px;color:#fff;padding:14px;font-weight:900;font-size:14px;cursor:pointer}
 .c1{background:linear-gradient(135deg,#ff7a18,#8b0000)}
 .c2{background:linear-gradient(135deg,#7b1fa2,#311b92)}
 .c3{background:linear-gradient(135deg,#1565c0,#00acc1)}
@@ -48,4 +47,21 @@ h2{font-size:16px;margin:18px 14px 10px}
 .nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 4px 12px;z-index:10}
 .nav a{flex:1;text-align:center;color:#777;text-decoration:none;font-size:11px;font-weight:bold}
 .nav a.on{color:#1e88e5}
-.mid{background:#00c853;color:#fff!important;width:54px;height:54px;border-radius:50%;margin:-24px auto 2px;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 8
+.mid{background:#00c853;color:#fff!important;width:54px;height:54px;border-radius:50%;margin:-24px auto 2px;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 8px 20px #00c85366}
+</style>
+</head>
+<body>
+<div class="langbar"><span>🌐 <b id="langLabel" onclick="document.getElementById('drop').style.display=document.getElementById('drop').style.display=='block'?'none':'block'">العربية ▾</b></span><span>NOVARA GLOBAL • 24/7</span>
+<div class="drop" id="drop">
+<div onclick="setLang('ar')">🇪🇬 العربية</div>
+<div onclick="setLang('en')">🇬🇧 English</div>
+<div onclick="setLang('en')">🇫🇷 Français</div>
+<div onclick="setLang('en')">🇪🇸 Español</div>
+</div></div>
+<div class="top"><span>🔍</span><div class="logo">NOVA<span>RA</span> GLOBAL</div><span class="bal" id="b">0</span></div>
+<div class="btns"><a class="blue" href="#" data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</a><a class="green" href="#games" data-ar="▶ ابدأ اللعب" data-en="▶ Play Now">▶ ابدأ اللعب</a></div>
+<div class="cats">
+<div class="on"><b>⭐</b><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></div>
+<div><b>⚽</b><span data-ar="الرياضة" data-en="Sports">الرياضة</span></div>
+<div><b>🎮</b><span>Esports</span></div>
+<div><b>🎰</b><span data-ar="الألعاب" data-en="Games">الألعاب</span></div>
