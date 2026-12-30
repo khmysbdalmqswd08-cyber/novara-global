@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple | NOVARA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#12351f;color:#fff;padding-bottom:14px}
+header{background:#0a1024;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#e4051d;font-weight:900;font-style:italic;font-size:17px}
+.bal{background:#1a2456;border-radius:8px;padding:5px 9px;font-size:12px}
+.wrap{max-width:540px;margin:auto;padding:7px}
+#msg{text-align:center;color:#ffe082;font-size:13px;font-weight:bold;margin:6px 0;min-height:18px}
+.board{background:#1d4d2b;border:3px solid #6d4c2f;border-radius:14px;padding:8px}
+.row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.row:last-child{margin-bottom:0}
+.mult{width:52px;text-align:center;font-size:10px;font-weight:bold;color:#ffe082;background:#0a1024;border-radius:6px;padding:6px 2px}
+.mult.on{background:#f26522;color:#fff}
+.mult.done{background:#28a745;color:#fff}
+.cell{flex:1;height:38px;border:none;border-radius:9px;background:#2e6b3e;font-size:20px;cursor:pointer}
+.cell.active{background:#f5d76e;box-shadow:0 0 0 2px #fff inset}
+.cell.good{background:#28a745}
+.cell.bad{background:#c62828}
+.cell:disabled{opacity:.95;cursor:default}
+.panel{display:flex;gap:6px;background:#121a3d;padding:6px;border-radius:9px;margin-top:8px}
+.btns{flex:1}
+.big{width:100%;background:#28a745;color:#fff;border:none;border-radius:7px;padding:14px 6px;font-weight:bold;font-size:14px;cursor:pointer}
+.big.cash{background:#f26522}
+.inp{flex:1.3}
+.amount{display:flex;background:#fff;border-radius:6px;overflow:hidden;align-items:center}
+.amount input{flex:1;border:none;text-align:center;font-weight:bold;font-size:14px;padding:9px;outline:none;color:#000}
+.amount span{color:#000;font-size:10px;font-weight:bold;padding:0 5px}
+.amount button{background:#fff;border:none;font-size:16px;padding:0 8px}
+.q{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px}
+.q button{background:#232f6b;color:#fff;border:none;padding:8px 4px;border-radius:6px;font-size:12px}
+.stats{display:flex;margin-top:9px;border-radius:8px;overflow:hidden;text-align:center;font-size:11px}
+.stats div{flex:1;padding:8px 3px;background:linear-gradient(90deg,#a4161a,#f26522)}
+.stats b{display:block;font-size:13px;margin-top:3px}
+#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:10px 18px;border-radius:24px;display:none;z-index:99}
+</style>
+</head>
+<body>
+<header><a href="games.html" style="color:#fff;text-decoration:none;background:#1a2456;padding:6px 10px;border-radius:7px;font-size:12px">➜ رجوع</a><div class="logo">🍎 Apple</div><div class="bal">💰 <b class="balVal">1000</b> ج</div></header>
+<div class="wrap">
+<div id="msg">حط رهانك ودوس وضع الرهان</div>
+<div class="board" id="board"></div>
+<div class="panel">
+<div class="btns"><button class="big" id="mainBtn" onclick="mainAct()">وضع الرهان</button></div>
+<div class="inp"><div class="amount"><span>EGP</span><input id="bet" type="number" value="100"><button onclick="document.getElementById('bet').value=''">×</button></div><div class="q"><button onclick="setB(10)">10</button><button onclick="setB(50)">50</button><button onclick="setB(100)">100</button><button onclick="setB(400)">400</button><button onclick="setB(1000)">1000</button><button onclick="setB(5000)">5000</button></div></div>
+</div>
+<div class="stats"><div>جولاتك<b id="cnt">0</b></div><div>مجموع رهاناتك<b id="totBet">0 EGP</b></div><div>مجموع ربحك<b id="totWin">0 EGP</b></div></div>
+</div>
+<div id="toast"></div>
+<script>
+function getBal(){return parseInt(localStorage.getItem('novara_balance')||'1000')}
+function setBal(v){localStorage.setItem('novara_balance',v);document.querySelectorAll('.balVal').forEach(e=>e.textContent=v)}
+setBal(getBal());
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function setB(v){document.getElementById('bet').value=v}
+let mults=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68];
+let badCounts=[1,1,1,1,2,2,2,3,3,4];
+let playing=false,level=0,betAmt=0,bads=[],cnt=0,totBet=0,totWin=0;
+function upd(){document.getElementById('cnt').textContent=cnt;document.getElementById('totBet').textContent=totBet+' EGP';document.getElementById('totWin').textContent=totWin+' EGP'}
+function makeBads(){bads=[];for(let r=0;r<10;r++){let a=[0,1,2,3,4].sort(()=>Math.random()-.5);bads.push(a.slice(0,badCounts[r]))}}
+function drawBoard(reveal){
+let b=document.getElementById('board');b.innerHTML='';
+for(let r=9;r>=0;r--){
+let row=document.createElement('div');row.className='row';
+let m=document.createElement('div');m.className='mult'+(playing&&r==level?' on':(!playing&&level>0&&r<level?' done':''));m.textContent=mults[r].toFixed(2)+'x';row.appendChild(m);
+for(let c=0;c<5;c++){
+let btn=document.createElement('button');btn.className='cell';
+let isBad=bads[r]&&bads[r].includes(c);
+let picked=(playing&&r==level-1&&c==pickedCol)||(!playing&&r==level-1&&c==pickedCol);
+if(reveal){btn.textContent=isBad?'☠️':'🍎';btn.className='cell '+(isBad?'bad':'good')}
+else if(playing&&r==level){btn.textContent='🍎';btn.className='cell active';btn.onclick=()=>pick(r,c)}
+else if(r<level){btn.textContent='🍎';btn.className='cell good'}
+else{btn.textContent='🍏';btn.disabled=true}
+row.appendChild(btn);
+}
+b.appendChild(row);
+}
+}
+let pickedCol=-1;
+function pick(r,c){
+if(!playing||r!=level)return;
+pickedCol=c;
+if(bads[r].includes(c)){playing=false;drawBoard(true);document.getElementById('msg').textContent='تفاحة بايظة ☠️ خسرت '+betAmt+' ج';toast('خسرت '+betAmt+' ج');resetBtn();return}
+level++;let win=Math.floor(betAmt*mults[level-1]);
+document.getElementById('msg').textContent='صح! وصلت x'+mults[level-1].toFixed(2)+' = '+win+' ج';
+let btn=document.getElementById('mainBtn');btn.className='big cash';btn.textContent='خذ الأرباح • '+win+' EGP';
+drawBoard(false);
+if(level>=10)cashOut();
+}
+function cashOut(){
+if(!playing||level==0)return;
+let win=Math.floor(betAmt*mults[level-1]);setBal(getBal()+win);totWin+=win;upd();
+playing=false;drawBoard(true);document.getElementById('msg').textContent='كسبت '+win+' ج 🎉';toast('كسبت '+win+' ج 🎉');resetBtn();
+}
+function resetBtn(){let b=document.getElementById('mainBtn');b.className='big';b.textContent='وضع الرهان'}
+function mainAct(){
+if(playing){cashOut();return}
+let amt=parseInt(document.getElementById('bet').value||0);
+if(amt<10){toast('أقل رهان 10');return}
+if(amt>getBal()){toast('رصيدك مش كفاية');return}
+setBal(getBal()-amt);betAmt=amt;cnt++;totBet+=amt;upd();
+makeBads();level=0;pickedCol=-1;playing=true;drawBoard(false);
+document.getElementById('msg').textContent='اختار تفاحة في الصف اللي تحت 🍎';
+let b=document.getElementById('mainBtn');b.className='big';b.textContent='في الانتظار...';
+}
+makeBads();drawBoard(false);
+</script>
+</body>
+</html>
