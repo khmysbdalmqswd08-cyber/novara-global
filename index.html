@@ -1,86 +1,106 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA</title><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#fff;max-width:430px;margin:auto;padding-bottom:78px}a{text-decoration:none;color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px}
-.logo{font-weight:900;font-style:italic;font-size:20px;color:#0b4f9c}.logo span{color:#f26522}
-.auth{display:flex;gap:7px;padding:6px 12px 10px}
-.auth button{flex:1;border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:13px;color:#fff;cursor:pointer}
-.login{background:#1a73e8}.reg{background:#25c05a}
-.pill{background:#1db954;color:#fff;border-radius:16px;padding:5px 10px;font-size:12px;font-weight:bold;display:flex;gap:6px;align-items:center;direction:ltr;cursor:pointer;margin:6px 12px 10px;width:fit-content}
-.pill b{background:#fff;color:#1db954;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.r1{display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px 10px;text-align:center;font-size:10px;border-bottom:3px solid #f0f0f0}
-.r1 div{padding:4px 0 7px}
-.r1 .on{color:#1a73e8;font-weight:bold;box-shadow:inset 0 -3px #1a73e8}
-.r2{margin:10px;border:1px solid #e3e8ef;border-radius:12px;padding:10px 4px;display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:9px}
-.r2 span{font-size:19px;color:#1a73e8;display:block;margin-bottom:3px}
-.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:4px 12px;direction:ltr;text-align:center;font-size:11px;font-weight:bold}
-.pimg{height:92px;border-radius:13px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;margin-bottom:5px;line-height:1.2}
-.circs{display:flex;justify-content:space-between;padding:16px 12px 8px;text-align:center;font-size:10px;direction:ltr}
-.circ{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;margin:0 auto 4px;color:#fff;font-weight:900}
-.te{text-align:center;font-weight:900;letter-spacing:2px;color:#0b2a5b;font-size:16px;padding:14px 0 8px}
-.ev{margin:0 12px 8px;display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #f0f0f0;font-weight:bold;font-size:14px}
-.ev i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;margin-right:8px}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:7px 2px 9px;font-size:10px;text-align:center;z-index:9}
-.mid{width:56px;height:56px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:-27px auto 0;border:4px solid #fff}
-#loginBox{display:none;background:#eef6ff;margin:10px 12px;border-radius:14px;padding:16px;text-align:center}
-#loginBox input{width:100%;padding:12px;border:1px solid #bbb;border-radius:9px;text-align:center;font-size:16px;margin:8px 0}
-.dep{display:none;padding:12px;background:#f4f6f9;min-height:100vh}
-.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.msq{height:78px;border-radius:13px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:3px solid transparent;cursor:pointer;text-align:center}
-.msq.sel{border-color:#111}
-.big{width:100%;background:#25c05a;color:#fff;border:none;padding:13px;border-radius:9px;font-weight:bold;font-size:15px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Arial}
+body{background:#f2f4f8;max-width:430px;margin:auto;color:#14213d;padding-bottom:74px}
+.top{background:linear-gradient(90deg,#071f3d,#0b4f9c);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:13px 14px;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-style:italic;font-size:22px}.logo span{color:#f26522}
+.user{display:flex;align-items:center;gap:8px}
+.bal{background:#ffffff22;border:1px solid #ffffff33;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.loginbtn{background:#f26522;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;background:#f26522;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.hero{margin:14px 16px 0;background:linear-gradient(135deg,#0b4f9c,#071f3d);border-radius:22px;color:#fff;padding:20px 18px;position:relative;overflow:hidden}
+.hero:after{content:'🍎';position:absolute;font-size:110px;opacity:.14;left:-10px;bottom:-20px;transform:rotate(-12deg)}
+.hero h1{font-size:21px;line-height:1.4;position:relative;z-index:1}
+.hero h1 span{color:#ffb03a}
+.hero p{font-size:12px;opacity:.85;margin:6px 0 14px;position:relative;z-index:1}
+.cta{background:#22b85c;color:#fff;border:none;padding:12px 20px;border-radius:24px;font-weight:bold;font-size:14px;position:relative;z-index:1;cursor:pointer}
+.search{margin:14px 16px 0;background:#fff;border-radius:14px;display:flex;align-items:center;padding:0 12px;box-shadow:0 4px 14px #0000000d}
+.search input{flex:1;border:none;outline:none;padding:13px 8px;font-size:14px}
+h2{font-size:16px;margin:20px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+h2 a{font-size:11px;color:#1a73e8;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 16px}
+.game{border-radius:18px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 8px 20px #0002}
+.game .ic{font-size:38px}.game b{display:block;margin:8px 0 3px;font-size:15px}.game small{opacity:.85;font-size:11px}
+.g1{background:linear-gradient(135deg,#ff5a5a,#c81e1e)}.g2{background:linear-gradient(135deg,#1a73e8,#0b3d91)}
+.g3{background:linear-gradient(135deg,#7b2ff7,#3a0ca3)}.g4{background:linear-gradient(135deg,#ff9a3d,#f26522)}
+.match{background:#fff;margin:0 16px 10px;border-radius:16px;padding:13px 14px;box-shadow:0 4px 14px #0000000d}
+.match .head{display:flex;justify-content:space-between;font-size:11px;color:#8a94a6;margin-bottom:9px}
+.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
+.vs{background:#eef2f7;color:#0b4f9c;font-size:11px;padding:5px 9px;border-radius:12px}
+.odds{display:flex;gap:8px;margin-top:11px}
+.odd{flex:1;background:#f2f6fb;border:1px solid #dfe7f2;border-radius:11px;padding:8px;text-align:center;font-size:12px;cursor:pointer}
+.odd b{display:block;color:#0b4f9c;font-size:13px;margin-top:2px}
+.odd:active{background:#dbeafe}
+.promo{margin:16px;background:linear-gradient(90deg,#f26522,#ff9a3d);color:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.promo b{font-size:15px}.promo small{opacity:.9;font-size:11px;display:block;margin-top:3px}
+.promo span{font-size:34px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#071f3d;color:#fff;display:flex;padding:9px 0 7px;z-index:20}
+.nav a{flex:1;text-align:center;color:#a9b8cc;text-decoration:none;font-size:10px;font-weight:bold}
+.nav a.on{color:#fff}.nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+.nav a.on i{color:#f26522}
+.msg{display:none;margin:12px 16px 0;background:#fff3cd;border:1px solid #ffe08a;color:#7a5a00;border-radius:12px;padding:11px;text-align:center;font-weight:bold;font-size:12px}
 </style></head><body>
-<div id="home">
-<div class="top"><div class="srch"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2"><circle cx="10" cy="10" r="6"></circle><line x1="15" y1="15" x2="21" y2="21"></line></svg></div><div class="logo">1X<span>BET</span></div></div>
-<div id="authBtns" class="auth"><button class="login" onclick="openLogin()">تسجيل الدخول</button><button class="reg" onclick="openLogin()">التسجيل</button></div>
-<div id="balPill" class="pill" style="display:none" onclick="goDep()"><span id="bal">0.00</span><span>EGP</span><b>+</b></div>
-<div id="loginBox"><b>ادخل رقم موبايلك</b><input id="phone" placeholder="01xxxxxxxxx"><button class="big" onclick="doLogin()">دخول</button></div>
-<div class="r1">
-<div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="5"></rect><path d="M8 12h.01M12 10v4M10 12h4"/></svg><br>1xGames</div>
-<div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8"><rect x="5" y="3" width="12" height="18" rx="2"></rect><circle cx="11" cy="9" r="1" fill="#1a73e8"/><circle cx="11" cy="15" r="1" fill="#1a73e8"/></svg><br>الألعاب</div>
-<div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 12h.01M17 11v2M16 12h2"/></svg><br>Esports</div>
-<div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1" fill="#1a73e8"/></svg><br>الرياضة</div>
-<div class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg><br>آخر</div>
+
+<div class="top">
+<div class="logo">NOVA<span>RA</span></div>
+<div class="user" id="userBox"></div>
 </div>
-<div class="r2" id="r2"></div>
-<div class="promos">
-<a href="apple.html"><div class="pimg" style="background:radial-gradient(circle at 50% 30%,#ff8f00,#3e2723 75%);font-size:26px">🚪</div>Halloween<br>Mystery Doors</a>
-<a href="apple.html"><div class="pimg" style="background:linear-gradient(150deg,#ffb347,#ff7a00);font-size:14px">CHICK<br>POINT</div>ChickPoint</a>
-<a href="#" onclick="goDep();return false"><div class="pimg" style="background:radial-gradient(circle at 50% 30%,#263a8f,#050b26 78%);font-size:15px"><span style="font-size:24px">₿</span>30% FREE</div>Crypto Freebet</a>
+
+<div class="hero">
+<h1 id="hi">اهلا بيك في <span>NOVARA</span> 🔥</h1>
+<p>العب، توقع، واكسب معانا كل يوم</p>
+<button class="cta" onclick="goGame('التفاحة 🍎')">▶ العب التفاحة دلوقتي</button>
 </div>
-<div class="circs" id="cs"></div>
-<div class="te">TOP-EVENTS</div>
-<div class="ev"><span style="display:flex;align-items:center"><i style="background:#6a1b9a">✦</i>UCL</span><span>‹</span></div>
-<div class="ev"><span style="display:flex;align-items:center"><i style="background:#ef6c00">★</i>Europa League</span><span>‹</span></div>
+
+<div class="msg" id="msg"></div>
+
+<div class="search">🔍<input placeholder="ابحث عن لعبة أو ماتش..."></div>
+
+<h2>🎮 ألعابنا <a href="#" onclick="goGame('كل الألعاب');return false">شوف الكل ›</a></h2>
+<div class="grid">
+<div class="game g1" onclick="goGame('التفاحة 🍎')"><div class="ic">🍎</div><b>التفاحة</b><small>اجمع واكسب نقاط</small></div>
+<div class="game g2" onclick="goGame('الماتشات ⚽')"><div class="ic">⚽</div><b>الماتشات</b><small>توقع النتيجة</small></div>
+<div class="game g3" onclick="goGame('السلوتس 🎰')"><div class="ic">🎰</div><b>السلوتس</b><small>لف واكسب الكبير</small></div>
+<div class="game g4" onclick="goGame('الطيارة ✈️')"><div class="ic">✈️</div><b>الطيارة</b><small>طير واجمع الهدايا</small></div>
 </div>
-<div id="dep" class="dep">
-<button onclick="goHome()" style="border:none;background:none;font-size:20px">➜ رجوع</button>
-<h2 style="text-align:center;color:#0b4f9c;margin:8px 0">إعادة تعبئة الحساب</h2>
-<div style="background:#fff;border-radius:12px;padding:14px;text-align:center"><div style="font-size:12px;color:#666">حوّل على الرقم ده</div><div style="font-size:24px;font-weight:900;color:#0b4f9c">1928429697</div><div id="sel" style="font-weight:bold;margin-top:5px">اختار مربع الدفع تحت</div></div>
-<div class="mgrid" id="methods"></div>
-<input id="amt" type="number" value="10" style="width:100%;padding:12px;border:1px solid #bbb;border-radius:9px;text-align:center;font-weight:bold;font-size:16px;margin:8px 0">
-<button class="big" onclick="confirmDep()">تأكيد الإيداع</button>
-</div>
+
+<h2>⚽ ماتشات النهاردة <a href="#" onclick="goGame('الماتشات');return false">الكل ›</a></h2>
+
+<div class="match"><div class="head"><span>اليوم • الدوري المصري</span><span>9:00 م</span></div><div class="teams"><span>الأهلي</span><span class="vs">VS</span><span>الزمالك</span></div><div class="odds"><div class="odd" onclick="pick(this)">1<b>2.10</b></div><div class="odd" onclick="pick(this)">X<b>3.00</b></div><div class="odd" onclick="pick(this)">2<b>3.40</b></div></div></div>
+
+<div class="match"><div class="head"><span>اليوم • الدوري الإنجليزي</span><span>10:30 م</span></div><div class="teams"><span>ليفربول</span><span class="vs">VS</span><span>مان سيتي</span></div><div class="odds"><div class="odd" onclick="pick(this)">1<b>2.40</b></div><div class="odd" onclick="pick(this)">X<b>3.20</b></div><div class="odd" onclick="pick(this)">2<b>2.80</b></div></div></div>
+
+<div class="match"><div class="head"><span>غداً • دوري الأبطال</span><span>10:00 م</span></div><div class="teams"><span>ريال مدريد</span><span class="vs">VS</span><span>برشلونة</span></div><div class="odds"><div class="odd" onclick="pick(this)">1<b>2.20</b></div><div class="odd" onclick="pick(this)">X<b>3.10</b></div><div class="odd" onclick="pick(this)">2<b>3.00</b></div></div></div>
+
+<div class="promo" onclick="goGame('العروض')"><div><b>🎁 عرض الافتتاح</b><small>سجل بجوجل وابدأ اللعب على طول</small></div><span>🎁</span></div>
+
 <div class="nav">
-<a href="index.html" style="color:#f26522;font-weight:bold"><span style="font-size:18px">🔥</span><br>رهان</a>
-<a href="games.html"><span style="color:#f9a825;font-size:18px">★</span><br>المفضلة</a>
-<a href="apple.html"><div class="mid"><svg width="25" height="25" viewBox="0 0 24 24" fill="white"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/></svg></div>القسيمة</a>
-<a href="games.html"><span style="font-size:18px">◷</span><br>التاريخ</a>
-<a href="index.html"><span style="font-size:18px">⌂</span><br>الرئيسية</a>
+<a href="index.html" class="on"><i>🏠</i>الرئيسية</a>
+<a href="#" onclick="goGame('الماتشات');return false"><i>⚽</i>الماتشات</a>
+<a href="#" onclick="goGame('الألعاب');return false"><i>🎮</i>الألعاب</a>
+<a href="login.html"><i>👤</i>حسابي</a>
 </div>
+
 <script>
-function showBal(){document.getElementById('bal').textContent=parseFloat(localStorage.getItem('novara_balance')||0).toFixed(2)}
-if(localStorage.getItem('novara_logged')){document.getElementById('authBtns').style.display='none';document.getElementById('balPill').style.display='flex'}
-showBal();
-function openLogin(){document.getElementById('loginBox').style.display='block'}
-function doLogin(){if(document.getElementById('phone').value.length<10)return alert('اكتب رقم موبايل صح');localStorage.setItem('novara_logged','1');document.getElementById('authBtns').style.display='none';document.getElementById('loginBox').style.display='none';document.getElementById('balPill').style.display='flex';showBal()}
-let r2=[["⚽","كرة قدم"],["🎾","تنس"],["🏀","سلة"],["🏒","هوكي"],["🎮","ألعاب"],["🎲","كل الألعاب"]];
-document.getElementById('r2').innerHTML=r2.map(x=>'<div><span>'+x[0]+'</span>'+x[1]+'</div>').join('');
-let cs=[["👑","#8d6e00","Royal<br>Crystals"],["🔥","#3e2723","Burning<br>Hot"],["◆","#1565c0","Crystal"],["↗","#b71c1c","Crash"],["▦","#1a73e8","كل الألعاب"]];
-document.getElementById('cs').innerHTML=cs.map(x=>'<a href="'+(x[2].includes('كل')?'games.html':'apple.html')+'"><div class="circ" style="background:'+x[1]+'">'+x[0]+'</div>'+x[2]+'</a>').join('');
-let meth=[["Vodafone","#e60000"],["Orange Cash","#ff7a00"],["Etisalat","#00a651"],["Instapay","#1565c0"],["telda","#6a1b9a"],["BinancePay","#b28704"]];
-let chosen="";document.getElementById('methods').innerHTML=meth.map((m,i)=>'<div class="msq" id="m'+i+'" onclick="pickM('+i+',\''+m[0]+'\')" style="background:'+m[1]+'">'+m[0]+'<small style="background:#fff;color:#000;padding:2px 7px;border-radius:8px;margin-top:5px;font-size:9px">FAST</small></div>').join('');
-function pickM(i,n){chosen=n;document.querySelectorAll('.msq').forEach(e=>e.classList.remove('sel'));document.getElementById('m'+i).classList.add('sel');document.getElementById('sel').textContent='هتدفع عن طريق: '+n+' على 1928429697'}
-function goDep(){document.getElementById('home').style.display='none';document.getElementById('dep').style.display='block';scrollTo(0,0)}
-function goHome(){document.getElementById('dep').style.display='none';document.getElementById('home').style.display='block';scrollTo(0,0)}
-function confirmDep(){if(!chosen)return alert('اختار وسيلة دفع الأول');let a=parseInt(document.getElementById('amt').value||0);if(a<10)return alert('أقل إيداع 10 ج');let b=parseFloat(localStorage.getItem('novara_balance')||0)+a;localStorage.setItem('novara_balance',b);showBal();alert('تم إيداع '+a+' ج ✅')}
+let logged=localStorage.getItem('novara_logged')=='1';
+let name=localStorage.getItem('novara_name')||'';
+let phone=localStorage.getItem('novara_phone')||'';
+let box=document.getElementById('userBox');
+if(logged){
+let show=name?name.split(' ')[0]:phone;
+document.getElementById('hi').innerHTML='اهلا بيك يا <span>'+show+'</span> 🔥';
+box.innerHTML='<span class="bal">💰 0.00 EGP</span><span class="avatar">'+show.charAt(0).toUpperCase()+'</span>';
+}else{
+box.innerHTML='<span class="bal">💰 0.00</span><button class="loginbtn" onclick="location.href=\'login.html\'">تسجيل الدخول</button>';
+}
+function showMsg(t){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';window.scrollTo(0,0)}
+function goGame(n){
+if(!logged){location.href='login.html';return}
+showMsg('تمام يا بطل ✅ '+n+' هتفتح هنا قريب جداً، بنجهزها ليك');
+}
+function pick(el){
+document.querySelectorAll('.odd').forEach(o=>o.style.background='#f2f6fb');
+el.style.background='#dbeafe';
+if(!logged){location.href='login.html';return}
+showMsg('اخترت '+el.innerText.replace(/\n/g,' ')+' ✅ استنى فتح التوقعات');
+}
 </script></body></html>
