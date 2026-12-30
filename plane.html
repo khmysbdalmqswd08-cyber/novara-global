@@ -2,152 +2,208 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aviator | NOVARA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;padding-bottom:20px}
-header{background:#141414;border-bottom:1px solid #222;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#e4051d;font-weight:900;font-style:italic;font-size:22px}
-.bal{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:7px 12px;font-size:13px}
-.dep{background:#28a745;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:13px;text-decoration:none}
-.wrap{max-width:980px;margin:auto;padding:10px}
-.toprow{display:flex;justify-content:space-between;font-size:12px;color:#aaa;margin:6px 2px 10px}
-.hist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chip{font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;background:#2a2a3a;color:#9db4ff}
-.chip.win{background:#1e2f4a;color:#7fb3ff}.chip.lose{background:#2a1e2e;color:#c77dff}.chip.big{background:#1a3320;color:#69f0ae}
-.main{display:flex;gap:10px}
-.game{flex:1;min-width:0}
-.box{background:#000;border:1px solid #222;border-radius:12px;overflow:hidden}
-#cv{width:100%;height:320px;display:block;background:#000}
-.betpanel{background:#141414;border:1px solid #262626;border-radius:12px;padding:12px;margin-top:10px}
-.betrow{display:flex;gap:8px;align-items:center}
-.betrow button{width:44px;height:44px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;font-size:20px;cursor:pointer}
-.betrow input{flex:1;background:#000;border:1px solid #333;color:#fff;border-radius:10px;padding:12px;text-align:center;font-size:17px;outline:none}
-.quick{display:flex;gap:6px;margin:10px 0}
-.quick button{flex:1;background:#222;color:#ccc;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px;cursor:pointer}
-.big{width:100%;padding:16px;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;background:#28a745;color:#fff}
-.big.cash{background:#e4051d}
-.side{width:300px;background:#141414;border:1px solid #262626;border-radius:12px;padding:12px;flex-shrink:0}
-.side h3{font-size:13px;display:flex;justify-content:space-between;margin-bottom:10px}
-.side h3 span{color:#888;font-weight:normal}
-.betline{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #222;font-size:12px}
-.betline .mult{background:#1e3a5f;color:#7fb3ff;padding:3px 8px;border-radius:6px;font-weight:bold}
-.betline .win{color:#28a745;font-weight:bold}
-.betline.me{background:#1a2f1a;border-radius:8px}
-.total{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;color:#aaa}
-#toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
-@media(max-width:760px){.main{flex-direction:column}.side{width:100%}#cv{height:250px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0d1530;color:#fff;padding-bottom:20px}
+header{background:#0a1024;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#e4051d;font-weight:900;font-style:italic;font-size:20px}
+.bal{background:#1a2456;border-radius:8px;padding:7px 12px;font-size:13px}
+.wrap{max-width:700px;margin:auto;padding:10px}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;background:#2a3a7a;color:#9db4ff}
+.box{background:#000;border-radius:12px;overflow:hidden}
+#cv{width:100%;height:240px;display:block}
+#next{text-align:center;color:#9db4ff;font-size:13px;margin:8px 0}
+.panel{display:flex;gap:8px;background:#121a3d;padding:8px;border-radius:10px;margin-top:10px}
+.btns{flex:1;display:flex;flex-direction:column;gap:8px}
+.auto{background:transparent;border:1px solid #e67e22;color:#e67e22;border-radius:8px;padding:10px;font-size:12px;font-weight:bold;cursor:pointer}
+.big{background:#f26522;color:#fff;border:none;border-radius:8px;padding:20px 6px;font-weight:bold;font-size:15px;cursor:pointer}
+.big.cash{background:#28a745}
+.big.wait{background:#555}
+.inp{flex:1.3}
+.amount{display:flex;background:#fff;border-radius:6px;overflow:hidden;align-items:center}
+.amount input{flex:1;border:none;text-align:center;font-weight:bold;font-size:16px;padding:11px;outline:none}
+.amount span{color:#000;font-size:11px;font-weight:bold;padding:0 6px}
+.amount button{background:#fff;border:none;font-size:18px;padding:0 10px;color:#000}
+.q{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.q button{background:#232f6b;color:#fff;border:none;padding:11px 4px;border-radius:6px;font-size:13px}
+.stats{display:flex;margin-top:12px;border-radius:8px;overflow:hidden;text-align:center;font-size:12px;color:#fff}
+.stats div{flex:1;padding:12px 4px;background:linear-gradient(90deg,#a4161a,#f26522)}
+.stats b{display:block;font-size:15px;margin-top:4px}
+.table{margin-top:10px;background:#0a1024;border-radius:10px;overflow:hidden}
+.table .head,.table .line{display:flex;justify-content:space-between;padding:9px 10px;font-size:12px;border-bottom:1px solid #1e2a5a}
+.table .head{color:#8ea0d8;font-weight:bold}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:12px 22px;border-radius:24px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<header>
-<a href="games.html" style="background:#222;color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:bold">➜ رجوع</a>
-<div class="logo">Aviator</div>
-<div style="display:flex;gap:8px;align-items:center"><div class="bal">💰 <b class="balVal">1000</b> ج</div><a class="dep" href="auth.html">إيداع</a></div>
-</header>
+<header><a href="games.html" style="color:#fff;text-decoration:none;background:#1a2456;padding:7px 12px;border-radius:8px;font-size:13px">➜ رجوع</a><div class="logo">Aviator</div><div class="bal">💰 <b class="balVal">1000</b> ج</div></header>
 <div class="wrap">
-<div class="toprow"><span>🎮 NOVARA Aviator</span><span>Provably Fair • Powered by NOVARA</span></div>
 <div class="hist" id="hist"></div>
-<div class="main">
-<div class="game">
-<div class="box"><canvas id="cv" width="900" height="340"></canvas></div>
-<div class="betpanel">
-<div class="betrow"><button onclick="chg(-10)">−</button><input id="bet" type="number" value="100"><button onclick="chg(10)">+</button></div>
-<div class="quick"><button onclick="setBet(20)">20</button><button onclick="setBet(50)">50</button><button onclick="setBet(100)">100</button><button onclick="setBet(500)">500</button><button onclick="setBet(1000)">1000</button></div>
-<button class="big" id="btn" onclick="action()">BET • 100 ج</button>
-<div id="msg" style="text-align:center;color:#888;font-size:12px;margin-top:10px">حط مبلغك ودوس BET، واسحب قبل ما الطيارة تطير</div>
-<div style="display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:12px;color:#aaa"><label><input type="checkbox" id="autoCash"> سحب تلقائي</label><label><input type="checkbox"> رهان تلقائي</label></div>
+<div class="box"><canvas id="cv" width="800" height="300"></canvas></div>
+<div id="next">...</div>
+
+<div class="panel">
+<div class="btns"><button class="auto" onclick="toast('التشغيل التلقائي تجريبي')">تمكين التشغيل التلقائي</button><button class="big" id="btn1" onclick="act(1)">وضع الرهان</button></div>
+<div class="inp"><div class="amount"><span>EGP</span><input id="bet1" type="number" value="100"><button onclick="setB(1,0)">×</button></div>
+<div class="q"><button onclick="setB(1,10)">10</button><button onclick="setB(1,50)">50</button><button onclick="setB(1,100)">100</button><button onclick="setB(1,400)">400</button><button onclick="setB(1,1000)">1000</button><button onclick="setB(1,5000)">5000</button></div></div>
 </div>
+
+<div class="panel">
+<div class="btns"><button class="auto" onclick="toast('التشغيل التلقائي تجريبي')">تمكين التشغيل التلقائي</button><button class="big" id="btn2" onclick="act(2)">وضع الرهان</button></div>
+<div class="inp"><div class="amount"><span>EGP</span><input id="bet2" type="number" value="20"><button onclick="setB(2,0)">×</button></div>
+<div class="q"><button onclick="setB(2,10)">10</button><button onclick="setB(2,50)">50</button><button onclick="setB(2,100)">100</button><button onclick="setB(2,400)">400</button><button onclick="setB(2,1000)">1000</button><button onclick="setB(2,5000)">5000</button></div></div>
 </div>
-<div class="side">
-<h3>ALL BETS <span id="betsCount">731</span></h3>
-<div id="bets"></div>
-<div class="total"><span>المجموع</span><b id="totalWin">0 ج</b></div>
-<div class="total"><span>الكاش أوت</span><b id="cashCount">0/0</b></div>
+
+<div class="stats">
+<div>عدد رهاناتك<b id="cnt">0</b></div>
+<div>مجموع رهاناتك<b id="totBet">0 EGP</b></div>
+<div>مجموع ربحك<b id="totWin">0 EGP</b></div>
 </div>
+
+<div class="table">
+<div class="head"><span>المستخدم</span><span>الفرص</span><span>الرهان</span><span>الأرباح</span></div>
+<div id="myBets"><div class="line"><span>انت</span><span>x0</span><span>0 EGP</span><span>0 EGP</span></div></div>
 </div>
+<div id="msg" style="text-align:center;color:#9db4ff;font-size:12px;margin-top:10px">العداد بيعد لوحده حتى لو ملعبتش</div>
 </div>
 <div id="toast"></div><script>
 function getBal(){return parseInt(localStorage.getItem('novara_balance')||'1000')}
 function setBal(v){localStorage.setItem('novara_balance',v);document.querySelectorAll('.balVal').forEach(e=>e.textContent=v)}
 setBal(getBal());
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function chg(v){let i=document.getElementById('bet');i.value=Math.max(10,(parseInt(i.value)||100)+v);updBtn()}
-function setBet(v){document.getElementById('bet').value=v;updBtn()}
-function updBtn(){if(!flying)document.getElementById('btn').textContent='BET • '+(document.getElementById('bet').value||0)+' ج'}
-document.getElementById('bet').addEventListener('input',updBtn);
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function setB(n,v){document.getElementById('bet'+n).value=v==0?'':v}
 let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-let flying=false,cashed=false,betAmt=0,crashAt=2,start=0,points=[];
-const names=['a***1','m***4','s***2','k***9','o***3','h***7','r***5','d***8','f***6','y***0'];
-function addHist(v){let h=document.getElementById('hist');let d=document.createElement('span');d.className='chip '+(v>=10?'big':v>=2?'win':'lose');d.textContent=v.toFixed(2)+'x';h.prepend(d);while(h.children.length>14)h.lastChild.remove()}
-[2.61,1.24,2.14,1.08,3.45,5.20,1.62,1.21,10.4,1.45].reverse().forEach(v=>addHist(v));
-function makeBets(m,me){
-let box=document.getElementById('bets');box.innerHTML='';let total=0,c=0;let list=[];
-for(let i=0;i<9;i++){let amt=[20,50,100,100,200,500][Math.floor(Math.random()*6)];let cm=+(1.1+Math.random()*Math.max(0.4,m-0.8)).toFixed(2);list.push({n:names[Math.floor(Math.random()*names.length)],amt:amt,cm:cm,win:Math.floor(amt*cm),me:false});total+=Math.floor(amt*cm);c++}
-if(me){list.unshift({n:'انت',amt:betAmt,cm:m,win:Math.floor(betAmt*m),me:true});total+=Math.floor(betAmt*m);c++}
-list.forEach(b=>{box.innerHTML+='<div class="betline '+(b.me?'me':'')+'"><span>'+b.n+'</span><span style="color:#888">'+b.amt+' ج</span><span class="mult">'+b.cm+'x</span><span class="win">'+b.win+' ج</span></div>'});
-document.getElementById('totalWin').textContent=total.toLocaleString()+' ج';
-document.getElementById('cashCount').textContent=c+'/'+list.length;
-document.getElementById('betsCount').textContent=700+Math.floor(Math.random()*120);
-}
-makeBets(1.5,false);
-function drawPlane(x,y,ang,t){
-ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+let phase='wait',crashAt=2,startT=0,pts=[],round=0;
+let bets=[null,null],myCnt=0,myBetSum=0,myWinSum=0;
+function addHist(v){let h=document.getElementById('hist');let d=document.createElement('span');d.className='chip';d.textContent=v.toFixed(2)+'x';h.prepend(d);while(h.children.length>12)h.lastChild.remove()}
+[2.61,1.24,2.14,1.08,3.45,5.2,1.62].reverse().forEach(addHist);
+function plane(x,y,a,t){
+ctx.save();ctx.translate(x,y);ctx.rotate(a);
 ctx.fillStyle='#b71c1c';ctx.beginPath();ctx.moveTo(-38,-2);ctx.lineTo(-52,-22);ctx.lineTo(-40,-24);ctx.lineTo(-26,-6);ctx.closePath();ctx.fill();
-ctx.beginPath();ctx.moveTo(-38,4);ctx.lineTo(-52,12);ctx.lineTo(-42,14);ctx.lineTo(-28,6);ctx.closePath();ctx.fill();
 let g=ctx.createLinearGradient(-45,-12,45,12);g.addColorStop(0,'#c62828');g.addColorStop(1,'#e53935');ctx.fillStyle=g;
 ctx.beginPath();ctx.moveTo(-45,-4);ctx.quadraticCurveTo(-40,-13,0,-14);ctx.quadraticCurveTo(35,-14,46,-4);ctx.quadraticCurveTo(48,2,42,6);ctx.quadraticCurveTo(10,13,-30,10);ctx.quadraticCurveTo(-44,8,-45,-4);ctx.closePath();ctx.fill();
 ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-42,4);ctx.quadraticCurveTo(0,10,44,2);ctx.quadraticCurveTo(0,13,-42,8);ctx.closePath();ctx.fill();
 ctx.fillStyle='#0d2b45';ctx.beginPath();ctx.ellipse(28,-10,14,7,-0.15,0,7);ctx.fill();
-ctx.fillStyle='#8ec9ff';ctx.beginPath();ctx.ellipse(31,-11,6,3,-0.15,0,7);ctx.fill();
-ctx.fillStyle='#102a43';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(12-i*11,-6,2.4,0,7);ctx.fill()}
 ctx.fillStyle='#8e0000';ctx.beginPath();ctx.moveTo(-4,8);ctx.lineTo(-16,26);ctx.lineTo(-6,27);ctx.lineTo(8,10);ctx.closePath();ctx.fill();
-ctx.fillStyle='#111';ctx.beginPath();ctx.arc(4,20,5,0,7);ctx.fill();
-ctx.fillStyle='rgba(255,255,255,0.22)';ctx.beginPath();ctx.arc(48,0,18,0,7);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(48,0,18,0,7);ctx.fill();
 ctx.save();ctx.translate(48,0);ctx.rotate(t*28);ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(0,-13,3,13,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,13,3,13,0,0,7);ctx.fill();ctx.restore();
-ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(46,0,4,0,7);ctx.fill();
 ctx.restore();
 }
-function draw(m,pts,crashed,t){
-ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-let rg=ctx.createRadialGradient(180,260,20,180,260,520);rg.addColorStop(0,'rgba(228,5,29,0.14)');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,cv.width,cv.height);
-ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=1;
-for(let x=0;x<=cv.width;x+=90){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke()}
-for(let y=0;y<=cv.height;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke()}
-if(pts.length>1){
-ctx.beginPath();ctx.strokeStyle=crashed?'#e4051d':'#ff2a3c';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#e4051d';ctx.shadowBlur=10;
-ctx.moveTo(pts[0].x,pts[0].y);for(let p of pts)ctx.lineTo(p.x,p.y);ctx.stroke();ctx.shadowBlur=0;
-let last=pts[pts.length-1],prev=pts[Math.max(0,pts.length-2)];drawPlane(last.x,last.y,Math.atan2(last.y-prev.y,last.x-prev.x),t);
-}else drawPlane(90,cv.height-60,-0.35,0);
-ctx.font='900 56px Arial';ctx.textAlign='center';ctx.fillStyle=crashed?'#e4051d':'#fff';ctx.fillText(m.toFixed(2)+'x',cv.width/2,66);
-if(crashed){ctx.font='bold 20px Arial';ctx.fillStyle='#ff8a80';ctx.fillText('FLY AWAY!',cv.width/2,98)}
+function draw(m,cr,t){
+ctx.clearRect(0,0,800,300);ctx.fillStyle='#0b1220';ctx.fillRect(0,0,800,300);
+ctx.strokeStyle='rgba(255,255,255,.08)';for(let x=0;x<800;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,300);ctx.stroke()}for(let y=0;y<300;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}
+if(pts.length>1){ctx.beginPath();ctx.strokeStyle=cr?'#e4051d':'#ff2a3c';ctx.lineWidth=5;ctx.lineCap='round';ctx.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();let l=pts[pts.length-1],p=pts[pts.length-2];plane(l.x,l.y,Math.atan2(l.y-p.y,l.x-p.x),t)}else plane(90,240,-0.35,0);
+ctx.font='900 52px Arial';ctx.textAlign='center';ctx.fillStyle=cr?'#e4051d':'#fff';ctx.fillText(m.toFixed(2)+'x',400,62);
 }
-draw(1,[],false,0);
-function action(){if(!flying)startRound();else cashOut()}
-function startRound(){
-let b=parseInt(document.getElementById('bet').value||0);
-if(b<10){toast('أقل رهان 10 جنيه');return}
-if(b>getBal()){toast('رصيدك مش كفاية');return}
-betAmt=b;setBal(getBal()-b);flying=true;cashed=false;points=[];start=Date.now();
-crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;
-let btn=document.getElementById('btn');btn.className='big cash';
-document.getElementById('msg').textContent='الطيارة طايرة... اسحب في الوقت الصح';
+function updStats(){document.getElementById('cnt').textContent=myCnt;document.getElementById('totBet').textContent=myBetSum+' EGP';document.getElementById('totWin').textContent=myWinSum+' EGP'}
+function addRow(mult,amt,win,cashed){
+let box=document.getElementById('myBets');if(myCnt==1)box.innerHTML='';
+box.innerHTML='<div class="line"><span>انت</span><span style="color:'+(cashed?'#7fb3ff':'#ff8a80')+'">'+(cashed?mult.toFixed(2)+'x':'x0')+'</span><span>'+amt+' EGP</span><span style="color:'+(win?'#28a745':'#ff8a80')+'">'+win+' EGP</span></div>'+box.innerHTML;
+}
+function btnText(i,m){
+let b=document.getElementById('btn'+(i+1));
+if(!bets[i]){b.className='big';b.textContent='وضع الرهان'}
+else if(phase=='wait'){b.className='big wait';b.textContent='في الانتظار...'}
+else if(phase=='fly'&&!bets[i].cashed){b.className='big cash';b.textContent='سحب • '+Math.floor(bets[i].amt*m)+' EGP'}
+else{b.className='big wait';b.textContent='كسبت!'}
+}
+function act(i){
+let inp=document.getElementById('bet'+(i+1));
+if(phase=='wait'&&!bets[i]){
+let amt=parseInt(inp.value||0);if(amt<10){toast('أقل رهان 10');return}if(amt>getBal()){toast('رصيدك مش كفاية');return}
+setBal(getBal()-amt);bets[i]={amt:amt,cashed:false};myCnt++;myBetSum+=amt;updStats();btnText(i,1);toast('اتحط رهان '+amt+' ج');
+}else if(phase=='fly'&&bets[i]&&!bets[i].cashed){
+let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;let win=Math.floor(bets[i].amt*m);
+bets[i].cashed=true;bets[i].win=win;bets[i].mult=m;setBal(getBal()+win);myWinSum+=win;updStats();btnText(i,m);toast('كسبت '+win+' ج 🎉');
+}
+}
+function waitLoop(){
+phase='wait';pts=[];draw(1,false,0);let c=3;document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...';btnText(0,1);btnText(1,1);
+let iv=setInterval(()=>{c--;if(c<=0){clearInterval(iv);flyLoop()}else document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...'},1000);
+}
+function flyLoop(){
+phase='fly';round++;startT=Date.now();crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;
+document.getElementById('next').textContent='الطيارة طايرة... ✈️';
 function loop(){
-let el=(Date.now()-start)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
-let prog=Math.min(el/8,1);points.push({x:90+prog*(cv.width-200),y:cv.height-60-prog*(cv.height-150)-Math.sin(el*1.4)*5});
-draw(m,points,false,el);btn.textContent='CASH OUT • '+Math.floor(betAmt*m)+' ج ('+m.toFixed(2)+'x)';
-if(document.getElementById('autoCash').checked&&m>=2)cashOut();
-if(m>=crashAt){flying=false;draw(crashAt,points,true,el);btn.className='big';btn.textContent='BET • '+betAmt+' ج';document.getElementById('msg').textContent=cashed?'كسبت خلاص':'وقعت! خسرت '+betAmt+' ج';addHist(crashAt);makeBets(crashAt,cashed);return}
+let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
+let pr=Math.min(el/8,1);pts.push({x:90+pr*620,y:240-pr*160-Math.sin(el*1.4)*4});
+draw(m,false,el);btnText(0,m);btnText(1,m);
+if(m>=crashAt){
+phase='crash';draw(crashAt,true,el);addHist(crashAt);
+bets.forEach((b,i)=>{if(b&&!b.cashed)addRow(crashAt,b.amt,0,false);if(b&&b.cashed)addRow(b.mult,b.amt,b.win,true)});
+bets=[null,null];document.getElementById('next').textContent='وقعت عند '+crashAt.toFixed(2)+'x 💥';
+setTimeout(waitLoop,1800);return;
+}
 requestAnimationFrame(loop);
 }loop();
 }
-function cashOut(){
-if(!flying||cashed)return;cashed=true;let el=(Date.now()-start)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
-let win=Math.floor(betAmt*m);setBal(getBal()+win);
-document.getElementById('msg').textContent='كسبت '+win+' ج عند '+m.toFixed(2)+'x 🎉';toast('كسبت '+win+' جنيه 🎉');
-document.getElementById('btn').textContent='كسبت '+win+' ج ✅';makeBets(m,true);
+waitLoop();
+</script>
+</body>
+</html>function plane(x,y,a,t){
+ctx.save();ctx.translate(x,y);ctx.rotate(a);
+ctx.fillStyle='#b71c1c';ctx.beginPath();ctx.moveTo(-38,-2);ctx.lineTo(-52,-22);ctx.lineTo(-40,-24);ctx.lineTo(-26,-6);ctx.closePath();ctx.fill();
+let g=ctx.createLinearGradient(-45,-12,45,12);g.addColorStop(0,'#c62828');g.addColorStop(1,'#e53935');ctx.fillStyle=g;
+ctx.beginPath();ctx.moveTo(-45,-4);ctx.quadraticCurveTo(-40,-13,0,-14);ctx.quadraticCurveTo(35,-14,46,-4);ctx.quadraticCurveTo(48,2,42,6);ctx.quadraticCurveTo(10,13,-30,10);ctx.quadraticCurveTo(-44,8,-45,-4);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-42,4);ctx.quadraticCurveTo(0,10,44,2);ctx.quadraticCurveTo(0,13,-42,8);ctx.closePath();ctx.fill();
+ctx.fillStyle='#0d2b45';ctx.beginPath();ctx.ellipse(28,-10,14,7,-0.15,0,7);ctx.fill();
+ctx.fillStyle='#8e0000';ctx.beginPath();ctx.moveTo(-4,8);ctx.lineTo(-16,26);ctx.lineTo(-6,27);ctx.lineTo(8,10);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(48,0,18,0,7);ctx.fill();
+ctx.save();ctx.translate(48,0);ctx.rotate(t*28);ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(0,-13,3,13,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,13,3,13,0,0,7);ctx.fill();ctx.restore();
+ctx.restore();
 }
+function draw(m,cr,t){
+ctx.clearRect(0,0,800,300);ctx.fillStyle='#0b1220';ctx.fillRect(0,0,800,300);
+ctx.strokeStyle='rgba(255,255,255,.08)';for(let x=0;x<800;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,300);ctx.stroke()}for(let y=0;y<300;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}
+if(pts.length>1){ctx.beginPath();ctx.strokeStyle=cr?'#e4051d':'#ff2a3c';ctx.lineWidth=5;ctx.lineCap='round';ctx.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();let l=pts[pts.length-1],p=pts[pts.length-2];plane(l.x,l.y,Math.atan2(l.y-p.y,l.x-p.x),t)}else plane(90,240,-0.35,0);
+ctx.font='900 52px Arial';ctx.textAlign='center';ctx.fillStyle=cr?'#e4051d':'#fff';ctx.fillText(m.toFixed(2)+'x',400,62);
+}
+function updStats(){document.getElementById('cnt').textContent=myCnt;document.getElementById('totBet').textContent=myBetSum+' EGP';document.getElementById('totWin').textContent=myWinSum+' EGP'}
+function addRow(mult,amt,win,cashed){
+let box=document.getElementById('myBets');if(myCnt==1)box.innerHTML='';
+box.innerHTML='<div class="line"><span>انت</span><span style="color:'+(cashed?'#7fb3ff':'#ff8a80')+'">'+(cashed?mult.toFixed(2)+'x':'x0')+'</span><span>'+amt+' EGP</span><span style="color:'+(win?'#28a745':'#ff8a80')+'">'+win+' EGP</span></div>'+box.innerHTML;
+}
+function btnText(i,m){
+let b=document.getElementById('btn'+(i+1));
+if(!bets[i]){b.className='big';b.textContent='وضع الرهان'}
+else if(phase=='wait'){b.className='big wait';b.textContent='في الانتظار...'}
+else if(phase=='fly'&&!bets[i].cashed){b.className='big cash';b.textContent='سحب • '+Math.floor(bets[i].amt*m)+' EGP'}
+else{b.className='big wait';b.textContent='كسبت!'}
+}
+function act(i){
+let inp=document.getElementById('bet'+(i+1));
+if(phase=='wait'&&!bets[i]){
+let amt=parseInt(inp.value||0);if(amt<10){toast('أقل رهان 10');return}if(amt>getBal()){toast('رصيدك مش كفاية');return}
+setBal(getBal()-amt);bets[i]={amt:amt,cashed:false};myCnt++;myBetSum+=amt;updStats();btnText(i,1);toast('اتحط رهان '+amt+' ج');
+}else if(phase=='fly'&&bets[i]&&!bets[i].cashed){
+let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;let win=Math.floor(bets[i].amt*m);
+bets[i].cashed=true;bets[i].win=win;bets[i].mult=m;setBal(getBal()+win);myWinSum+=win;updStats();btnText(i,m);toast('كسبت '+win+' ج 🎉');
+}
+}
+function waitLoop(){
+phase='wait';pts=[];draw(1,false,0);let c=3;document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...';btnText(0,1);btnText(1,1);
+let iv=setInterval(()=>{c--;if(c<=0){clearInterval(iv);flyLoop()}else document.getElementById('next').textContent='الجولة الجاية بعد '+c+' ثواني...'},1000);
+}
+function flyLoop(){
+phase='fly';round++;startT=Date.now();crashAt=1.05+Math.pow(Math.random(),1.8)*8;if(Math.random()<0.12)crashAt=1.01+Math.random()*0.15;
+document.getElementById('next').textContent='الطيارة طايرة... ✈️';
+function loop(){
+let el=(Date.now()-startT)/1000;let m=1+el*el*0.16+el*0.22;if(m>30)m=30+(m-30)*0.3;
+let pr=Math.min(el/8,1);pts.push({x:90+pr*620,y:240-pr*160-Math.sin(el*1.4)*4});
+draw(m,false,el);btnText(0,m);btnText(1,m);
+if(m>=crashAt){
+phase='crash';draw(crashAt,true,el);addHist(crashAt);
+bets.forEach((b,i)=>{if(b&&!b.cashed)addRow(crashAt,b.amt,0,false);if(b&&b.cashed)addRow(b.mult,b.amt,b.win,true)});
+bets=[null,null];document.getElementById('next').textContent='وقعت عند '+crashAt.toFixed(2)+'x 💥';
+setTimeout(waitLoop,1800);return;
+}
+requestAnimationFrame(loop);
+}loop();
+}
+waitLoop();
 </script>
 </body>
 </html>
