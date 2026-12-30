@@ -1,38 +1,367 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA</title><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#070707;color:#fff;max-width:430px;margin:auto;padding:16px 16px 90px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.logo{font-size:22px;font-weight:900;font-style:italic}
-.logo span{color:#e8b44a}
-.bal{border:1px solid #e8b44a;color:#e8b44a;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:13px}
-.hero{background:#161006;border:1px solid #e8b44a;border-radius:22px;padding:20px}
-.hero h1{font-size:23px;line-height:1.4}
-.hero h1 span{color:#e8b44a}
-.hero p{color:#bbb;font-size:13px;margin:10px 0 16px;line-height:1.6}
-.row{display:flex;gap:10px}
-.btn{flex:1;text-align:center;text-decoration:none;padding:14px;border-radius:14px;font-weight:900}
-.gold{background:#e8b44a;color:#111}
-.dark{background:#222;color:#fff;border:1px solid #444}
-h2{margin:22px 0 12px;font-size:17px}
-h2 span{color:#e8b44a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g{background:#1a1a1a;border:1px solid #333;border-radius:18px;padding:18px 12px}
-.g .ic{font-size:32px}
-.g b{display:block;margin:8px 0 4px}
-.g small{color:#999;font-size:11px}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#111;border-top:1px solid #333;display:flex;padding:10px}
-.nav a{flex:1;text-align:center;color:#999;text-decoration:none;font-size:11px;font-weight:bold}
-.nav a.on{color:#e8b44a}
-</style></head><body>
-<div class="top"><div class="logo">NOVA<span>RA</span> GLOBAL</div><span class="bal" id="b">0 ج</span></div>
-<div class="hero"><h1>أهلاً بيك في <span>NOVARA</span> اكسب كل يوم 🔥</h1><p>بونص 100% على أول إيداع. سحب سريع فودافون كاش وانستاباي</p><div class="row"><a class="btn gold" href="deposit.html">💰 إيداع</a><a class="btn dark" href="#" onclick="alert('قريباً')">🏧 سحب</a></div></div>
-<h2>🎮 الألعاب <span>النارية</span></h2>
-<div class="grid">
-<div class="g" onclick="alert('سلوتس قريباً')"><div class="ic">🎰</div><b>سلوتس</b><small>جوايز كبيرة</small></div>
-<div class="g" onclick="alert('كراش قريباً')"><div class="ic">🚀</div><b>كراش</b><small>طيّر أرباحك</small></div>
-<div class="g" onclick="alert('مينز قريباً')"><div class="ic">💎</div><b>مينز</b><small>عدي واكسب</small></div>
-<div class="g" onclick="alert('دايس قريباً')"><div class="ic">🎲</div><b>دايس</b><small>حظك اليوم</small></div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b0a">
+<title>NOVARA GLOBAL | Beyond Limits</title>
+<style>
+:root{
+--bg:#080b0a;
+--surface:#111713;
+--surface2:#19231c;
+--line:#28362c;
+--gold:#d6ad55;
+--green:#18b66b;
+--white:#f5f7f5;
+--muted:#89968d;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.header{
+height:70px;background:#0d130f;
+border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 22px;position:sticky;top:0;z-index:10;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:1px}
+.logo-icon{
+width:39px;height:39px;border:2px solid var(--gold);
+border-radius:10px;display:grid;place-items:center;
+color:var(--gold);font-size:22px;
+}
+.logo-name span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:10px}
+.account{
+background:var(--surface2);border:1px solid var(--line);
+padding:10px 14px;border-radius:7px;font-size:12px;font-weight:bold;
+}
+.join{background:var(--gold);color:#10130f;border:0}
+.layout{
+max-width:1650px;margin:auto;padding:14px;
+display:grid;grid-template-columns:220px minmax(0,1fr) 275px;gap:14px;
+}
+.sidebar,.rightbar,.box{
+background:var(--surface);border:1px solid var(--line);
+border-radius:10px;
+}
+.sidebar{padding:13px;height:max-content}
+.side-heading{
+font-size:10px;color:var(--muted);letter-spacing:1.5px;
+font-weight:bold;margin:17px 9px 9px;
+}
+.nav-item{
+display:flex;align-items:center;gap:11px;
+padding:11px 10px;border-radius:7px;
+font-size:13px;color:#c6d0c8;margin-bottom:3px;
+}
+.nav-item:hover,.nav-item.active{
+background:#183426;color:#5de09b;
+}
+.nav-icon{width:21px;text-align:center;font-size:16px}
+.main{min-width:0}
+.hero{
+border:1px solid #65502a;border-radius:12px;
+padding:27px;min-height:205px;overflow:hidden;
+position:relative;
+background:
+radial-gradient(circle at 80% 40%,#31563c 0,transparent 35%),
+linear-gradient(110deg,#121a14,#1b2a1e 60%,#101711);
+}
+.hero:after{
+content:"N";position:absolute;right:30px;top:-70px;
+font-size:260px;font-weight:900;color:#ffffff08;
+}
+.hero-tag{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:35px;margin:13px 0 8px;position:relative;z-index:1}
+.hero p{color:#bdc9bf;font-size:13px;line-height:1.7;max-width:440px}
+.hero-button{
+display:inline-block;margin-top:8px;padding:12px 19px;
+background:var(--gold);color:#10130f;border-radius:6px;
+font-size:11px;font-weight:900;
+}
+.categories{
+display:flex;gap:8px;overflow-x:auto;padding:14px 0;
+scrollbar-width:none;
+}
+.categories a{
+white-space:nowrap;background:var(--surface);
+border:1px solid var(--line);border-radius:7px;
+padding:11px 15px;font-size:11px;font-weight:bold;
+}
+.categories a.active{background:#19452e;border-color:#267b4c;color:#70e8a6}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+margin:16px 0 11px;
+}
+.section-title h2{font-size:16px;margin:0}
+.section-title a{font-size:11px;color:var(--gold)}
+.event{
+background:var(--surface);border:1px solid var(--line);
+border-radius:9px;padding:14px;margin-bottom:10px;
+}
+.event-top{
+display:flex;justify-content:space-between;
+font-size:10px;color:var(--muted);margin-bottom:15px;
+}
+.event-body{
+display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:8px;
+}
+.club{font-size:13px;font-weight:bold}
+.club:last-child{text-align:right}
+.vs{text-align:center;font-size:16px;font-weight:900;color:var(--gold)}
+.event-info{
+text-align:center;color:var(--muted);font-size:9px;margin-top:5px;
+}
+.event-status{
+background:#1c2b21;color:#8bcba4;
+padding:9px;border-radius:6px;margin-top:13px;
+font-size:11px;text-align:center;
+}
+.notice{
+padding:11px 13px;border-radius:7px;
+background:#211d13;border:1px solid #4d4026;
+color:#dfc783;font-size:11px;line-height:1.6;margin:12px 0;
+}
+.game-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.game{
+display:block;padding:16px;min-height:112px;
+background:linear-gradient(140deg,#19251c,#101511);
+border:1px solid var(--line);border-radius:9px;
+transition:.2s;
+}
+.game:hover{border-color:var(--gold);transform:translateY(-2px)}
+.game-icon{font-size:27px}
+.game h3{font-size:13px;margin:10px 0 4px}
+.game p{font-size:10px;color:var(--muted);margin:0}
+.rightbar{padding:15px;height:max-content}
+.rightbar h3{font-size:15px;margin:3px 0 15px}
+.ticket-empty{
+text-align:center;padding:28px 8px;
+color:var(--muted);font-size:12px;line-height:1.8;
+}
+.ticket-empty span{display:block;font-size:30px;margin-bottom:8px}
+.right-card{
+background:#1a241d;border-radius:8px;padding:12px;
+font-size:11px;color:#b9c8bd;line-height:1.7;
+}
+.right-link{
+display:block;text-align:center;margin-top:12px;
+background:var(--gold);color:#111;padding:11px;
+border-radius:6px;font-size:11px;font-weight:bold;
+}
+.info-row{
+display:flex;justify-content:space-between;
+padding:12px 0;border-bottom:1px solid var(--line);
+font-size:11px;color:var(--muted);
+}
+.info-row strong{color:var(--white)}
+.footer{
+text-align:center;padding:25px 12px 35px;
+color:#77837a;font-size:10px;line-height:1.8;
+}
+.mobile-nav{display:none}
+@media(max-width:1100px){
+.layout{grid-template-columns:190px minmax(0,1fr)}
+.rightbar{display:none}
+}
+@media(max-width:700px){
+.header{height:59px;padding:0 10px}
+.logo{font-size:16px;gap:7px}
+.logo-icon{width:32px;height:32px;font-size:18px}
+.account{padding:9px;font-size:10px}
+.layout{display:block;padding:9px}
+.sidebar{display:none}
+.hero{min-height:185px;padding:19px}
+.hero h1{font-size:27px}
+.hero:after{right:0;font-size:180px}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-nav{
+display:flex;position:fixed;bottom:0;left:0;right:0;
+z-index:20;background:#101713;border-top:1px solid var(--line);
+justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+.mobile-nav a{
+display:grid;gap:4px;text-align:center;
+font-size:9px;color:#b9c5bc;
+}
+.mobile-nav b{font-size:18px}
+body{padding-bottom:65px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<a href="index.html" class="logo">
+<span class="logo-icon">N</span>
+<span class="logo-name">NOVARA <span>GLOBAL</span></span>
+</a>
+<div class="header-right">
+<a class="account" href="auth.html">👤 MY ACCOUNT</a>
+<a class="account join" href="auth.html">ACCOUNT</a>
 </div>
-<div class="nav"><a href="index.html" class="on">🏠<br>الرئيسية</a><a href="deposit.html">💰<br>إيداع</a><a href="#" onclick="alert('قريباً')">🎮<br>الألعاب</a><a href="#" onclick="alert('قريباً')">👤<br>حسابي</a></div>
-<script>document.getElementById('b').textContent=(localStorage.getItem('novara_balance')||'0')+' ج'</script>
-</body></html>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<div class="side-heading">MAIN MENU</div>
+<a class="nav-item active" href="index.html"><span class="nav-icon">⌂</span>Home</a>
+<a class="nav-item" href="sports.html"><span class="nav-icon">⚽</span>Sports</a>
+<a class="nav-item" href="games.html"><span class="nav-icon">🎮</span>Games</a>
+<a class="nav-item" href="crash.html"><span class="nav-icon">✈️</span>Crash</a>
+
+<div class="side-heading">SPORTS</div>
+<a class="nav-item" href="sports.html">⚽ Football</a>
+<a class="nav-item" href="sports.html">🏀 Basketball</a>
+<a class="nav-item" href="sports.html">🎾 Tennis</a>
+<a class="nav-item" href="sports.html">🏐 Volleyball</a>
+<a class="nav-item" href="sports.html">🥊 Boxing</a>
+
+<div class="side-heading">NOVARA</div>
+<a class="nav-item" href="auth.html">👤 My Profile</a>
+<a class="nav-item" href="auth.html">💳 My Wallet</a>
+<a class="nav-item" href="auth.html">🎁 Rewards</a>
+<a class="nav-item" href="auth.html">⚙️ Settings</a>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+<div class="hero-tag">WELCOME TO NOVARA GLOBAL</div>
+<h1>BEYOND THE GAME.</h1>
+<p>Sports, gaming and technology unite in one powerful destination. Discover the NOVARA experience.</p>
+<a class="hero-button" href="games.html">EXPLORE NOVARA →</a>
+</section>
+
+<nav class="categories">
+<a class="active" href="index.html">✦ OVERVIEW</a>
+<a href="sports.html">⚽ FOOTBALL</a>
+<a href="sports.html">🏀 BASKETBALL</a>
+<a href="sports.html">🎾 TENNIS</a>
+<a href="games.html">🎮 GAMES</a>
+<a href="crash.html">✈️ CRASH</a>
+</nav>
+
+<div class="section-title">
+<h2>⚽ Sports Center</h2>
+<a href="sports.html">ALL SPORTS →</a>
+</div>
+
+<div class="event">
+<div class="event-top">
+<span>FOOTBALL · MATCH CENTER</span>
+<span>EVENT FEED</span>
+</div>
+<div class="event-body">
+<div class="club">Football events</div>
+<div class="vs">⚽</div>
+<div class="club">Worldwide</div>
+</div>
+<div class="event-status">Connect an authorized sports data provider to display live matches.</div>
+</div>
+
+<div class="event">
+<div class="event-top">
+<span>🏀 BASKETBALL</span>
+<span>EVENT CENTER</span>
+</div>
+<div class="event-body">
+<div class="club">Basketball</div>
+<div class="vs">VS</div>
+<div class="club">Worldwide</div>
+</div>
+<div class="event-status">Live schedules and results will appear here after data integration.</div>
+</div>
+
+<div class="notice">
+NOVARA sports services are being prepared for connection to authorized live data providers. No fabricated match results or odds are displayed.
+</div>
+
+<div class="section-title">
+<h2>🎮 NOVARA Gaming World</h2>
+<a href="games.html">VIEW ALL →</a>
+</div>
+
+<div class="game-grid">
+<a class="game" href="crash.html">
+<div class="game-icon">✈️</div>
+<h3>CRASH FLIGHT</h3>
+<p>Arcade experience</p>
+</a>
+<a class="game" href="games.html">
+<div class="game-icon">🍎</div>
+<h3>APPLE CHALLENGE</h3>
+<p>Strategy and challenge</p>
+</a>
+<a class="game" href="games.html">
+<div class="game-icon">🎯</div>
+<h3>STRATEGY ARENA</h3>
+<p>Think and explore</p>
+</a>
+<a class="game" href="games.html">
+<div class="game-icon">🕹️</div>
+<h3>ARCADE WORLD</h3>
+<p>Entertainment zone</p>
+</a>
+</div>
+
+<div class="section-title">
+<h2>✦ NOVARA GLOBAL</h2>
+</div>
+<div class="event">
+<h3 style="font-size:14px;color:var(--gold)">ONE PLATFORM. ENDLESS POSSIBILITIES.</h3>
+<p style="font-size:12px;color:var(--muted);line-height:1.8">
+Explore a connected world of sports, entertainment and digital technology.
+</p>
+<a href="auth.html" class="account join">OPEN YOUR ACCOUNT</a>
+</div>
+
+</main>
+
+<aside class="rightbar">
+<h3>🎟️ Selection Center</h3>
+<div class="ticket-empty">
+<span>▤</span>
+Your selection center<br>
+will be available when<br>
+sports services are connected.
+</div>
+<div class="right-card">
+<strong style="color:var(--gold)">NOVARA ACCOUNT</strong>
+<br>
+Access your personal account and platform services.
+<a href="auth.html" class="right-link">MY ACCOUNT</a>
+</div>
+<div style="margin-top:20px">
+<div class="info-row"><span>Platform</span><strong>NOVARA</strong></div>
+<div class="info-row"><span>Experience</span><strong>Global</strong></div>
+<div class="info-row"><span>Services</span><strong>Connected soon</strong></div>
+</div>
+</aside>
+
+</div>
+
+<footer class="footer">
+NOVARA GLOBAL · BEYOND LIMITS.<br>
+Sports, Gaming & Technology Platform<br>
+© 2026 NOVARA GLOBAL
+</footer>
+
+<nav class="mobile-nav">
+<a href="index.html"><b>⌂</b>Home</a>
+<a href="sports.html"><b>⚽</b>Sports</a>
+<a href="games.html"><b>🎮</b>Games</a>
+<a href="crash.html"><b>✈️</b>Crash</a>
+<a href="auth.html"><b>👤</b>Account</a>
+</nav>
+
+</body>
+</html>
