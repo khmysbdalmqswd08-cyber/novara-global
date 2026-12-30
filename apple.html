@@ -3,46 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apple Of Fortune</title>
+<title>Apple Of Fortune | NOVARA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:radial-gradient(circle at 85% 10%,#2f9e63 0 18%,transparent 40%),radial-gradient(circle at 10% 25%,#1b7a43 0 15%,transparent 38%),radial-gradient(circle at 50% 90%,#14532d,transparent 55%),linear-gradient(180deg,#06331f,#0d5c33 60%,#08351f);color:#fff;min-height:100vh}
-.top{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:12px}
-.top a{color:#fff;text-decoration:none;background:rgba(0,0,0,.35);padding:5px 9px;border-radius:12px}
-.bal{background:rgba(0,0,0,.45);padding:5px 9px;border-radius:12px}
-.wrap{max-width:400px;margin:auto;padding:0 8px}
-#msg{text-align:center;color:#ffe082;font-size:12px;font-weight:bold;min-height:15px}
-.row{display:flex;gap:4px;align-items:center;margin-bottom:2px;direction:ltr}
-.mult{width:36px;height:12px;border-radius:7px;background:#032414;opacity:.55;flex-shrink:0}
+body{background:radial-gradient(circle at 80% 20%,#1b7a43,transparent 60%),linear-gradient(180deg,#07301d,#0d5c33);color:#fff;min-height:100vh;padding-bottom:10px}
+header{background:rgba(0,0,0,.25);padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.bal{background:rgba(0,0,0,.45);border-radius:8px;padding:5px 9px;font-size:12px}
+.wrap{max-width:380px;margin:auto;padding:6px}
+#msg{text-align:center;color:#ffe082;font-size:12px;font-weight:bold;margin:4px 0;min-height:16px}
+.row{display:flex;gap:7px;align-items:center;margin-bottom:5px;direction:ltr}
+.mult{width:42px;height:14px;border-radius:8px;background:#052e1b;opacity:.65;flex-shrink:0}
 .mult.on{background:#8aff3c;opacity:1}
 .mult.done{background:#2e7d32;opacity:1}
-.cell{flex:1;height:40px;background:transparent;border:none;font-size:40px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.cell.future{filter:brightness(.32) sepia(1) opacity(.55)}
-.cell.mid{filter:sepia(.45) hue-rotate(-28deg) saturate(2.4) brightness(.88)}
-.cell.active{animation:pulse 1s infinite}
-.cell.done{font-size:30px}
-.cell.goodRev{filter:saturate(1.4)}
-.cell.badRev{filter:grayscale(.9) brightness(1.7) opacity(.75)}
-.cell.pickedBad{animation:shake .35s infinite;filter:hue-rotate(-40deg) saturate(2)}
-@keyframes pulse{50%{transform:scale(1.12)}}
-@keyframes shake{25%{transform:translateX(-4px) rotate(-4deg)}75%{transform:translateX(4px) rotate(4deg)}}
+.cell{flex:1;aspect-ratio:1;max-width:54px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:radial-gradient(circle at 35% 30%,#b07a4a,#6d4525 75%);font-size:18px;margin:auto}
+.cell.future{opacity:.45;filter:brightness(.55)}
+.cell.mid{background:radial-gradient(circle at 35% 30%,#ef9a9a,#b71c1c 78%)}
+.cell.active{background:radial-gradient(circle at 35% 30%,#ffab91,#bf360c 78%);animation:pulse 1s infinite}
+.cell.done{background:radial-gradient(circle at 35% 30%,#ffcc80,#ef6c00 78%)}
+.cell.goodRev{background:radial-gradient(circle at 35% 30%,#ef9a9a,#c62828 78%)}
+.cell.badRev{background:radial-gradient(circle,#fff8e1 35%,#d7ccc8 75%);color:#4e342e;font-size:15px}
+.cell.pickedBad{background:radial-gradient(circle at 35% 30%,#ef5350,#7f0000);animation:shake .4s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .mini{display:flex;gap:6px;margin:8px 0 6px}
-.mini button{flex:1;background:#69a8dc;color:#fff;border:none;border-radius:6px;padding:10px 2px;font-size:13px;font-weight:bold}
-.betrow{display:flex;gap:10px;align-items:center}
-.betrow input{flex:1;background:transparent;border:none;border-bottom:2px solid #69a8dc;color:#fff;text-align:center;font-weight:bold;font-size:18px;padding:6px;outline:none}
-.betrow label{background:#69a8dc;border-radius:6px;padding:11px 20px;font-size:13px;font-weight:bold}
-.foot{display:flex;justify-content:space-between;font-size:11px;color:#d6ecff;margin-top:7px;padding:0 2px}
-.big{width:100%;margin-top:7px;background:#69a8dc;color:#fff;border:none;border-radius:8px;padding:12px;font-weight:bold;font-size:15px}
+.mini button{flex:1;background:#5b9bd5;color:#fff;border:none;border-radius:6px;padding:8px 2px;font-size:12px;font-weight:bold}
+.betrow{display:flex;gap:8px;align-items:center;background:rgba(8,25,55,.75);border-radius:8px;padding:7px}
+.betrow label{background:#5b9bd5;border-radius:6px;padding:9px 14px;font-size:12px;font-weight:bold;flex-shrink:0}
+.betrow input{flex:1;min-width:0;background:transparent;border:none;color:#fff;text-align:center;font-weight:bold;font-size:17px;outline:none}
+.foot{display:flex;justify-content:space-between;font-size:11px;color:#cfe8ff;margin-top:7px;padding:0 4px}
+.big{width:100%;margin-top:7px;background:#5b9bd5;color:#fff;border:none;border-radius:8px;padding:12px;font-weight:bold;font-size:15px}
 .big.cash{background:#f26522}
-#toast{position:fixed;top:55px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:10px 18px;border-radius:24px;display:none;z-index:99}
+#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#f5d76e;color:#000;font-weight:bold;padding:10px 18px;border-radius:24px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<div class="top"><a href="games.html">➜ رجوع</a><span style="font-weight:900">🍎 FORTUNE</span><span class="bal">💰 <b class="balVal">1000</b></span></div>
+<header><a href="games.html" style="color:#fff;text-decoration:none;font-size:12px">➜ رجوع</a><div style="font-weight:900;font-size:13px">🍎 FORTUNE</div><div class="bal">💰 <b class="balVal">1000</b></div></header>
 <div class="wrap">
-<div id="msg"></div>
+<div id="msg">حط رهانك ودوس وضع الرهان</div>
 <div id="board"></div>
-<div class="mini"><button onclick="setB(10)">أقل</button><button onclick="half()">X/2</button><button onclick="dbl()">X2</button><button onclick="setB(1000)">أعلى</button></div>
+<div class="mini"><button onclick="setB(1000)">أعلى</button><button onclick="dbl()">X2</button><button onclick="half()">X/2</button><button onclick="setB(10)">أقل</button></div>
 <div class="betrow"><input id="bet" type="number" value="100"><label>الرهان</label></div>
 <button class="big" id="mainBtn" onclick="mainAct()">وضع الرهان</button>
 <div class="foot"><span>⚙️ إعدادات</span><span>⚡ دفعة واحدة</span></div>
@@ -64,27 +63,30 @@ function drawBoard(mode){
 let b=document.getElementById('board');b.innerHTML='';
 for(let r=9;r>=0;r--){
 let row=document.createElement('div');row.className='row';
-let m=document.createElement('div');let mc='mult';
+let m=document.createElement('div');
+let mc='mult';
 if(mode=='idle')mc+=(r==0?' on':'');
 else if(playing)mc+=(r==level?' on':(r<level?' done':''));
 else if(mode=='win')mc+=' done';
 m.className=mc;row.appendChild(m);
 for(let c=0;c<5;c++){
-let btn=document.createElement('button');let isBad=bads[r]&&bads[r].includes(c);let isPick=picked&&picked[0]==r&&picked[1]==c;
+let btn=document.createElement('button');
+let isBad=bads[r]&&bads[r].includes(c);
+let isPick=picked&&picked[0]==r&&picked[1]==c;
 if(mode=='lose'||mode=='win'){
-if(isPick&&isBad){btn.className='cell pickedBad';btn.textContent='🍎'}
-else if(isBad){btn.className='cell badRev';btn.textContent='🍎'}
-else{btn.className='cell goodRev';btn.textContent='🍎'}
+if(isPick&&isBad){btn.className='cell pickedBad';btn.textContent='☠️'}
+else if(isBad){btn.className='cell badRev';btn.textContent='☠️'}
+else{btn.className='cell goodRev'}
 }
 else if(playing){
-if(r<level){btn.className='cell done';btn.textContent='🧔'}
-else if(r==level){btn.className='cell active';btn.textContent='🍎';btn.onclick=()=>pick(r,c)}
-else{btn.className='cell future';btn.textContent='🍎';btn.disabled=true}
+if(r<level){btn.className='cell done';btn.textContent='🍎'}
+else if(r==level){btn.className='cell active';btn.onclick=()=>pick(r,c)}
+else{btn.className='cell future';btn.disabled=true}
 }
 else{
-if(r==0){btn.className='cell done';btn.textContent='🧔'}
-else if(r==1||r==2){btn.className='cell mid';btn.textContent='🍎'}
-else{btn.className='cell future';btn.textContent='🍎'}
+if(r==0){btn.className='cell done';btn.textContent='🍎'}
+else if(r==1||r==2){btn.className='cell mid'}
+else{btn.className='cell future'}
 btn.disabled=true;
 }
 row.appendChild(btn);
@@ -95,4 +97,30 @@ b.appendChild(row);
 function pick(r,c){
 if(!playing||r!=level)return;
 picked=[r,c];
-if(bads[r].includes(c)){playing=false;drawBoard('lose');document.getElementById('msg').textContent='خسرت
+if(bads[r].includes(c)){playing=false;drawBoard('lose');document.getElementById('msg').textContent='خسرت '+betAmt+' ج ☠️';toast('خسرت '+betAmt+' ج');resetBtn();return}
+level++;let win=Math.floor(betAmt*mults[level-1]);
+document.getElementById('msg').textContent='x'+mults[level-1].toFixed(2)+' = '+win+' ج';
+let btn=document.getElementById('mainBtn');btn.className='big cash';btn.textContent='خذ الأرباح • '+win+' EGP';
+drawBoard('play');
+if(level>=10)cashOut();
+}
+function cashOut(){
+if(!playing||level==0)return;
+let win=Math.floor(betAmt*mults[level-1]);setBal(getBal()+win);
+playing=false;drawBoard('win');document.getElementById('msg').textContent='كسبت '+win+' ج 🎉';toast('كسبت '+win+' ج 🎉');resetBtn();
+}
+function resetBtn(){let b=document.getElementById('mainBtn');b.className='big';b.textContent='وضع الرهان'}
+function mainAct(){
+if(playing){cashOut();return}
+let amt=parseInt(document.getElementById('bet').value||0);
+if(amt<10){toast('أقل رهان 10');return}
+if(amt>getBal()){toast('رصيدك مش كفاية');return}
+setBal(getBal()-amt);betAmt=amt;
+makeBads();level=0;picked=null;playing=true;drawBoard('play');
+document.getElementById('msg').textContent='اختار تفاحة حمرا 🍎';
+let b=document.getElementById('mainBtn');b.className='big';b.textContent='في الانتظار...';
+}
+makeBads();drawBoard('idle');
+</script>
+</body>
+</html>
