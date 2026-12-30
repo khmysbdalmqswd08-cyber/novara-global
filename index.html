@@ -1,87 +1,75 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARA</title><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f4f6f9;max-width:430px;margin:auto;padding-bottom:85px}a{text-decoration:none;color:inherit}
-.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 10px}
-.logo{font-weight:900;font-style:italic;font-size:20px;color:#0b4f9c}.logo span{color:#f26522}
-.pill{background:#1db954;color:#fff;border-radius:16px;padding:4px 9px;font-size:12px;font-weight:bold;display:flex;gap:5px;align-items:center;direction:ltr}.pill b{background:#fff;color:#1db954;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.srch{color:#1a73e8;font-size:19px}
-.row1{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;padding:10px 6px;text-align:center;font-size:10px;font-weight:bold;direction:ltr}
-.sq{width:44px;height:44px;border-radius:12px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900}
-.row2{display:flex;gap:6px;overflow:auto;background:#fff;padding:8px 10px;font-size:11px;font-weight:bold}
-.row2 span{background:#eef3f8;padding:6px 10px;border-radius:13px;white-space:nowrap}
-.row2 span.on{background:#0b4f9c;color:#fff}
-.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:10px;direction:ltr}
-.promo{height:118px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:12px;line-height:1.25;padding:6px}
-.circs{display:flex;justify-content:space-between;background:#fff;padding:12px 12px 16px;text-align:center;font-size:10px;font-weight:bold;direction:ltr}
-.circ{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 4px;color:#fff;font-weight:900}
-.sec{background:#fff;margin-top:8px;padding:12px}
-.te{text-align:center;font-weight:900;letter-spacing:2px;color:#0b4f9c;margin-bottom:9px}
-.champ{background:linear-gradient(120deg,#0b4f9c,#1a73e8);color:#fff;border-radius:12px;padding:16px;text-align:center;font-weight:900}
-.match{background:#fff;border-radius:12px;padding:12px;margin-top:8px}
-.mtop{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#333}
-.live{color:#e53935}
-.teams{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-weight:bold;font-size:14px;text-align:center}
-.score{background:#0b4f9c;color:#fff;border-radius:8px;padding:4px 12px}
-.odds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;direction:ltr;text-align:center}
-.odds div{background:#eef3f8;border-radius:9px;padding:8px 2px;font-size:11px}
-.odds b{display:block;color:#0b4f9c;font-size:14px;margin-top:3px}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:7px 2px 9px;font-size:10px;text-align:center;z-index:9}
-.mid{width:56px;height:56px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-27px auto 0;border:4px solid #fff}
-#sheet{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:#fff;border-radius:16px;box-shadow:0 6px 24px #0004;padding:12px;z-index:10}
-#sheet button{width:100%;padding:13px;margin:5px 0;border:none;border-radius:10px;font-weight:bold;font-size:14px}
-.dep{display:none;padding:12px;background:#f4f6f9;min-height:100vh}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#eef2f0;max-width:430px;margin:auto;padding-bottom:78px}a{text-decoration:none;color:inherit}
+.head{background:#006837;color:#fff;padding:10px 12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-style:italic;font-size:22px}.logo span{color:#ffdf00}
+.pill{background:#004d29;border-radius:16px;padding:5px 10px;font-size:12px;font-weight:bold;display:flex;gap:6px;align-items:center;direction:ltr;cursor:pointer}
+.pill b{background:#ffdf00;color:#006837;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.srchbar{background:#fff;border-radius:20px;padding:9px 12px;margin-top:10px;color:#888;font-size:13px;display:flex;justify-content:space-between}
+.quick{display:flex;gap:14px;overflow:auto;background:#fff;padding:11px 12px;text-align:center;font-size:10px;font-weight:bold}
+.qic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;color:#fff;font-size:19px;flex-shrink:0}
+.promo{margin:10px;background:linear-gradient(120deg,#ffdf00,#ffb300);border-radius:14px;padding:18px 14px;display:flex;justify-content:space-between;align-items:center}
+.promo b{font-size:16px;line-height:1.3;display:block}
+.promo button{background:#006837;color:#fff;border:none;border-radius:18px;padding:9px 16px;font-weight:bold}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 12px 10px}
+.tabs span{padding:7px 12px;border-radius:16px;background:#fff;font-size:12px;font-weight:bold;white-space:nowrap}
+.tabs span.on{background:#006837;color:#fff}
+.sec{margin:0 10px 12px}
+.sect{font-weight:900;color:#006837;margin:12px 2px 8px;font-size:14px}
+.feat{background:linear-gradient(120deg,#071633,#0b4f9c);color:#fff;border-radius:14px;padding:16px;margin-bottom:10px}
+.feat small{color:#ffdf00;font-weight:bold}
+.m{background:#fff;border-radius:12px;padding:12px;margin-bottom:8px}
+.mtop{display:flex;justify-content:space-between;font-size:11px;color:#777;font-weight:bold}
+.teams{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;margin:9px 0}
+.odds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;direction:ltr}
+.odds button{background:#e8f5e9;border:none;border-radius:9px;padding:8px 2px;font-size:11px;cursor:pointer}
+.odds b{display:block;color:#006837;font-size:15px;margin-top:2px}
+.odds button.sel{background:#ffdf00}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#006837;color:#fff;display:flex;justify-content:space-around;padding:9px 2px 10px;font-size:10px;text-align:center;z-index:9}
+.nav a{width:20%}
+.badge{background:#ffdf00;color:#000;border-radius:9px;padding:0 6px;font-weight:bold}
+.dep{display:none;padding:12px;background:#eef2f0;min-height:100vh}
 .mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.msq{height:80px;border-radius:13px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:3px solid transparent;cursor:pointer;text-align:center}
+.msq{height:78px;border-radius:13px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:3px solid transparent;cursor:pointer;text-align:center}
 .msq.sel{border-color:#111}
 input{width:100%;padding:12px;border:1px solid #bbb;border-radius:9px;text-align:center;font-weight:bold;font-size:16px;margin:8px 0}
-.big{width:100%;background:#1db954;color:#fff;border:none;padding:13px;border-radius:9px;font-weight:bold;font-size:15px}
+.big{width:100%;background:#006837;color:#fff;border:none;padding:13px;border-radius:9px;font-weight:bold;font-size:15px}
 </style></head><body>
 <div id="home">
-<div class="top"><div class="logo">1X<span>NOVARA</span></div><div class="pill" onclick="goDep()"><span id="bal">0.00</span><span>EGP</span><b>+</b></div><div class="srch">🔍</div></div>
-<div class="row1" id="r1"></div>
-<div class="row2"><span class="on">الكل</span><span>⚽ كرة قدم</span><span>🎾 تنس</span><span>🏀 سلة</span><span>🏒 هوكي</span><span>🎮 رياضات إلكترونية</span></div>
-<div class="promos">
-<a class="promo" href="apple.html" style="background:linear-gradient(150deg,#00a651,#005c2e)"><span style="font-size:28px">★</span>LUCKY<br>LEAGUE</a>
-<a class="promo" href="apple.html" style="background:linear-gradient(150deg,#6a1b9a,#2a0a4a)"><span style="font-size:28px">◆</span>FORTUNE'S<br>QUEST</a>
-<a class="promo" href="games.html" style="background:linear-gradient(150deg,#1565c0,#041e42)"><span style="font-size:28px">⚽</span>1X<br>CHAMPIONS</a>
+<div class="head">
+<div class="top"><div class="logo">NOVA<span>RA</span></div><div class="pill" onclick="goDep()"><span id="bal">0.00</span><span>EGP</span><b>+</b></div></div>
+<div class="srchbar"><span>ابحث عن فريق أو مباراة...</span><span>⌕</span></div>
 </div>
-<div class="circs" id="cs"></div>
-<div class="sec"><div class="te">TOP-EVENTS</div><div class="champ">1XCHAMPIONS<br><span style="font-size:11px;font-weight:normal">دوري الأبطال • جوائز كل يوم</span></div>
-<div class="match"><div class="mtop"><span class="live">● LIVE 67'</span><span>الدوري المصري</span></div><div class="teams"><span>الزمالك</span><span class="score">1 - 0</span><span>الأهلي</span></div><div class="odds"><div>1<b>2.10</b></div><div>X<b>3.20</b></div><div>2<b>2.80</b></div></div></div>
+<div class="quick" id="quick"></div>
+<div class="promo"><div><b>عرض الترحيب<br>حتى 100 ج بونص</b><small>لأول إيداع ليك</small></div><button onclick="goDep()">أودع دلوقتي</button></div>
+<div class="tabs"><span class="on">الدوري الإنجليزي</span><span>الليغا</span><span>الدوري المصري</span><span>دوري الأبطال</span></div>
+<div class="sec">
+<div class="feat"><small>الليغا • الأحد 3 يناير 5:15 م • البرنابيو</small><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:900;font-size:17px"><span>ريال مدريد</span><span style="background:#ffdf00;color:#000;border-radius:8px;padding:3px 10px;font-size:12px">ضد</span><span>خيتافي</span></div><div class="odds" style="margin-top:12px"><button onclick="pick(this)">1<b>1.45</b></button><button onclick="pick(this)">X<b>4.20</b></button><button onclick="pick(this)">2<b>7.00</b></button></div></div>
+<div class="sect">النهاردة • الدوري الإنجليزي</div><div id="pl"></div>
+<div class="sect">الدوري المصري • كأس مصر</div><div id="eg"></div>
 </div>
 </div>
-
 <div id="dep" class="dep">
 <button onclick="goHome()" style="border:none;background:none;font-size:20px">➜ رجوع</button>
-<h2 style="text-align:center;color:#0b4f9c;margin:8px 0">إعادة تعبئة الحساب</h2>
-<div style="background:#eef6ff;border-radius:12px;padding:14px;text-align:center"><div style="font-size:12px;color:#666">حوّل على الرقم ده</div><div style="font-size:24px;font-weight:900;color:#0b4f9c">1928429697</div><div id="sel" style="font-weight:bold;margin-top:5px">اختار مربع الدفع تحت</div></div>
+<h2 style="text-align:center;color:#006837;margin:8px 0">إعادة تعبئة الحساب</h2>
+<div style="background:#fff;border-radius:12px;padding:14px;text-align:center"><div style="font-size:12px;color:#666">حوّل على الرقم ده</div><div style="font-size:24px;font-weight:900;color:#006837">1928429697</div><div id="sel" style="font-weight:bold;margin-top:5px">اختار مربع الدفع تحت</div></div>
 <div class="mgrid" id="methods"></div>
 <input id="amt" type="number" value="10">
 <button class="big" onclick="confirmDep()">تأكيد الإيداع</button>
 </div>
-
-<div id="sheet">
-<button style="background:#1db954;color:#fff" onclick="document.getElementById('sheet').style.display='none';goDep()">💰 إيداع</button>
-<button style="background:#eef3f8" onclick="alert('السحب هيفتح بعد تأكيد الإيداع الأول')">🏧 سحب</button>
-<button style="background:#eef3f8" onclick="alert('لسه مفيش رهانات')">🧾 سجل الرهانات</button>
-</div>
-
-<div class="nav">
-<a href="#" onclick="document.getElementById('sheet').style.display='block';return false">☰<br>القائمة</a>
-<a href="games.html">⭐<br>المفضلة</a>
-<a href="apple.html"><div class="mid">🎟️</div>القسيمة</a>
-<a href="games.html">🧾<br>السجل</a>
-<a href="index.html" style="color:#f26522;font-weight:bold">🔥<br>الشائع</a>
-</div>
+<div class="nav"><a href="index.html">⌂<br>الرئيسية</a><a href="games.html">⚽<br>الرياضة</a><a href="apple.html">🍎<br>التفاحة</a><a href="#" onclick="alert('رهاناتك: '+slip)">🧾<br>رهاناتي <span class="badge" id="cnt">0</span></a><a href="#" onclick="goDep();return false">💰<br>إيداع</a></div>
 <script>
-if(!localStorage.getItem('novara_v3')){localStorage.setItem('novara_balance','0');localStorage.setItem('novara_v3','1')}
-function showBal(){document.getElementById('bal').textContent=parseFloat(localStorage.getItem('novara_balance')||0).toFixed(2)}showBal();
-let r1=[["🎮","1xGames","#6a1b9a"],["♠","كازينو","#b28704"],["🕹️","Esports","#7b1fa2"],["⚽","رياضة","#009624"],["★","المفضلة","#ff7a00"]];
-document.getElementById('r1').innerHTML=r1.map(x=>'<a href="games.html"><div class="sq" style="background:'+x[2]+'">'+x[0]+'</div>'+x[1]+'</a>').join('');
-let cs=[["All","#37474f","الكل","games.html"],["◆","#1565c0","Crystal","games.html"],["↗","#e53935","Crash","games.html"],["★","#795548","Western","games.html"],["🍎","#e57373","التفاحة","apple.html"]];
-document.getElementById('cs').innerHTML=cs.map(x=>'<a href="'+x[3]+'"><div class="circ" style="background:'+x[1]+'">'+x[0]+'</div>'+x[2]+'</a>').join('');
+let slip=0;function showBal(){document.getElementById('bal').textContent=parseFloat(localStorage.getItem('novara_balance')||0).toFixed(2)}showBal();
+function pick(el){el.classList.toggle('sel');slip+=el.classList.contains('sel')?1:-1;document.getElementById('cnt').textContent=slip}
+let q=[["★","#0b4f9c","الأبطال"],["⚽","#006837","كرة قدم"],["🎾","#ef6c00","تنس"],["🍎","#e53935","التفاحة"],["🎲","#6a1b9a","كازينو"]];
+document.getElementById('quick').innerHTML=q.map(x=>'<a href="'+(x[2]=='التفاحة'?'apple.html':'games.html')+'"><div class="qic" style="background:'+x[1]+'">'+x[0]+'</div>'+x[2]+'</a>').join('');
+function match(x){return '<div class="m"><div class="mtop"><span>'+x[3]+'</span><span>'+x[2]+'</span></div><div class="teams"><span>'+x[0]+'</span><span>ضد</span><span>'+x[1]+'</span></div><div class="odds"><button onclick="pick(this)">1<b>'+x[4]+'</b></button><button onclick="pick(this)">X<b>'+x[5]+'</b></button><button onclick="pick(this)">2<b>'+x[6]+'</b></button></div></div>'}
+let pl=[["فولهام","أرسنال","النهاردة 9:30 م","بريمرليغ",3.60,3.40,2.00],["مان يونايتد","سندرلاند","النهاردة 9:30 م","بريمرليغ",1.55,3.90,6.00],["نيوكاسل","نوتينغهام","النهاردة 9:30 م","بريمرليغ",1.95,3.40,3.80],["كريستال بالاس","بورنموث","النهاردة 9:30 م","بريمرليغ",2.60,3.30,2.70],["أستون فيلا","ليفربول","النهاردة 10:15 م","بريمرليغ",3.20,3.40,2.15],["إيبسويتش","تشيلسي","النهاردة 10:15 م","بريمرليغ",4.50,3.70,1.75]];
+document.getElementById('pl').innerHTML=pl.map(match).join('');
+let eg=[["الزمالك","الشرقية إنبي","بكرة 31 ديس 3:00 م","كأس مصر",1.60,3.60,5.50],["الأهلي","بتروجيت","1 يناير 5:00 م","كأس مصر",1.50,3.80,6.50],["الزمالك","وادي دجلة","4 يناير 8:00 م","الدوري المصري",1.85,3.30,4.20],["الجونة","الأهلي","5 يناير 5:00 م","الدوري المصري",4.80,3.40,1.70]];
+document.getElementById('eg').innerHTML=eg.map(match).join('');
 let meth=[["Vodafone","#e60000"],["Orange Cash","#ff7a00"],["Etisalat","#00a651"],["Instapay","#1565c0"],["telda","#6a1b9a"],["BinancePay","#b28704"]];
-let chosen="";
-document.getElementById('methods').innerHTML=meth.map((m,i)=>'<div class="msq" id="m'+i+'" onclick="pickM('+i+',\''+m[0]+'\')" style="background:'+m[1]+'">'+m[0]+'<small style="background:#fff;color:#000;padding:2px 7px;border-radius:8px;margin-top:5px;font-size:9px">FAST</small></div>').join('');
+let chosen="";document.getElementById('methods').innerHTML=meth.map((m,i)=>'<div class="msq" id="m'+i+'" onclick="pickM('+i+',\''+m[0]+'\')" style="background:'+m[1]+'">'+m[0]+'<small style="background:#fff;color:#000;padding:2px 7px;border-radius:8px;margin-top:5px;font-size:9px">FAST</small></div>').join('');
 function pickM(i,n){chosen=n;document.querySelectorAll('.msq').forEach(e=>e.classList.remove('sel'));document.getElementById('m'+i).classList.add('sel');document.getElementById('sel').textContent='هتدفع عن طريق: '+n+' على 1928429697'}
 function goDep(){document.getElementById('home').style.display='none';document.getElementById('dep').style.display='block';scrollTo(0,0)}
 function goHome(){document.getElementById('dep').style.display='none';document.getElementById('home').style.display='block';scrollTo(0,0)}
