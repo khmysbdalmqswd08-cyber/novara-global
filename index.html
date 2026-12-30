@@ -6,43 +6,43 @@
 <title>NOVARA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff;color:#111;padding-bottom:70px;max-width:430px;margin:auto}
+body{background:#fff;color:#111;max-width:430px;margin:auto;padding-bottom:78px}
 a{text-decoration:none;color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff}
-.srch{width:34px;height:34px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1a73e8}
-.pill{background:#25c05a;color:#fff;border-radius:18px;padding:5px 6px 5px 10px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:6px}
-.pill b{background:#fff;color:#25c05a;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
-.logo{font-weight:900;font-style:italic;font-size:21px;color:#0b4f9c;letter-spacing:-1px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#fff}
+.srch{width:32px;height:32px;border:1px solid #dfe3e8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a73e8;font-size:15px}
+.pill{background:#1db954;color:#fff;border-radius:18px;padding:4px 5px 4px 9px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:6px}
+.pill b{background:#fff;color:#1db954;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo{font-weight:900;font-style:italic;font-size:22px;color:#0b4f9c;letter-spacing:-1px}
 .logo span{color:#f26522}
-.grid{margin:4px 10px;border:1px solid #e3e8ef;border-radius:14px;padding:10px 4px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:10px;color:#333}
-.grid div{padding:4px 0}
-.gic{font-size:20px;display:block;margin-bottom:3px}
-.sic{font-size:16px;color:#1a73e8;display:block;margin-bottom:3px}
-.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
+.grid{margin:2px 10px 0;border:1px solid #e3e8ef;border-radius:14px;padding:9px 2px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:10px}
+.grid>div{padding:5px 0}
+.gic{font-size:21px;display:block;margin-bottom:3px}
+.sic{color:#1a73e8;font-size:15px;display:block;margin-bottom:3px}
+.promos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 10px 4px}
 .promo{text-align:center;font-size:11px;font-weight:bold}
-.pimg{height:88px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;margin-bottom:5px}
-.p1{background:radial-gradient(circle at 30% 30%,#7b2ff7,#0b1e4b)}
-.p2{background:radial-gradient(circle at 50% 30%,#ffb347,#8a3b00);font-size:15px;line-height:1.1}
-.p3{background:radial-gradient(circle at 30% 30%,#00c6ff,#0b1e4b)}
-.pimg small{font-size:22px;font-weight:normal}
-.circs{display:flex;justify-content:space-between;padding:6px 12px 14px;text-align:center;font-size:10px}
-.circ{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px;border:2px solid #eee}
-.te{text-align:center;font-weight:900;letter-spacing:1px;font-size:15px;color:#0b4f9c;margin:8px 0}
-.ucl{margin:0 12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
-.ucl i{width:36px;height:36px;border-radius:50%;background:#6a1b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.pimg{height:92px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-bottom:5px}
+.p1{background:radial-gradient(circle at 35% 25%,#8e6bff,#0b1e4b 70%)}
+.p2{background:radial-gradient(circle at 50% 25%,#ffb347,#8a3b00 75%);font-size:15px;line-height:1.15;text-align:center}
+.p3{background:radial-gradient(circle at 35% 25%,#00c6ff,#0b1e4b 70%)}
+.circs{display:flex;justify-content:space-between;padding:12px 12px 6px;text-align:center;font-size:10px}
+.circ{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px;border:2px solid #eef1f4}
+.te{text-align:center;font-weight:900;letter-spacing:2px;font-size:15px;color:#0b4f9c;padding:12px 0 8px}
+.ucl{margin:0 12px;border:1px solid #e3e8ef;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.ucl b{font-size:16px}
+.ucl small{display:block;color:#888;font-weight:normal;font-size:11px;margin-top:2px}
+.ucl i{width:38px;height:38px;border-radius:50%;background:#6a1b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px}
 .evt{margin:8px 12px;background:#f7f9fc;border-radius:12px;padding:12px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:end;padding:6px 4px 8px;font-size:10px;text-align:center;z-index:9}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:end;padding:6px 2px 9px;font-size:10px;text-align:center;z-index:9}
 .nav a{width:20%}
-.mid{width:56px;height:56px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-26px auto 0;border:4px solid #fff;box-shadow:0 2px 8px #0003}
+.mid{width:57px;height:57px;background:#1a73e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-27px auto 0;border:4px solid #fff;box-shadow:0 2px 9px #0003}
 .on{color:#f26522;font-weight:bold}
 </style>
 </head>
 <body>
-
 <div class="top">
 <div class="srch">🔍</div>
-<div class="pill"><span id="bal">5033.64</span> ج.م <b>+</b></div>
-<div class="logo">NOVA<span>RA</span></div>
+<a href="deposit.html" class="pill"><span id="bal">0.00</span> ج.م <b>+</b></a>
+<div class="logo">1X<span>NOVARA</span></div>
 </div>
 
 <div class="grid">
@@ -51,30 +51,30 @@ a{text-decoration:none;color:inherit}
 <div><span class="gic">🎲</span>Esports</div>
 <div><span class="gic">⚽</span>رياضة</div>
 <div><span class="gic">⭐</span>آخر</div>
-<div><span class="sic">🔵</span>مباشر</div>
-<div><span class="sic">🔵</span>عروض</div>
-<div><span class="sic">🔵</span>كازينو</div>
-<div><span class="sic">🔵</span>سلوتس</div>
-<div><span class="sic">🔵</span>المزيد</div>
+<div><span class="sic">●</span>مباشر</div>
+<div><span class="sic">●</span>عروض</div>
+<div><span class="sic">●</span>كازينو</div>
+<div><span class="sic">●</span>سلوتس</div>
+<div><span class="sic">●</span>المزيد</div>
 </div>
 
 <div class="promos">
-<a class="promo" href="apple.html"><div class="pimg p1"><small>🌙</small></div>Black Friday</a>
+<a class="promo" href="apple.html"><div class="pimg p1">🌙</div>Black Friday</a>
 <a class="promo" href="apple.html"><div class="pimg p2">CHICK<br>POINT</div>Chick Point</a>
-<a class="promo" href="apple.html"><div class="pimg p3"><small>₿</small>30%</div>Crypto Freebet</a>
+<a class="promo" href="deposit.html"><div class="pimg p3">₿ 30%</div>Crypto Freebet</a>
 </div>
 
 <div class="circs">
 <a href="apple.html"><div class="circ" style="background:#ffe0e0">🍎</div>التفاحة</a>
-<a href="games.html"><div class="circ" style="background:#e8f5e9">🐴</div>Horse</a>
+<a href="games.html"><div class="circ" style="background:#e8f5e9">🐴</div>خيل</a>
 <a href="games.html"><div class="circ" style="background:#fff3e0">🪙</div>Coin Bet</a>
 <a href="games.html"><div class="circ" style="background:#e3f2fd">🎁</div>Really Big</a>
 <a href="games.html"><div class="circ" style="background:#e0f7fa">🎁</div>الهدايا</a>
 </div>
 
 <div class="te">TOP-EVENTS</div>
-<div class="ucl"><span>UCL</span><i>★</i></div>
-<a href="apple.html"><div class="evt"><span>🍎 لعبة التفاحة ×349</span><span>العب ←</span></div></a>
+<div class="ucl"><div><b>UCL</b><small>دوري أبطال أوروبا</small></div><i>★</i></div>
+<a href="apple.html"><div class="evt"><span>🍎 التفاحة ×349.68</span><span>العب ←</span></div></a>
 
 <div class="nav">
 <a href="index.html" class="on">🔥<br>رهان</a>
@@ -85,8 +85,9 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <script>
-let b=localStorage.getItem('novara_balance')||'5033.64';
-document.getElementById('bal').textContent=b;
+if(!localStorage.getItem('novara_v2')){localStorage.setItem('novara_balance','0');localStorage.setItem('novara_v2','1')}
+let b=parseFloat(localStorage.getItem('novara_balance')||0);
+document.getElementById('bal').textContent=b.toFixed(2);
 </script>
 </body>
 </html>
