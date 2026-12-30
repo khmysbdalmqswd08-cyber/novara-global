@@ -13,23 +13,24 @@ header{background:#111;color:#fff;padding:12px 14px;display:flex;justify-content
 .wrap{max-width:700px;margin:auto;padding:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{text-decoration:none;color:#111;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.cover{height:115px;background:radial-gradient(circle at 20% 20%,#7b1fa2,#1a0533 60%,#4a0000);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.cover .txt{color:#ffcc00;font-size:26px;font-weight:900;letter-spacing:1px;text-shadow:0 3px 0 #b45309,0 5px 12px #000}
-.cover .plane{font-size:34px;transform:rotate(20deg);margin-top:2px}
+.cover{height:115px;background:radial-gradient(circle at 20% 20%,#7b1fa2,#1a0533 60%,#4a0000);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.txt{color:#ffcc00;font-size:26px;font-weight:900;text-shadow:0 3px 0 #b45309,0 5px 12px #000;z-index:2}
+.rplane{color:#ff1a1a;font-size:60px;transform:rotate(38deg);text-shadow:0 0 18px #ff6600,0 5px 10px #000;line-height:1;z-index:2}
+.trail{position:absolute;width:180px;height:8px;border-radius:20px;background:linear-gradient(90deg,transparent,#ff8800,#ffcc00);z-index:1}
+.t1{top:62px;right:10px;transform:rotate(-8deg)}
+.t2{bottom:24px;left:8px;transform:rotate(-6deg);width:140px}
 .name{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:bold;font-size:15px}
 .star{color:#2196f3;font-size:20px}
 </style>
 </head>
 <body>
 <header><div class="logo">NOVA<span>RA</span></div><div class="bal">💰 <b id="bal">1000</b> ج</div></header>
-<div class="wrap">
-<div class="grid">
+<div class="wrap"><div class="grid">
 <a class="card" href="plane.html">
-<div class="cover"><div class="txt">AVIATOR</div><div class="plane">✈️</div></div>
+<div class="cover"><div class="txt">AVIATOR</div><div class="trail t1"></div><div class="trail t2"></div><div class="rplane">✈</div></div>
 <div class="name"><span class="star">☆</span><span>Aviator</span></div>
 </a>
-</div>
-</div>
+</div></div>
 <script>
 let b=parseInt(localStorage.getItem('novara_balance')||'1000');if(!b||b<10)b=1000;localStorage.setItem('novara_balance',b);document.getElementById('bal').textContent=b;
 </script>
