@@ -1,226 +1,51 @@
-
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a0d">
-<title>NOVARA GLOBAL | Beyond the Game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVARA GLOBAL</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080a0d;color:#f5f5f5;font-family:Arial,sans-serif}
-:root{--gold:#d8b45b;--panel:#12161c;--muted:#9299a5}
-a{color:inherit;text-decoration:none}
-header{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0c1016;border-bottom:1px solid #29251a;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold)}
-.controls{display:flex;align-items:center;gap:10px}
-select,.account{background:#171c24;color:white;border:1px solid #51452b;padding:11px 13px;border-radius:8px}
-.account{color:var(--gold);font-weight:bold}
-nav{display:flex;gap:23px;padding:16px 5%;background:#10151c;overflow:auto;white-space:nowrap;border-bottom:1px solid #252a31}
-nav a{font-size:13px;color:#c4c9d1}
-nav a:hover{color:var(--gold)}
-main{max-width:1250px;margin:auto;padding:25px 4%}
-.hero{min-height:300px;padding:45px 35px;border:1px solid #4a3d21;border-radius:17px;background:radial-gradient(ellipse at 80% 30%,#43351b 0%,#171711 32%,#10141a 75%);display:flex;flex-direction:column;justify-content:center}
-.tag{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(35px,7vw,64px);margin:15px 0;color:white}
-.hero p{color:#c3c6cb;max-width:540px;line-height:1.7}
-.primary{display:inline-block;background:var(--gold);color:#101010;padding:13px 22px;border-radius:7px;font-weight:bold;margin-top:12px;width:max-content}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:35px 0 17px}
-.section-head h2{font-size:21px;margin:0}
-.section-head a{font-size:12px;color:var(--gold)}
-.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
-.quick a{background:var(--panel);border:1px solid #242a32;border-radius:10px;padding:17px 8px;text-align:center;font-size:13px}
-.quick a:hover,.tile:hover{border-color:var(--gold);transform:translateY(-2px)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tile{background:linear-gradient(145deg,#1a2028,#101319);border:1px solid #292f38;border-radius:13px;padding:22px 16px;min-height:145px;transition:.2s}
-.tile .emoji{font-size:30px}
-.tile h3{font-size:16px;margin:13px 0 7px}
-.tile p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.sports{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.sport{padding:20px;background:#121820;border:1px solid #29313b;border-radius:12px}
-.sport strong{display:block;margin-bottom:8px}
-.sport span{font-size:12px;color:var(--muted)}
-footer{padding:30px 5%;text-align:center;border-top:1px solid #252a31;color:#777f89;font-size:12px;margin-top:40px}
-@media(max-width:700px){
- header{padding:0 3%;height:66px}.logo{font-size:18px}
- .quick{grid-template-columns:repeat(3,1fr)}
- .tiles{grid-template-columns:repeat(2,1fr)}
- .sports{grid-template-columns:1fr}
- .hero{padding:30px 20px;min-height:270px}
- nav{gap:17px}
-}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">N NOVARA</div>
- <div class="controls">
-  <select id="language" aria-label="Choose language">
-   <option value="en">🇬🇧 English</option>
-   <option value="ar">🇪🇬 العربية</option>
-   <option value="fr">🇫🇷 Français</option>
-   <option value="de">🇩🇪 Deutsch</option>
-   <option value="it">🇮🇹 Italiano</option>
-   <option value="es">🇪🇸 Español</option>
-  </select>
-  <a class="account" href="auth.html" data-i18n="account">MY ACCOUNT</a>
- </div>
-</header>
-
-<nav>
- <a href="#home" data-i18n="home">HOME</a>
- <a href="#sports" data-i18n="sports">SPORTS</a>
- <a href="games.html" data-i18n="games">GAMES</a>
- <a href="crash.html" data-i18n="crash">CRASH</a>
- <a href="auth.html" data-i18n="wallet">WALLET</a>
- <a href="#support" data-i18n="support">SUPPORT</a>
-</nav>
-
-<main id="home">
- <section class="hero">
-  <div class="tag">NOVARA GLOBAL EXPERIENCE</div>
-  <h1 data-i18n="headline">BEYOND THE GAME.</h1>
-  <p data-i18n="intro">Discover a new destination for sports, gaming and digital entertainment. Explore the NOVARA world.</p>
-  <a class="primary" href="games.html" data-i18n="explore">EXPLORE NOVARA →</a>
- </section>
-
- <div class="quick">
-  <a href="#home">✦ <span data-i18n="overview">OVERVIEW</span></a>
-  <a href="#sports">⚽ <span data-i18n="football">FOOTBALL</span></a>
-  <a href="#sports">🏀 <span data-i18n="basketball">BASKETBALL</span></a>
-  <a href="#sports">🎾 <span data-i18n="tennis">TENNIS</span></a>
-  <a href="games.html">🎮 <span data-i18n="games">GAMES</span></a>
-  <a href="crash.html">✈️ <span data-i18n="crash">CRASH</span></a>
- </div>
-
- <section id="sports">
-  <div class="section-head">
-   <h2 data-i18n="sportsCenter">Sports Center</h2>
-   <a href="sports.html" data-i18n="allSports">ALL SPORTS →</a>
-  </div>
-  <div class="sports">
-   <div class="sport"><strong>⚽ <span data-i18n="football">Football</span></strong><span data-i18n="footballDesc">Explore football coverage and competitions.</span></div>
-   <div class="sport"><strong>🏀 <span data-i18n="basketball">Basketball</span></strong><span data-i18n="basketDesc">Discover basketball events and updates.</span></div>
-   <div class="sport"><strong>🎾 <span data-i18n="tennis">Tennis</span></strong><span data-i18n="tennisDesc">Follow tennis competitions and news.</span></div>
-  </div>
- </section>
-
- <section>
-  <div class="section-head">
-   <h2 data-i18n="gameCenter">NOVARA Game Center</h2>
-   <a href="games.html" data-i18n="allGames">ALL GAMES →</a>
-  </div>
-  <div class="tiles">
-   <a class="tile" href="crash.html"><div class="emoji">✈️</div><h3>Crash Flight</h3><p data-i18n="crashDesc">A fast-paced arcade flight challenge.</p></a>
-   <a class="tile" href="games.html"><div class="emoji">🧠</div><h3>Mind Challenge</h3><p data-i18n="mindDesc">Test your skills and thinking.</p></a>
-   <a class="tile" href="games.html"><div class="emoji">♟️</div><h3>Strategy Arena</h3><p data-i18n="strategyDesc">Plan, compete and improve.</p></a>
-   <a class="tile" href="games.html"><div class="emoji">🎯</div><h3>Arcade World</h3><p data-i18n="arcadeDesc">Explore casual arcade experiences.</p></a>
-  </div>
- </section>
-
- <section id="support">
-  <div class="section-head"><h2 data-i18n="supportTitle">NOVARA Support</h2></div>
-  <div class="tile">
-   <h3 data-i18n="supportHeading">We're here to help.</h3>
-   <p data-i18n="supportDesc">Account access and platform assistance.</p>
-   <a class="primary" href="auth.html" data-i18n="visitAccount">VISIT MY ACCOUNT</a>
-  </div>
- </section>
-</main>
-
-<footer>© 2026 NOVARA GLOBAL. <span data-i18n="rights">ALL RIGHTS RESERVED.</span></footer>
-
-<script>
-const translations={
-en:{
-account:"MY ACCOUNT",home:"HOME",sports:"SPORTS",games:"GAMES",crash:"CRASH",wallet:"WALLET",support:"SUPPORT",
-headline:"BEYOND THE GAME.",intro:"Discover a new destination for sports, gaming and digital entertainment. Explore the NOVARA world.",
-explore:"EXPLORE NOVARA →",overview:"OVERVIEW",football:"FOOTBALL",basketball:"BASKETBALL",tennis:"TENNIS",
-sportsCenter:"Sports Center",allSports:"ALL SPORTS →",footballDesc:"Explore football coverage and competitions.",
-basketDesc:"Discover basketball events and updates.",tennisDesc:"Follow tennis competitions and news.",
-gameCenter:"NOVARA Game Center",allGames:"ALL GAMES →",crashDesc:"A fast-paced arcade flight challenge.",
-mindDesc:"Test your skills and thinking.",strategyDesc:"Plan, compete and improve.",
-arcadeDesc:"Explore casual arcade experiences.",supportTitle:"NOVARA Support",
-supportHeading:"We're here to help.",supportDesc:"Account access and platform assistance.",
-visitAccount:"VISIT MY ACCOUNT",rights:"ALL RIGHTS RESERVED."
-},
-ar:{
-account:"حسابي",home:"الرئيسية",sports:"الرياضة",games:"الألعاب",crash:"الطيارة",wallet:"المحفظة",support:"الدعم",
-headline:"تجاوز حدود اللعبة.",intro:"اكتشف وجهة جديدة للرياضة والألعاب والترفيه الرقمي. استمتع بعالم نوفارا.",
-explore:"اكتشف نوفارا ←",overview:"نظرة عامة",football:"كرة القدم",basketball:"كرة السلة",tennis:"التنس",
-sportsCenter:"المركز الرياضي",allSports:"كل الرياضات ←",footballDesc:"اكتشف أخبار ومنافسات كرة القدم.",
-basketDesc:"تابع فعاليات وأخبار كرة السلة.",tennisDesc:"تابع بطولات وأخبار التنس.",
-gameCenter:"مركز ألعاب نوفارا",allGames:"كل الألعاب ←",crashDesc:"تحدي طيران سريع بأسلوب الأركيد.",
-mindDesc:"اختبر مهاراتك وتفكيرك.",strategyDesc:"خطط وتنافس وطوّر مهاراتك.",
-arcadeDesc:"اكتشف تجارب ألعاب ممتعة.",supportTitle:"دعم نوفارا",
-supportHeading:"نحن هنا لمساعدتك.",supportDesc:"المساعدة في الحساب واستخدام المنصة.",
-visitAccount:"افتح حسابي",rights:"جميع الحقوق محفوظة."
-},
-fr:{
-account:"MON COMPTE",home:"ACCUEIL",sports:"SPORTS",games:"JEUX",crash:"CRASH",wallet:"PORTEFEUILLE",support:"ASSISTANCE",
-headline:"AU-DELÀ DU JEU.",intro:"Découvrez une destination pour le sport, les jeux et le divertissement numérique.",
-explore:"EXPLORER NOVARA →",overview:"APERÇU",football:"FOOTBALL",basketball:"BASKETBALL",tennis:"TENNIS",
-sportsCenter:"Centre sportif",allSports:"TOUS LES SPORTS →",footballDesc:"Découvrez le football et ses compétitions.",
-basketDesc:"Découvrez les événements de basketball.",tennisDesc:"Suivez les compétitions de tennis.",
-gameCenter:"Centre de jeux NOVARA",allGames:"TOUS LES JEUX →",crashDesc:"Un défi de vol arcade rapide.",
-mindDesc:"Testez vos compétences.",strategyDesc:"Planifiez et progressez.",
-arcadeDesc:"Découvrez des jeux d'arcade.",supportTitle:"Assistance NOVARA",
-supportHeading:"Nous sommes là pour vous aider.",supportDesc:"Aide pour votre compte et la plateforme.",
-visitAccount:"MON COMPTE",rights:"TOUS DROITS RÉSERVÉS."
-},
-de:{
-account:"MEIN KONTO",home:"START",sports:"SPORT",games:"SPIELE",crash:"CRASH",wallet:"GELDBÖRSE",support:"HILFE",
-headline:"MEHR ALS NUR EIN SPIEL.",intro:"Entdecke Sport, Spiele und digitale Unterhaltung in der NOVARA-Welt.",
-explore:"NOVARA ENTDECKEN →",overview:"ÜBERSICHT",football:"FUSSBALL",basketball:"BASKETBALL",tennis:"TENNIS",
-sportsCenter:"Sportzentrum",allSports:"ALLE SPORTARTEN →",footballDesc:"Entdecke Fußball und Wettbewerbe.",
-basketDesc:"Entdecke Basketball-Events.",tennisDesc:"Verfolge Tenniswettbewerbe.",
-gameCenter:"NOVARA Spielezentrum",allGames:"ALLE SPIELE →",crashDesc:"Eine schnelle Arcade-Flugherausforderung.",
-mindDesc:"Teste deine Fähigkeiten.",strategyDesc:"Plane, spiele und verbessere dich.",
-arcadeDesc:"Entdecke unterhaltsame Arcade-Spiele.",supportTitle:"NOVARA Hilfe",
-supportHeading:"Wir helfen dir gerne.",supportDesc:"Hilfe für Konto und Plattform.",
-visitAccount:"MEIN KONTO",rights:"ALLE RECHTE VORBEHALTEN."
-},
-it:{
-account:"IL MIO ACCOUNT",home:"HOME",sports:"SPORT",games:"GIOCHI",crash:"CRASH",wallet:"PORTAFOGLIO",support:"SUPPORTO",
-headline:"OLTRE IL GIOCO.",intro:"Scopri una nuova destinazione per sport, giochi e intrattenimento digitale.",
-explore:"ESPLORA NOVARA →",overview:"PANORAMICA",football:"CALCIO",basketball:"BASKET",tennis:"TENNIS",
-sportsCenter:"Centro sportivo",allSports:"TUTTI GLI SPORT →",footballDesc:"Scopri il calcio e le competizioni.",
-basketDesc:"Scopri gli eventi di basket.",tennisDesc:"Segui le competizioni di tennis.",
-gameCenter:"Centro giochi NOVARA",allGames:"TUTTI I GIOCHI →",crashDesc:"Una sfida di volo arcade veloce.",
-mindDesc:"Metti alla prova le tue abilità.",strategyDesc:"Pianifica e migliora.",
-arcadeDesc:"Scopri giochi arcade divertenti.",supportTitle:"Supporto NOVARA",
-supportHeading:"Siamo qui per aiutarti.",supportDesc:"Assistenza per account e piattaforma.",
-visitAccount:"IL MIO ACCOUNT",rights:"TUTTI I DIRITTI RISERVATI."
-},
-es:{
-account:"MI CUENTA",home:"INICIO",sports:"DEPORTES",games:"JUEGOS",crash:"CRASH",wallet:"BILLETERA",support:"AYUDA",
-headline:"MÁS ALLÁ DEL JUEGO.",intro:"Descubre un destino para deportes, juegos y entretenimiento digital.",
-explore:"EXPLORAR NOVARA →",overview:"RESUMEN",football:"FÚTBOL",basketball:"BALONCESTO",tennis:"TENIS",
-sportsCenter:"Centro deportivo",allSports:"TODOS LOS DEPORTES →",footballDesc:"Descubre el fútbol y sus competiciones.",
-basketDesc:"Descubre eventos de baloncesto.",tennisDesc:"Sigue las competiciones de tenis.",
-gameCenter:"Centro de juegos NOVARA",allGames:"TODOS LOS JUEGOS →",crashDesc:"Un desafío de vuelo arcade rápido.",
-mindDesc:"Pon a prueba tus habilidades.",strategyDesc:"Planifica, compite y mejora.",
-arcadeDesc:"Descubre juegos arcade.",supportTitle:"Ayuda NOVARA",
-supportHeading:"Estamos aquí para ayudarte.",supportDesc:"Ayuda con tu cuenta y la plataforma.",
-visitAccount:"MI CUENTA",rights:"TODOS LOS DERECHOS RESERVADOS."
-}
-};
-const selector=document.getElementById("language");
-function setLanguage(lang){
-const words=translations[lang]||translations.en;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.querySelectorAll("[data-i18n]").forEach(el=>{
-const key=el.getAttribute("data-i18n");
-if(words[key])el.textContent=words[key];
-});
-selector.value=lang;
-try{localStorage.setItem("novara_language",lang)}catch(e){}
-}
-let saved="en";
-try{saved=localStorage.getItem("novara_language")||"en"}catch(e){}
-setLanguage(saved);
-selector.addEventListener("change",e=>setLanguage(e.target.value));
-</script>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f4f7;max-width:430px;margin:auto;padding-bottom:85px;color:#111}
+.langbar{background:#0b2a5b;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-size:12px;position:relative}
+.langbar b{cursor:pointer}
+.drop{display:none;position:absolute;top:32px;left:10px;background:#fff;color:#111;border-radius:12px;box-shadow:0 10px 30px #0003;width:150px;z-index:20;overflow:hidden}
+.drop div{padding:11px 14px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
+.drop div:hover{background:#eef2ff}
+.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.logo{font-size:21px;font-weight:900;font-style:italic;color:#0b2a5b}
+.logo span{color:#e8b44a}
+.bal{background:#eef2ff;color:#0b2a5b;padding:7px 11px;border-radius:20px;font-weight:bold;font-size:12px}
+.btns{display:flex;gap:8px;padding:0 14px 12px;background:#fff}
+.btns a{flex:1;text-align:center;padding:13px;border-radius:11px;color:#fff;text-decoration:none;font-weight:900;font-size:14px}
+.blue{background:#1e88e5}
+.green{background:#00c853;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.cats{background:#fff;display:flex;padding:8px 2px 12px;border-bottom:1px solid #eee}
+.cats div{flex:1;text-align:center;font-size:11px}
+.cats b{font-size:21px;display:block;margin-bottom:4px}
+.cats .on{color:#1e88e5;font-weight:bold}
+.hero{margin:14px;background:linear-gradient(135deg,#111,#3a2a05);border:1px solid #e8b44a;border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:24px;line-height:1.35}
+.hero h1 span{color:#e8b44a}
+.hero p{color:#ccc;font-size:12px;margin:8px 0 14px;line-height:1.7}
+.hero a{display:inline-block;background:#e8b44a;color:#111;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:900}
+.ticker{background:#fff;padding:9px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee}
+.ticker div{display:inline-block;animation:move 16s linear infinite;color:#b9821e;font-size:12px;font-weight:bold}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-130%)}}
+h2{font-size:16px;margin:18px 14px 10px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 10px}
+.card{min-width:122px;height:112px;border-radius:18px;color:#fff;padding:14px;font-weight:900;font-size:14px}
+.c1{background:linear-gradient(135deg,#ff7a18,#8b0000)}
+.c2{background:linear-gradient(135deg,#7b1fa2,#311b92)}
+.c3{background:linear-gradient(135deg,#1565c0,#00acc1)}
+.cir{display:flex;gap:15px;overflow-x:auto;padding:8px 14px;background:#fff}
+.cir div{text-align:center;font-size:11px;min-width:60px}
+.cir i{width:56px;height:56px;border-radius:50%;background:#fff3d6;display:flex;align-items:center;justify-content:center;font-size:25px;font-style:normal;margin:0 auto 5px}
+.ev{background:#fff;margin:0 14px 9px;padding:14px;border-radius:13px;display:flex;justify-content:space-between;font-weight:bold;font-size:13px}
+.trust{display:flex;gap:8px;padding:12px 14px}
+.trust div{flex:1;background:#fff;border-radius:13px;padding:11px 5px;text-align:center;font-size:11px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 4px 12px;z-index:10}
+.nav a{flex:1;text-align:center;color:#777;text-decoration:none;font-size:11px;font-weight:bold}
+.nav a.on{color:#1e88e5}
+.mid{background:#00c853;color:#fff!important;width:54px;height:54px;border-radius:50%;margin:-24px auto 2px;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 8
